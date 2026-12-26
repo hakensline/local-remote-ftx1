@@ -150,6 +150,18 @@ RUN_UID="$(id -u "$RUN_USER")"
 # Les services de session (dont le son du bureau, PipeWire) tournent dès le démarrage du PC,
 # même sans personne connecté : le serveur peut alors ouvrir l'audio au boot.
 sudo loginctl enable-linger "$RUN_USER" && echo "Services de session actifs dès le démarrage (linger)"
+# Serveur de son de session (PortAudio récent en a besoin pour démarrer, même pour la carte du poste)
+UXDG="XDG_RUNTIME_DIR=/run/user/$RUN_UID"
+for unit in pipewire.socket pipewire-pulse.socket wireplumber.service; do
+    sudo -u "$RUN_USER" env "$UXDG" systemctl --user enable --now "$unit" >/dev/null 2>&1 || true
+done
+sleep 1
+if [ -S "/run/user/$RUN_UID/pulse/native" ]; then
+    echo "Serveur de son de session : OK"
+else
+    warn "Pas de serveur de son de session (PipeWire). Sur un serveur sans bureau :"
+    warn "    sudo apt install pipewire-pulse wireplumber   puis relancez  bash installer.sh"
+fi
 sudo tee /etc/systemd/system/$SERVICE.service >/dev/null <<EOF
 [Unit]
 Description=LOCAL REMOTE FTX-1 (télécommande web du Yaesu FTX-1)

@@ -5,7 +5,8 @@ name: Fabrication
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]      # contrôle Linux à chaque modification
+    tags: ["v*"]          # + fabrication de l'.exe pour chaque version
   workflow_dispatch:
 
 permissions:
@@ -13,6 +14,7 @@ permissions:
 
 jobs:
   windows:
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     env:
       PYTHONIOENCODING: utf-8
@@ -61,6 +63,8 @@ jobs:
           python-version: "3.12"
       - name: Contrôle du code sous Linux
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q libportaudio2
+          sudo apt-get update -q && sudo apt-get install -y -q libportaudio2 pulseaudio
+          # PortAudio récent exige un serveur de son de session (comme sur un PC de bureau)
+          pulseaudio --start --exit-idle-time=-1
           pip install -r ftx1/requirements.txt
           cd ftx1 && python server.py --check

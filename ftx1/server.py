@@ -31,7 +31,20 @@ import serial.tools.list_ports
 
 import platform_util
 platform_util.prepare_audio_env()      # Linux : avant sounddevice (serveur de son du bureau)
-import sounddevice as sd
+try:
+    import sounddevice as sd
+except Exception as _e:                # PortAudio absent, ou serveur de son du bureau introuvable
+    _msg = str(_e)
+    if "PulseAudio" in _msg or "Pa_Initialize" in _msg or "initializing PortAudio" in _msg:
+        print("\nERREUR AUDIO : PortAudio ne trouve pas le serveur de son du bureau (PipeWire / PulseAudio).\n"
+              "  • PC avec bureau : ouvrez une session, ou relancez  bash installer.sh  (il l'active au démarrage).\n"
+              "  • Serveur sans bureau : installez-en un :  sudo apt install pipewire-pulse wireplumber\n"
+              "    puis  bash installer.sh\n"
+              f"  Détail : {_msg}\n", file=sys.stderr)
+    elif isinstance(_e, OSError):
+        print("\nERREUR AUDIO : bibliothèque PortAudio introuvable"
+              + ("" if os.name == "nt" else " — sudo apt install libportaudio2") + f"\n  Détail : {_msg}\n", file=sys.stderr)
+    raise SystemExit(2)
 from aiortc import MediaStreamTrack, RTCPeerConnection, RTCSessionDescription
 from av import AudioFrame, AudioResampler
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
