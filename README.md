@@ -2,6 +2,11 @@
 
 # 📻 LOCAL REMOTE FTX-1
 
+[![Téléchargements](https://img.shields.io/github/downloads/hakensline/local-remote-ftx1/total?label=t%C3%A9l%C3%A9chargements&color=00aa66)](../../releases)
+[![Dernière version](https://img.shields.io/github/v/release/hakensline/local-remote-ftx1?label=version&color=00aa66)](../../releases/latest)
+[![Fabrication](https://github.com/hakensline/local-remote-ftx1/actions/workflows/fabrication.yml/badge.svg)](../../actions/workflows/fabrication.yml)
+[![Licence GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
+
 **Télécommande web pour le Yaesu FTX-1** : pilotez votre poste depuis un navigateur (PC, tablette, téléphone),
 avec le son en direct, le FT8 intégré (réception, émission, QSO automatiques), le SSTV, PSK Reporter et un journal ADIF.
 Fonctionne sous **Windows** et **Linux**. Aucun logiciel à installer sur le téléphone : une simple page web.
