@@ -1,0 +1,66 @@
+# Fabrique ftx1.exe (Windows) sur les machines de GitHub.
+#  - à chaque version : créez un « tag » v1.0, v1.1… → l'.exe est joint à la page « Releases »
+#  - à la demande : onglet Actions → Fabrication → Run workflow (l'.exe est dans « Artifacts »)
+name: Fabrication
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bibliothèques
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r ftx1/requirements.txt pyinstaller
+
+      - name: Fabrication de ftx1.exe
+        run: pyinstaller --noconfirm ftx1.spec
+
+      - name: Contrôle (page intégrée, audio, WebRTC, FT8 encodage + décodage)
+        run: dist\ftx1\ftx1.exe --check
+
+      - name: Archive
+        shell: pwsh
+        run: |
+          Copy-Item README.md, LICENSE dist\ftx1\
+          Compress-Archive -Path dist\ftx1 -DestinationPath ftx1-windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ftx1-windows
+          path: ftx1-windows.zip
+
+      - name: Publication dans « Releases » (seulement pour un tag v…)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ftx1-windows.zip
+          generate_release_notes: true
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Contrôle du code sous Linux
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libportaudio2
+          pip install -r ftx1/requirements.txt
+          cd ftx1 && python server.py --check

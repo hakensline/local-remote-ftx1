@@ -1,0 +1,23 @@
+# --- Données personnelles : ne JAMAIS publier ---
+settings.json
+ft8_log.adi
+*.adi
+ftx1.env
+*.pem
+*.key
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Fabrication de l'.exe ---
+build/
+dist/
+*.zip
+
+# --- Divers ---
+.DS_Store
+Thumbs.db
+*.log

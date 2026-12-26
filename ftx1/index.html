@@ -1,0 +1,3220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Remote FTX-1</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #121212;
+            color: #00ff88;
+            text-align: center;
+            padding: 12px;
+            margin: 0;
+            font-size: 16px;
+        }
+        h2 { margin: 8px 0 12px 0; font-size: 1.3em; }
+
+        .tabs { display: flex; max-width: 520px; margin: 0 auto 12px auto; gap: 6px; }
+        .tab-btn { flex: 1; padding: 11px 6px; font-size: 0.95em; font-weight: bold; background: #1e1e1e; color: #aaa; border: 1px solid #333; border-radius: 8px; cursor: pointer; }
+        .tab-btn.active { background: #004433; color: #00ff88; border-color: #00ff88; }
+
+        .panel { background: #1e1e1e; padding: 16px; border-radius: 10px; margin: 10px auto; max-width: 520px; border: 1px solid #333; box-sizing: border-box; position: relative; }
+        .panel.tx-active { border-color: #ff3333; box-shadow: 0 0 12px rgba(255, 0, 0, 0.3); }
+        .panel.locked-panel { border-color: #ffaa00; }
+
+        .top-status-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .lock-btn { padding: 5px 10px; font-size: 0.85em; font-weight: bold; background: #2a2a2a; border: 1px solid #666; color: #ccc; border-radius: 6px; margin: 0; }
+        .lock-btn.locked { background: #664400; border-color: #ffaa00; color: #ffdd66; }
+
+        .hb3-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.78em; font-weight: bold; margin-bottom: 4px; }
+        .hb3-ok { background: #113322; color: #00ff88; border: 1px solid #00aa55; }
+        .hb3-rxonly { background: #332211; color: #ffaa44; border: 1px solid #aa6622; }
+
+        .vfo { font-size: 2.4em; margin-bottom: 6px; font-weight: bold; }
+        .meter-bg { width: 100%; height: 16px; background: #2a2a2a; border-radius: 4px; overflow: hidden; margin-top: 6px; }
+        .smeter-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #00ff88 60%, #ffaa00 80%, #ff3333 100%); transition: width 0.1s; }
+        .swr-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #00ff88 35%, #ffaa00 65%, #ff2222 85%); transition: width 0.1s; }
+        .audiometer-bar { height: 100%; width: 0%; background: #00aaff; transition: width 0.1s; }
+
+        button { font-size: 0.95em; padding: 8px 11px; margin: 3px; cursor: pointer; background: #2a2a2a; color: white; border: 1px solid #555; border-radius: 5px; font-family: monospace; }
+        button:hover:not(:disabled) { background: #3a3a3a; }
+        button:disabled, select:disabled, input:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .band-btn { background: #223344; border-color: #446688; font-weight: bold; }
+        .band-btn:hover:not(:disabled) { background: #334d66; }
+        .band-btn.rx-only-band { background: #26262e; border-color: #555566; color: #bbbbcc; }
+
+        .tuner-box { background: #1c2228; border: 1px solid #354759; border-radius: 8px; padding: 10px; margin-top: 10px; }
+        .tuner-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
+        .btn-group-inline { display: flex; gap: 4px; flex: 1; }
+        .btn-group-inline button { flex: 1; margin: 0; padding: 7px 6px; font-size: 0.85em; font-weight: bold; }
+        .mode-toggle-btn.active-tuner { background: #006644; border-color: #00ff88; color: #00ff88; }
+        .mode-toggle-btn.active-ant { background: #005577; border-color: #33bbff; color: #aaeeff; }
+        .tune-action-btn { background: #553b00; border-color: #ffaa00; color: #ffdd77; }
+
+        .mem-box { background: #182226; border: 1px solid #2d4a54; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+        .mem-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .mem-save-toggle { padding: 4px 8px; font-size: 0.8em; background: #243b44; border-color: #4a7c8c; color: #88ddff; margin: 0; font-weight: bold; }
+        .mem-save-toggle.saving { background: #aa5500; border-color: #ffaa00; color: #fff; }
+        .mem-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+        .mem-btn { margin: 0; padding: 7px 3px; font-size: 0.82em; background: #222e33; border-color: #3e5b66; color: #ccffff; display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+        .mem-btn.saving-target { border-color: #ffaa00; background: #443311; color: #ffdd77; }
+        .mem-btn small { font-size: 0.78em; color: #88bbcc; }
+
+        .cb-box { background: #23201c; border: 1px solid #554422; border-radius: 8px; padding: 10px; margin-top: 10px; }
+        .cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; text-align: left; }
+        .cb-fx-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+        .cb-fx-btn { margin: 0; padding: 8px 6px; font-size: 0.85em; font-weight: bold; background: #2e2920; border-color: #776644; color: #ddcc99; }
+        .cb-fx-btn.active { background: #885500; border-color: #ffcc00; color: #fff; }
+        .cb-fine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; text-align: left; }
+        .cb-fine-box { background: #1b1815; border: 1px solid #3f3524; border-radius: 6px; padding: 7px; }
+        .cb-fine-box label { display: block; font-size: 0.78em; color: #d5c39a; }
+        .cb-fine-box input[type="range"] { width: 100%; margin-top: 4px; }
+
+        .scan-bar { display: flex; gap: 6px; margin-top: 8px; }
+        .scan-btn { flex: 1; background: #3a2e1a; border-color: #aa8833; color: #ffdd77; font-weight: bold; padding: 9px; margin: 0; }
+        .scan-btn.scanning { background: #aa6600; color: #fff; border-color: #ffcc00; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+
+        .asc-btn { padding: 3px 8px; font-size: 0.8em; margin: 0; background: #2a2a2a; border: 1px solid #666; color: #aaa; font-weight: bold; }
+        .asc-btn.active { background: #006644; color: #00ff88; border-color: #00ff88; }
+
+        .rf-gain-box { background: #1a2422; padding: 10px; border-radius: 6px; border: 1px solid #2e5548; margin-top: 10px; text-align: left; }
+        .rf-gain-box label { font-size: 0.85em; color: #ccc; }
+        .rf-gain-box input[type="range"] { width: 100%; margin-top: 6px; }
+
+        .zoom-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+        .zoom-btn { margin: 0; padding: 9px 4px; font-weight: bold; background: #262626; border: 1px solid #555; color: #ccc; }
+        .zoom-btn.active { background: #005544; border-color: #00ff88; color: #00ff88; }
+
+        .prot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; text-align: left; }
+        .prot-box { background: #262626; padding: 8px; border-radius: 6px; border: 1px solid #3d3d3d; }
+        .prot-box label { display: block; font-size: 0.78em; color: #ccc; margin-bottom: 4px; }
+
+        select, input[type="number"], input[type="text"], input[type="file"] { font-size: 0.95em; background: #2a2a2a; color: white; border: 1px solid #555; padding: 8px; border-radius: 5px; font-family: monospace; width: 100%; box-sizing: border-box; }
+        .field-row { margin: 10px 0; text-align: left; }
+        .field-row label { display: block; font-size: 0.85em; color: #aaa; margin-bottom: 4px; }
+        .com-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+        .highlight-box { background: #252b33; padding: 10px; border-radius: 6px; border: 1px solid #3a506b; margin-top: 10px; }
+        .gain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; text-align: left; }
+        .gain-box { background: #262626; padding: 10px; border-radius: 6px; border: 1px solid #383838; }
+        .gain-box label { font-size: 0.85em; color: #ccc; }
+        .gain-box input[type="range"] { width: 100%; margin-top: 6px; }
+        .mic-gain-box { background: #262220; padding: 10px; border-radius: 6px; border: 1px solid #4a3830; margin-top: 10px; text-align: left; }
+        .mic-gain-box label { font-size: 0.85em; color: #ccc; }
+        .mic-gain-box input[type="range"] { width: 100%; margin-top: 6px; }
+
+        /* Styles SSTV RX & TX */
+        .sstv-canvas-wrap { background: #0a0a0a; border: 2px solid #335544; border-radius: 8px; padding: 6px; margin-top: 10px; }
+        #sstvCanvas { width: 100%; max-width: 480px; height: auto; background: #000; display: block; margin: 0 auto; border-radius: 4px; }
+        .sstv-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .sstv-start-btn { background: #005544; border-color: #00ff88; color: #00ff88; font-weight: bold; padding: 10px; margin: 0; }
+        .sstv-start-btn.active { background: #882200; border-color: #ff6644; color: #fff; }
+        .tone-pill { display: inline-block; padding: 4px 10px; border-radius: 4px; background: #222; border: 1px solid #444; font-size: 0.85em; margin-top: 6px; }
+
+        .sstv-tx-box { background: #241b1b; border: 1px solid #663333; border-radius: 8px; padding: 12px; margin-top: 12px; text-align: left; }
+        .sstv-tx-btn { background: #991111; border-color: #ff4444; color: #fff; font-weight: bold; padding: 11px; width: 100%; margin-top: 8px; }
+        .sstv-tx-btn:hover:not(:disabled) { background: #cc1111; }
+        .sstv-stop-btn { background: #444; border-color: #888; color: #fff; font-weight: bold; padding: 11px; width: 100%; margin-top: 6px; }
+
+        .audio-btn { background: #005588; width: 100%; font-weight: bold; margin-top: 12px; padding: 11px; }
+        .audio-btn.connected { background: #007744; }
+        .com-btn { background: #335544; width: 100%; font-weight: bold; margin-top: 8px; padding: 10px; }
+
+        .ptt-row { display: flex; gap: 8px; margin-top: 12px; align-items: stretch; flex-wrap: wrap; }
+        .ptt-latch-btn {
+            padding: 12px 14px;
+            margin: 0;
+            font-size: 0.95em;
+            font-weight: bold;
+            background: #22262e;
+            border: 1px solid #446688;
+            color: #99ccff;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .ptt-latch-btn.latched {
+            background: #aa1111;
+            border-color: #ff6666;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 50, 50, 0.5);
+        }
+        .ptt-lock-btn {
+            padding: 12px 14px;
+            margin: 0;
+            font-size: 0.95em;
+            font-weight: bold;
+            background: #2b261d;
+            border: 1px solid #776644;
+            color: #ffdd88;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .ptt-lock-btn.ptt-blocked {
+            background: #662200;
+            border-color: #ff5522;
+            color: #fff;
+        }
+
+        .ptt {
+            flex: 1;
+            background: #880000;
+            font-size: 1.2em;
+            padding: 18px;
+            font-weight: bold;
+            margin: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            touch-action: none;
+        }
+        .ptt.active { background: #ff0000; box-shadow: 0 0 15px red; }
+        .ptt.tx-forbidden { background: #332922; border-color: #775533; color: #cc9966; }
+
+        /* FT8 — disposition inspirée de Costas */
+        .panel.ft8-wide { max-width: 1180px; text-align: left; padding: 12px; }
+        .f8-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .f8-bar select { width: auto; max-width: 260px; padding: 6px; background: #222; color: #fff; border: 1px solid #555; border-radius: 5px; font-family: monospace; }
+        .f8-freq { font-size: 1.25em; font-weight: bold; color: #fff; }
+        .f8-dots { display: flex; gap: 10px; font-size: 0.8em; color: #aaa; margin-left: auto; flex-wrap: wrap; }
+        .f8-dot::before { content: '●'; margin-right: 3px; color: #555; }
+        .f8-dot.ok::before { color: #00dd77; } .f8-dot.warn::before { color: #ffaa00; } .f8-dot.bad::before { color: #ff4444; }
+        .f8-clock { font-size: 1.1em; font-weight: bold; padding: 3px 8px; border-radius: 5px; background: #222; border: 1px solid #444; }
+        .f8-clock.warn { color: #ffaa44; border-color: #aa6622; } .f8-clock.bad { color: #ff6666; border-color: #aa3333; }
+        .f8-onair { display: flex; align-items: center; gap: 10px; background: #5a0d0d; border: 1px solid #ff3333; color: #fff; padding: 8px 10px; border-radius: 8px; margin-top: 8px; font-weight: bold; flex-wrap: wrap; }
+        .f8-onair .halt { margin-left: auto; background: #ff3333; border-color: #ff8888; color: #fff; font-weight: bold; }
+        .f8-banner { padding: 7px 10px; border-radius: 8px; margin-top: 8px; font-size: 0.88em; }
+        .f8-banner.notice { background: #113322; border: 1px solid #00aa55; color: #aaffcc; }
+        .f8-banner.err { background: #3a2a10; border: 1px solid #aa7722; color: #ffcc77; }
+        .f8-banner.quiet { background: #1d2430; border: 1px solid #3b5170; color: #aaccee; }
+        .f8-callers { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+        .f8-caller { display: flex; align-items: center; gap: 8px; background: #3d2c06; border: 1px solid #cc8800; color: #ffdd88; padding: 5px 8px; border-radius: 6px; font-size: 0.88em; }
+        .f8-caller b { color: #fff; } .f8-caller .sp { margin-left: auto; }
+        .f8-caller button { margin: 0; padding: 4px 9px; }
+        .f8-card { background: #181c20; border: 1px solid #333c46; border-radius: 10px; padding: 10px; margin-top: 8px; }
+        .f8-card.live { border-color: #00aa77; }
+        .f8-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+        .f8-partner { font-size: 1.35em; font-weight: bold; color: #fff; }
+        .f8-pinfo { color: #9ab; font-size: 0.85em; margin-left: 6px; }
+        .f8-caption { font-size: 0.85em; color: #ffcc66; }
+        .f8-reports { font-size: 0.85em; color: #aaa; margin-top: 4px; }
+        .f8-reports b { color: #fff; }
+        .f8-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 8px; }
+        .f8-box { border-radius: 6px; padding: 5px 6px; font-size: 0.76em; min-height: 46px; position: relative; color: #ccc; border: 1px dashed #444; cursor: default; overflow: hidden; }
+        .f8-box .who { font-size: 0.85em; color: #888; }
+        .f8-box .txt { color: #eee; font-weight: bold; word-break: break-word; }
+        .f8-box .meta { font-size: 0.85em; color: #8a8; }
+        .f8-box.done { background: #123224; border: 1px solid #1f6b48; }
+        .f8-box.tx { background: #6a1010; border: 1px solid #ff4444; }
+        .f8-box.wait { border: 1px solid #ccaa33; background: #2a2410; }
+        .f8-box.me.todo { cursor: pointer; } .f8-box.me.todo:hover { border-color: #888; }
+        .f8-box .x2 { position: absolute; top: 3px; right: 5px; color: #ffcc66; font-weight: bold; }
+        .f8-slot { height: 6px; background: #2a2a2a; border-radius: 3px; overflow: hidden; margin-top: 8px; }
+        .f8-slot div { height: 100%; width: 0%; background: #00aaff; }
+        .f8-slot.mine div { background: #ff5555; }
+        .f8-mini-sel { width: auto; padding: 3px; background: #222; color: #fff; border: 1px solid #555; border-radius: 4px; }
+        .f8-station { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; font-size: 0.85em; color: #aaa; }
+        .f8-station button { margin: 0; padding: 4px 9px; }
+        .f8-station button.on { background: #00664a; border-color: #00ff88; color: #00ff88; }
+        .f8-station button.tuning { background: #664400; border-color: #ffaa33; color: #ffcc66; }
+        .f8-st-lbl { color: #888; }
+        .f8-sep { width: 1px; height: 18px; background: #333; margin: 0 4px; }
+        .f8-swr { position: relative; width: 140px; height: 10px; background: #2a2a2a; border-radius: 5px; overflow: hidden; }
+        .f8-swr div { height: 100%; width: 0%; background: #00cc66; transition: width 0.2s; }
+        .f8-swr.warn div { background: #ffaa00; } .f8-swr.bad div { background: #ff3333; }
+        .f8-swr-max { position: absolute; top: 0; bottom: 0; width: 2px; background: #ff5555; }
+        #ft8SwrVal { min-width: 48px; color: #fff; }
+        #ft8SwrVal.warn { color: #ffaa33; } #ft8SwrVal.bad { color: #ff5555; }
+        .f8-wd { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.85em; color: #aaa; }
+        .f8-wd b { font-size: 1.15em; color: #00ff88; min-width: 52px; text-align: right; }
+        .f8-wd-bar { flex: 1; height: 6px; background: #2a2a2a; border-radius: 3px; overflow: hidden; }
+        .f8-wd-bar div { height: 100%; width: 100%; background: #00aa66; transition: width 0.4s; }
+        .f8-wd button { margin: 0; padding: 3px 9px; }
+        .f8-wd.warn b { color: #ffaa33; } .f8-wd.warn .f8-wd-bar div { background: #cc8800; }
+        .f8-wd.bad b { color: #ff5555; } .f8-wd.bad .f8-wd-bar div { background: #cc3333; }
+        .f8-wd.idle { opacity: 0.45; }
+        .f8-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+        .f8-actions button { margin: 0; flex: 1; min-width: 110px; font-weight: bold; }
+        .f8-actions button.on { background: #00664a; border-color: #00ff88; color: #00ff88; }
+        .f8-radio { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 0.85em; color: #aaa; }
+        .f8-radio b { color: #fff; } .f8-radio button { margin: 0; padding: 4px 8px; }
+        .f8-radio input[type=range] { width: 120px; }
+        .f8-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; margin-top: 10px; }
+        @media (max-width: 900px) { .f8-grid { grid-template-columns: 1fr; } .f8-strip { grid-template-columns: repeat(2, 1fr); } }
+        .f8-sec { display: flex; justify-content: space-between; align-items: center; font-size: 0.78em; color: #888; letter-spacing: 1px; margin: 8px 0 4px 0; }
+        .f8-sec button { margin: 0; padding: 2px 8px; font-size: 0.9em; }
+        .f8-pill { background: #00557a; color: #bfefff; border-radius: 10px; padding: 1px 8px; letter-spacing: 0; }
+        .f8-table { width: 100%; border-collapse: collapse; font-size: 0.82em; }
+        .f8-table th { color: #777; font-weight: normal; text-align: left; padding: 3px; border-bottom: 1px solid #333; white-space: nowrap; }
+        .f8-table td { padding: 4px 3px; border-bottom: 1px solid #262626; white-space: nowrap; }
+        .f8-table tr { cursor: pointer; }
+        .f8-table tr:hover td { background: #222a30; }
+        .f8-table tr.sel td { background: #1d3340; }
+        .f8-table tr.partner td { background: #10302a; } .f8-table tr.partner td:first-child { box-shadow: inset 3px 0 0 #00ff88; }
+        .f8-table tr.me td { background: #3a1d1d; }
+        .f8-table tr.old td { opacity: 0.5; }
+        .f8-table td.call { color: #fff; font-weight: bold; }
+        #ft8JournalHead th[data-k], #ft8NextHead th[data-k] { cursor: pointer; user-select: none; }
+        #ft8JournalHead th[data-k]:hover, #ft8NextHead th[data-k]:hover { color: #00ff88; }
+        #ft8JournalHead th.sorted, #ft8NextHead th.sorted { color: #00ff88; }
+        .f8-calllink { color: #fff; text-decoration: underline dotted #66ccff; text-underline-offset: 3px; }
+        .f8-calllink:hover { color: #66ccff; }
+        .qmap-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 10px; }
+        .qmap-box { background: #181c20; border: 1px solid #00aa77; border-radius: 10px; width: min(1000px, 100%); height: min(680px, 100%); display: flex; flex-direction: column; overflow: hidden; }
+        .qmap-head { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: #ccc; font-size: 0.88em; flex-wrap: wrap; }
+        .qmap-head b { color: #fff; font-size: 1.15em; }
+        .qmap-head button { margin: 0; padding: 4px 9px; }
+        .qmap-head .sp { margin-left: auto; }
+        #qmapMap { flex: 1; background: #0b1520; }
+        .qmap-lbl { background: rgba(0,0,0,0.75); color: #fff; border: none; font-family: monospace; font-weight: bold; box-shadow: none; }
+        .f8-table td.act { color: #9bc; } .f8-table td.act.cq { color: #00ff88; } .f8-table td.act.you { color: #ff8888; font-weight: bold; }
+        .f8-table td button { margin: 0; padding: 3px 8px; font-size: 0.95em; }
+        .f8-table td button.answer { background: #663300; border-color: #ffaa33; color: #ffdd88; }
+        .f8-need { font-size: 0.85em; color: #ffcc44; }
+        .f8-side-box { background: #151515; border: 1px solid #2c2c2c; border-radius: 6px; padding: 6px; font-size: 0.78em; }
+        .f8-sess div { padding: 2px 0; border-bottom: 1px solid #222; color: #ccc; }
+        .ft8-log { font-size: 0.76em; color: #9a9; max-height: 260px; overflow-y: auto; background: #151515; border: 1px solid #2c2c2c; border-radius: 6px; padding: 6px; white-space: pre; }
+        .ft8-log div { cursor: default; } .ft8-log .cq { color: #00ff88; cursor: pointer; } .ft8-log .you { color: #ff8888; } .ft8-log .tx { color: #ff5555; font-weight: bold; }
+        .f8-wf-wrap { position: relative; margin-top: 10px; border: 1px solid #333; border-radius: 6px; overflow: hidden; background: #000; cursor: crosshair; }
+        .f8-wf-wrap canvas { display: block; width: 100%; }
+        #ft8Wf { height: 170px; image-rendering: pixelated; }
+        #ft8WfLbl { position: absolute; top: 0; left: 0; height: 170px; pointer-events: none; }
+        .f8-wf-scale { display: flex; justify-content: space-between; font-size: 0.7em; color: #777; padding: 1px 4px; background: #111; }
+        .f8-small { font-size: 0.76em; color: #888; margin-top: 4px; }
+        .hidden { display: none !important; }
+        .f8-scroll { overflow-x: auto; }
+        .f8-vscroll { overflow-y: auto; border: 1px solid #2c2c2c; border-radius: 6px; }
+        .f8-vscroll thead th { position: sticky; top: 0; background: #1b1b1b; z-index: 1; }
+        .f8-grid > div { min-width: 0; }
+        .f8-small { overflow-wrap: anywhere; }
+        .f8-caller { flex-wrap: wrap; }
+        @media (max-width: 600px) { .f8-caller .sp { display: none; } .f8-dots { margin-left: 0; } }
+        .status-text { font-size: 0.85em; color: #ffaa00; margin-top: 6px; }
+        .tx-error-banner { font-size: 0.85em; color: #ff5555; font-weight: bold; margin-top: 6px; }
+        .swr-warn { color: #ff4444 !important; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>LOCAL REMOTE FTX-1</h2>
+
+    <!-- Navigation par onglets -->
+    <div class="tabs">
+        <button class="tab-btn active" id="tabBtnRadio" onclick="switchTab('radio')">📻 Radio</button>
+        <button class="tab-btn" id="tabBtnFt8" onclick="switchTab('ft8')">📶 FT8</button>
+        <button class="tab-btn" id="tabBtnSstv" onclick="switchTab('sstv')">🖼️ SSTV</button>
+        <button class="tab-btn" id="tabBtnSettings" onclick="switchTab('settings')">⚙️ Réglages</button>
+    </div>
+
+    <!-- ==================== ONGLET 1 : RADIO ==================== -->
+    <div id="tabRadio">
+        <div class="panel" id="mainPanel">
+            <div class="top-status-row">
+                <span style="font-size: 0.8em; color: #aaa;" id="comBadge">Port CAT : ---</span>
+                <button class="lock-btn" id="lockBtn" onclick="toggleLock()">🔓 LOCK</button>
+            </div>
+
+            <div id="hb3Badge" class="hb3-badge hb3-ok">HB3 : Vérification...</div>
+
+            <div class="vfo" id="freqDisplay">000.000.000</div>
+            <div>
+                Mode : <strong id="modeDisplay">-</strong> |
+                Pwr : <strong id="pwrDisplay">5</strong>W |
+                ANT : <strong id="antDisplay">-</strong> |
+                TUNER : <strong id="tunerDisplay">OFF</strong>
+            </div>
+            <div style="font-size: 0.9em; margin-top: 2px;">
+                SQL : <strong id="sqlDisplay">0</strong> <span id="sqlStateBadge" style="font-size:0.85em;"></span>
+            </div>
+
+            <!-- Barre S-Mètre (toujours visible) -->
+            <div id="rxMeterBlock">
+                <div class="meter-bg"><div class="smeter-bar" id="smeterBar"></div></div>
+                <div style="font-size: 0.8em; color: #aaa; margin-top: 4px;">S-Mètre : <span id="smeterVal">0</span> / 255</div>
+            </div>
+
+            <!-- Barre TOS / SWR + Power Output fixe (toujours visible pour éviter tout décalage) -->
+            <div id="txMeterBlock" style="display: block; margin-top: 6px;">
+                <div class="meter-bg"><div class="swr-bar" id="swrBar"></div></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85em; margin-top: 4px; gap: 8px;">
+                    <span style="color: #ffaa00;" id="swrText">TOS (SWR) : 1.0 : 1</span>
+                    <span style="color: #00ff88; font-weight: bold;" id="fixedPowerOut">Pwr Out : 5 W</span>
+                </div>
+                <div style="font-size: 0.78em; color: #ff8888; margin-top: 2px; min-height: 1.1em;" id="txTimerText">Veille TX (Max 180s / TOS 2.5:1)</div>
+            </div>
+
+            <div id="txErrorBanner" class="tx-error-banner"></div>
+            <div class="ptt-row">
+                <button class="ptt-lock-btn" id="pttLockBtn" onclick="togglePttLock()" title="Bloquer ou débloquer le PTT">
+                    🔓 PTT OFF
+                </button>
+                <button class="ptt-latch-btn" id="pttLatchBtn" onclick="togglePttLatch()" title="Verrouiller le PTT en émission continue">
+                    🔒 LATCH TX
+                </button>
+                <button class="ptt lockable" id="pttBtn" oncontextmenu="return false;">
+                    PTT (Maintenir pour parler)
+                </button>
+            </div>
+        </div>
+
+        <div class="panel" id="controlsPanel">
+            <!-- 5 Mémoires Favorites Programmables -->
+            <div class="mem-box">
+                <div class="mem-header">
+                    <span style="font-size: 0.85em; color: #88ddff; font-weight: bold;">⭐ MÉMOIRES FAVORITES</span>
+                    <button class="mem-save-toggle lockable" id="memSaveBtn" onclick="toggleMemSaveMode()">💾 Mémoriser</button>
+                </div>
+                <div class="mem-grid" id="memGrid"></div>
+                <div id="memHint" style="font-size: 0.78em; color: #ffdd77; margin-top: 5px; display: none;">
+                    Cliquez sur M1..M5 pour enregistrer la fréquence et le mode actuels.
+                </div>
+            </div>
+
+            <div style="margin-bottom: 8px;">
+                <div style="font-size: 0.8em; color: #aaa; margin-bottom: 4px;">BANDES (Bleu = TX autorisé | Gris = RX seul)</div>
+                <button class="band-btn lockable" onclick="stopScan(); setBand(1850000, '1')">160m</button>
+                <button class="band-btn lockable" onclick="stopScan(); setBand(3650000, '1')">80m</button>
+                <button class="band-btn rx-only-band lockable" onclick="stopScan(); setBand(7100000, '1')">40m RX</button>
+                <button class="band-btn rx-only-band lockable" onclick="stopScan(); setBand(14200000, '2')">20m RX</button>
+                <button class="band-btn lockable" onclick="stopScan(); setBand(21250000, '2')">15m</button>
+                <button class="band-btn lockable" onclick="stopScan(); setBand(28450000, '2')">10m</button>
+                <button class="band-btn lockable" onclick="stopScan(); setBand(145500000, '4')">2m</button>
+                <button class="band-btn lockable" onclick="stopScan(); setBand(433500000, '4')">70cm</button>
+            </div>
+
+            <!-- Tuner d'Antenne (CAT AC P1 P2 P3 : P1=0 interne, P3: 0=OFF, 1=ON, 3=TUNE) -->
+            <div class="tuner-box">
+                <div style="font-size: 0.85em; color: #88ccff; font-weight: bold;">ANTENNE & TUNER (ATU)</div>
+                <div class="tuner-row">
+                    <div class="btn-group-inline">
+                        <button class="mode-toggle-btn lockable" id="ant1Btn" onclick="setAntenna('1')">ANT 1</button>
+                        <button class="mode-toggle-btn lockable" id="ant2Btn" onclick="setAntenna('2')">ANT 2</button>
+                    </div>
+                </div>
+                <div class="tuner-row">
+                    <div class="btn-group-inline">
+                        <button class="mode-toggle-btn lockable" id="tunerOnBtn" onclick="setTuner(1)">ON</button>
+                        <button class="mode-toggle-btn lockable" id="tunerOffBtn" onclick="setTuner(0)">OFF</button>
+                        <button class="tune-action-btn lockable" id="tuneStartBtn" onclick="setTuner(2)">TUNE</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canaux CB 11m & SUP + Micro SadeltA / EC-990P + Roger Beep + Scanner -->
+            <div class="cb-box">
+                <div style="font-size: 0.85em; color: #ffcc77; font-weight: bold;">CANAUX CB 11m & SUP (ÉCOUTE) + EFFETS MICRO / BOÎTE ÉCHO</div>
+                <div class="cb-grid">
+                    <div>
+                        <label style="font-size:0.8em; color:#ccc;">Normaux (CEPT) :</label>
+                        <select class="lockable" id="cbNormalSelect" onchange="stopScan(); selectCbChannel(this.value, '4')">
+                            <option value="">-- CH 1-40 --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:0.8em; color:#ccc;">Supérieurs (SUP) :</label>
+                        <select class="lockable" id="cbSupSelect" onchange="stopScan(); selectCbChannel(this.value, '2')">
+                            <option value="">-- SUP 1-40 --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="cb-fx-row">
+                    <button class="cb-fx-btn lockable" id="echoBtn" onclick="toggleEcho()">🎙️ Écho / Préampli ON</button>
+                    <button class="cb-fx-btn lockable" id="rogerBtn" onclick="toggleRoger()">🔔 Roger Beep</button>
+                </div>
+                <div class="cb-fine-grid">
+                    <div class="cb-fine-box">
+                        <label>Micro / Boîte Écho :</label>
+                        <select class="lockable" id="echoProfileSelect" style="margin-top: 4px; padding: 6px; font-size: 0.85em;"
+                                onchange="updateEchoProfile()">
+                            <option value="sadelta_std" selected>Sadelta Echo Master (Classique)</option>
+                            <option value="sadelta_plus">Sadelta Echo Master Plus</option>
+                            <option value="ec990p">Boîte d'écho EC-990P</option>
+                        </select>
+                        <label style="margin-top: 6px;">Délai Écho : <strong style="color:#ffcc77;"><span id="echoDelayVal">160</span> ms</strong></label>
+                        <input class="lockable" type="range" id="echoDelaySlider" min="60" max="420" step="10" value="160"
+                               oninput="updateEchoParams()">
+                        <label style="margin-top: 6px;">Intensité Écho : <strong style="color:#ffcc77;"><span id="echoIntVal">42</span> %</strong></label>
+                        <input class="lockable" type="range" id="echoIntSlider" min="0" max="85" step="1" value="42"
+                               oninput="updateEchoParams()">
+                        <label style="margin-top: 6px;">🎙️ Mic Gain (Préampli) : <strong style="color:#ff9955;">x<span id="echoMicGainVal">1.0</span></strong></label>
+                        <input class="lockable" type="range" id="echoMicGainSlider" min="0.1" max="4.0" step="0.1" value="1.0"
+                               oninput="updateTxGain(this.value)">
+                    </div>
+                    <div class="cb-fine-box">
+                        <label>Tonalité Roger Beep :</label>
+                        <select class="lockable" id="rogerStyleSelect" style="margin-top: 4px; padding: 6px; font-size: 0.85em;"
+                                onchange="updateRogerStyle()">
+                            <option value="sweep" selected>Classic Sweep (Echo Master)</option>
+                            <option value="sadelta_plus">Sadelta Echo Master Plus</option>
+                            <option value="sadelta_president_3">3 Bips : Sadelta Echo Master + President</option>
+                            <option value="ec990p">Boîte d'écho EC-990P</option>
+                            <option value="desc_sweep">Descente Écho (1350→920 Hz)</option>
+                            <option value="triple_pip">Triple Pip Écho (3 impulsions)</option>
+                            <option value="chirp_up">Chirp Montant (850→1650 Hz)</option>
+                            <option value="echo_tail">Queue d'Écho (répétition)</option>
+                            <option value="warble">Warble / Trille Écho</option>
+                            <option value="tone1050">Pip unique 1050 Hz</option>
+                            <option value="double">Double Pip (1100/1350 Hz)</option>
+                            <option value="tone1450">Aigu 1450 Hz</option>
+                            <option value="tone780">Grave 780 Hz</option>
+                        </select>
+                        <label style="margin-top: 6px;">Délai fin modul → Roger : <strong style="color:#ffcc77;"><span id="rogerGapVal">450</span> ms</strong></label>
+                        <input class="lockable" type="range" id="rogerGapSlider" min="0" max="2000" step="50" value="450"
+                               oninput="updateRogerGap()">
+                    </div>
+                </div>
+                <div class="scan-bar">
+                    <button class="scan-btn lockable" id="scanNormBtn" onclick="toggleScan('normal')">🔍 Scan CH 1-40</button>
+                    <button class="scan-btn lockable" id="scanSupBtn" onclick="toggleScan('sup')">🔍 Scan SUP 1-40</button>
+                </div>
+                <div id="scanStatus" style="font-size: 0.8em; color: #ffcc77; margin-top: 5px;"></div>
+            </div>
+
+            <div style="display: flex; gap: 6px; margin-top: 12px;">
+                <input class="lockable" type="number" id="freqInput" placeholder="Fréquence en Hz (ex: 21250000)">
+                <button class="lockable" onclick="stopScan(); setFreq()" style="width: 90px;">Aller</button>
+            </div>
+
+            <div style="margin-top: 10px;">
+                <button class="lockable" onclick="setMode('1')">LSB</button>
+                <button class="lockable" onclick="setMode('2')">USB</button>
+                <button class="lockable" onclick="setMode('3')">CW-U</button>
+                <button class="lockable" onclick="setMode('4')">FM</button>
+                <button class="lockable" onclick="setMode('C')">DATA-U</button>
+            </div>
+
+            <div class="gain-grid">
+                <div class="gain-box">
+                    <label>Puissance RF : <strong style="color:#00ff88;"><span id="pwrSliderVal">5</span> W</strong></label>
+                    <input class="lockable" type="range" id="pwrSlider" min="5" max="100" step="1" value="5"
+                           oninput="updatePower(this.value)">
+                </div>
+                <div class="gain-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <label>SQL : <strong style="color:#ffcc00;"><span id="sqlSliderVal">0</span></strong></label>
+                        <button class="asc-btn lockable" id="ascBtn" onclick="toggleAsc()" title="Auto Squelch Control (President)">ASC</button>
+                    </div>
+                    <input class="lockable" type="range" id="sqlSlider" min="0" max="100" step="1" value="0"
+                           oninput="updateSquelch(this.value)">
+                </div>
+            </div>
+
+            <div class="rf-gain-box">
+                <label>📡 RF Gain (Écoute RX) : <strong style="color:#00ff88;">x<span id="radioRfGainVal">2.5</span></strong></label>
+                <input class="lockable" type="range" id="radioRfGainSlider" min="0.5" max="25.0" step="0.5" value="2.5"
+                       oninput="updateRxGain(this.value)">
+            </div>
+
+            <div class="mic-gain-box">
+                <label>🎙️ Mic Gain TX (Poste) : <strong style="color:#ff9955;"><span id="micGainVal">50</span> %</strong></label>
+                <input class="lockable" type="range" id="micGainSlider" min="0" max="100" step="1" value="50"
+                       oninput="updateMicGain(this.value)">
+            </div>
+
+            <div style="margin-top: 12px; text-align: left; font-size: 0.8em; color: #aaa;">
+                Niveau audio RX :
+                <div class="meter-bg"><div class="audiometer-bar" id="rxAudioBar"></div></div>
+            </div>
+
+            <div id="statusLogQuick" class="status-text"></div>
+
+        </div>
+    </div>
+
+    <!-- ==================== ONGLET 2 : SSTV RX & TX ==================== -->
+    <div id="tabFt8" style="display: none;">
+        <div class="panel ft8-wide" id="ft8Panel">
+            <!-- Barre du haut : bande, fréquence, voyants, heure UTC -->
+            <div class="f8-bar">
+                <button class="sstv-start-btn" id="ft8ToggleBtn" onclick="toggleFt8()" style="padding: 7px 12px; margin:0;">▶ Démarrer</button>
+                <select id="ft8BandSel" onchange="ft8SelectBand(this.value)" title="Bande FT8 (✓ = émission autorisée HB3)"></select>
+                <span class="f8-freq" id="ft8Dial">--.------ MHz</span>
+                <div class="f8-dots">
+                    <span class="f8-dot" id="ft8DotRadio" title="Liaison CAT">Poste</span>
+                    <span class="f8-dot" id="ft8DotAudio" title="Niveau audio reçu">Audio</span>
+                    <span class="f8-dot" id="ft8DotDec" title="Décodeur">Décodeur</span>
+                    <span class="f8-dot" id="ft8DotPsk" title="PSK Reporter">PSK</span>
+                </div>
+                <button onclick="wsSend({action:'audio_reset'})" title="Rouvrir les cartes son (après avoir éteint/rallumé le poste)" style="margin:0; padding:5px 9px;">🔄 Audio</button>
+                <span class="f8-clock" id="ft8Utc" title="Heure UTC corrigée par NTP">--:--:--</span>
+            </div>
+
+            <!-- Bandeaux -->
+            <div class="f8-onair hidden" id="ft8OnAir">
+                <span>● ÉMISSION</span><span id="ft8OnAirMsg"></span><span id="ft8OnAirLeft" style="color:#ffaaaa;"></span>
+                <span id="ft8OnAirMeters" style="font-weight:normal; color:#ffcccc;"></span>
+                <button class="halt" onclick="ft8Halt()">■ Halt (Échap)</button>
+            </div>
+            <div class="f8-banner notice hidden" id="ft8Notice"></div>
+            <div class="f8-banner err hidden" id="ft8Err"></div>
+            <div class="f8-banner quiet hidden" id="ft8Quiet"></div>
+            <div class="f8-callers" id="ft8Callers"></div>
+
+            <!-- Carte du contact en cours -->
+            <div class="f8-card" id="ft8Card">
+                <div class="f8-card-head">
+                    <div><span class="f8-partner" id="ft8Partner">Pas en contact</span><span class="f8-pinfo" id="ft8PInfo"></span></div>
+                    <span class="f8-caption" id="ft8Caption"></span>
+                </div>
+                <div class="f8-reports">Rapport envoyé <b id="ft8RptSent">—</b> · reçu <b id="ft8RptRcvd">—</b> · <span id="ft8SlotTxt">tranche</span></div>
+                <div class="f8-strip" id="ft8Strip"></div>
+                <div class="f8-slot" id="ft8SlotWrap"><div id="ft8SlotBar"></div></div>
+                <div class="f8-wd" id="ft8Wd">
+                    <span>⏱ Chien de garde</span>
+                    <b id="ft8WdLeft">--:--</b>
+                    <div class="f8-wd-bar"><div id="ft8WdBar"></div></div>
+                    <button onclick="ft8WdReset()" title="Remettre le compteur au maximum (comme n'importe quel clic dans la page)">↺ Reset</button>
+                </div>
+                <div class="f8-actions">
+                    <button id="ft8CqBtn" onclick="ft8Cq()" title="Ctrl+Q">📣 Appel CQ</button>
+                    <button id="ft8AutoBtn" onclick="ft8Auto()" title="Appelle tout seul une station en CQ, puis la suivante">🤖 Auto-call</button>
+                    <button id="ft8AutoModeBtn" onclick="ft8AutoModeToggle()" style="flex:0 0 auto; min-width:150px;" title="Quelle station l'auto-call choisit en premier (clic pour changer)">💪 La plus forte</button>
+                    <button id="ft8ResendBtn" onclick="ft8Act('ft8_resend')" title="Ctrl+R">↻ Renvoyer</button>
+                    <button id="ft8LogNowBtn" onclick="ft8Act('ft8_log_now')" title="Ctrl+L">📝 Logger</button>
+                    <button id="ft8AbandonBtn" onclick="ft8Act('ft8_abandon')">✖ Abandonner</button>
+                </div>
+                <div class="f8-radio" id="ft8AutoStopRow">
+                    <span>⏹ Arrêt automatique (CQ / Auto-call) après</span>
+                    <select id="ft8StopMin" onchange="ft8SetAutoLimits()" class="f8-mini-sel" title="Durée maximale de la session automatique">
+                        <option value="0">pas de limite</option><option value="10">10 min</option><option value="15">15 min</option>
+                        <option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option>
+                        <option value="60">1 h</option><option value="90">1 h 30</option><option value="120">2 h</option>
+                    </select>
+                    <span>ou</span>
+                    <select id="ft8StopQsos" onchange="ft8SetAutoLimits()" class="f8-mini-sel" title="Nombre de QSO avant arrêt">
+                        <option value="0">pas de limite</option><option value="1">1 QSO</option><option value="2">2 QSO</option>
+                        <option value="3">3 QSO</option><option value="5">5 QSO</option><option value="10">10 QSO</option>
+                        <option value="15">15 QSO</option><option value="20">20 QSO</option><option value="30">30 QSO</option>
+                    </select>
+                    <b id="ft8AutoProgress"></b>
+                </div>
+                <div class="f8-radio">
+                    <span>Puissance</span>
+                    <input class="lockable" type="range" id="ft8PwrSlider" min="5" max="100" step="1" value="5" oninput="ft8Power(this.value)" title="Puissance d'émission (même réglage que l'onglet Radio)">
+                    <b id="ft8Pwr">-- W</b>
+                    <span>· Essais</span>
+                    <select id="ft8TriesSel" onchange="ft8SetTries(this.value)" title="Nombre d'appels sans réponse avant d'abandonner une station" style="width:auto; padding:3px; background:#222; color:#fff; border:1px solid #555; border-radius:4px;">
+                        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+                        <option>8</option><option>10</option><option>12</option><option>15</option>
+                    </select>
+                    <span>· Fréquence TX <b id="ft8TxOff">1500 Hz</b> <span id="ft8TxOffMode"></span></span>
+                    <button id="ft8TxAutoBtn" onclick="ft8TxOffsetAuto()" title="Choisir automatiquement un trou libre">Auto</button>
+                    <span>· Niveau audio TX</span>
+                    <input type="range" id="ft8TxLevel" min="1" max="100" value="30" oninput="ft8TxLevel(this.value)">
+                    <b id="ft8TxLevelVal">30 %</b>
+                </div>
+                <div class="f8-station">
+                    <span class="f8-st-lbl">TOS</span>
+                    <div class="f8-swr"><div id="ft8SwrBar"></div><span class="f8-swr-max" id="ft8SwrMax"></span></div>
+                    <b id="ft8SwrVal">--</b>
+                    <span class="f8-small" id="ft8SwrLast" style="margin:0;"></span>
+                    <span class="f8-sep"></span>
+                    <span class="f8-st-lbl">Antenne</span>
+                    <button class="lockable" id="ft8Ant1" onclick="ft8Antenna('1')">ANT 1</button>
+                    <button class="lockable" id="ft8Ant2" onclick="ft8Antenna('2')">ANT 2</button>
+                    <span class="f8-sep"></span>
+                    <span class="f8-st-lbl">Tuner</span>
+                    <button class="lockable" id="ft8TunOff" onclick="ft8Tuner(0)">OFF</button>
+                    <button class="lockable" id="ft8TunOn" onclick="ft8Tuner(1)">ON</button>
+                    <button class="lockable" id="ft8TunTune" onclick="ft8Tuner(2)" title="Cycle d'accord : émet une porteuse quelques secondes">TUNE</button>
+                    <b id="ft8TunState">--</b>
+                </div>
+                <div class="f8-small">Réglez le niveau audio pour que l'ALC du poste bouge à peine. Clic dans la chute d'eau = fréquence TX. Échap = arrêt immédiat.</div>
+            </div>
+
+            <div class="f8-grid">
+                <div>
+                    <div class="f8-sec"><span>À CONTACTER</span><span class="f8-pill hidden" id="ft8ListPill">Liste mise à jour</span></div>
+                    <div class="f8-scroll f8-vscroll" id="ft8NextBox"><table class="f8-table" id="ft8NextTable">
+                        <thead id="ft8NextHead"><tr><th data-k="rank" title="Ordre conseillé (t'appelle, puis CQ jamais contactés…)">#</th><th data-k="call">Indicatif</th><th data-k="grid">Loc.</th><th data-k="km">Distance</th><th data-k="act">Activité</th><th data-k="age">Entendu</th><th data-k="snr">dB</th><th>Signal</th><th data-k="last">Dernier QSO</th><th></th></tr></thead>
+                        <tbody id="ft8Next"><tr><td colspan="10" style="color:#666;">Aucune station pour l'instant.</td></tr></tbody>
+                    </table></div>
+                    <div class="f8-sec"><span>DÉJÀ CONTACTÉS SUR CETTE BANDE</span><span id="ft8RepCount"></span></div>
+                    <div class="f8-scroll"><table class="f8-table" id="ft8RepTable">
+                        <tbody id="ft8Rep"><tr><td style="color:#666;">—</td></tr></tbody>
+                    </table></div>
+                </div>
+                <div>
+                    <div class="f8-sec"><span>SESSION</span><span id="ft8SessCount"></span></div>
+                    <div class="f8-side-box f8-sess" id="ft8Session"><div style="color:#666;">Aucun QSO pour l'instant.</div></div>
+                    <div class="f8-sec"><span>MESSAGES BRUTS</span><button onclick="wsSend({action:'ft8_clear'})">🗑️</button></div>
+                    <div class="ft8-log" id="ft8Log"></div>
+                    <div class="f8-small" id="ft8Status">Arrêté</div>
+                    <div class="f8-small" id="ft8Engine" style="color:#88ddff;"></div>
+                    <div class="f8-small" id="ft8Psk"></div>
+                    <div class="f8-small" id="ft8LogInfo"></div>
+                </div>
+            </div>
+
+            <!-- Journal des QSO -->
+            <div class="f8-sec" style="margin-top:12px;">
+                <span>📒 JOURNAL <span id="ft8JournalCount" style="color:#00ff88;"></span></span>
+                <span style="display:flex; gap:4px; align-items:center;">
+                    <input type="text" id="ft8JournalFilter" placeholder="Rechercher (indicatif, bande, locator…)" oninput="renderFt8Journal()" style="padding:3px 6px; width:220px; background:#222; color:#fff; border:1px solid #555; border-radius:4px; font-family:monospace;">
+                    <button onclick="openQsoMap(null)" title="Tous les QSO sur une carte">🗺️ Carte</button>
+                    <button onclick="loadFt8Journal()" title="Recharger">🔄</button>
+                    <button onclick="window.open(withToken('/ft8/log.adi'))" title="Télécharger le fichier ADIF (à importer dans un carnet de trafic, QRZ, LoTW…)">⬇️ ADIF</button>
+                    <button id="ft8JournalToggle" onclick="toggleFt8Journal()">Masquer</button>
+                </span>
+            </div>
+            <div class="f8-scroll f8-vscroll" id="ft8JournalBox">
+                <table class="f8-table">
+                    <thead id="ft8JournalHead"><tr>
+                        <th data-k="date">Date</th><th data-k="time">UTC</th><th data-k="call">Indicatif</th><th data-k="grid">Locator</th>
+                        <th data-k="km">Distance</th><th data-k="band">Bande</th><th data-k="freq">Fréquence</th><th data-k="mode">Mode</th>
+                        <th data-k="sent">Envoyé</th><th data-k="rcvd">Reçu</th><th>PSK Reporter</th></tr></thead>
+                    <tbody id="ft8Journal"><tr><td colspan="11" style="color:#666;">Chargement…</td></tr></tbody>
+                </table>
+            </div>
+            <div class="f8-small" id="ft8JournalStats"></div>
+
+            <!-- Carte des QSO (fenêtre) -->
+            <div class="qmap-overlay hidden" id="qmapOverlay" onclick="if (event.target === this) closeQsoMap()">
+                <div class="qmap-box">
+                    <div class="qmap-head">
+                        <span id="qmapTitle"></span>
+                        <span class="sp"></span>
+                        <span id="qmapPsk"></span>
+                        <button onclick="closeQsoMap()">✕ Fermer</button>
+                    </div>
+                    <div id="qmapMap"></div>
+                </div>
+            </div>
+
+            <!-- Chute d'eau -->
+            <div class="f8-wf-wrap" id="ft8WfWrap" onclick="ft8WfClick(event)">
+                <canvas id="ft8Wf" width="512" height="170"></canvas>
+                <canvas id="ft8WfLbl" width="1024" height="170"></canvas>
+                <div class="f8-wf-scale"><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span><span>2500</span><span>3000 Hz</span></div>
+            </div>
+            <div class="f8-small">Au démarrage, le logiciel ouvre le squelch, coupe l'ASC et passe le poste en DATA-U. Émission uniquement depuis le réseau local, sur les bandes HB3. Chien de garde : rien de nouveau ne part après <span id="ft8WdMin">6</span> min sans action (réglable dans Réglages).</div>
+        </div>
+    </div>
+
+    <div id="tabSstv" style="display: none;">
+        <div class="panel">
+            <strong style="color: #fff;">🖼️ SSTV — RÉCEPTION & ÉMISSION</strong>
+
+            <div class="field-row">
+                <label>Fréquences SSTV connues (HF / 11m / ISS) :</label>
+                <select id="sstvFreqSelect" onchange="tuneSstvPreset(this.value)">
+                    <option value="">-- Choisir une fréquence SSTV --</option>
+                    <option value="3730000|1">80m : 3.730 MHz (LSB - TX OK)</option>
+                    <option value="7165000|1">40m : 7.165 MHz (LSB - RX seul)</option>
+                    <option value="7171000|1">40m : 7.171 MHz (LSB - RX seul)</option>
+                    <option value="14230000|2">20m : 14.230 MHz (USB - RX seul)</option>
+                    <option value="14233000|2">20m : 14.233 MHz (USB - RX seul)</option>
+                    <option value="21340000|2">15m : 21.340 MHz (USB - TX OK)</option>
+                    <option value="27700000|2">11m : 27.700 MHz (USB - RX seul)</option>
+                    <option value="28680000|2">10m : 28.680 MHz (USB - TX OK)</option>
+                    <option value="145800000|4">2m ISS : 145.800 MHz (FM - TX OK)</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 6px; margin-top: 6px;">
+                <input type="text" id="kiwiHostInput" placeholder="IP KiwiSDR (ex: 192.168.1.40:8073)">
+                <button onclick="importKiwiSstv()" style="width: 130px; font-size: 0.85em;">Importer Kiwi</button>
+            </div>
+            <div id="kiwiLog" style="font-size: 0.8em; color: #88ddff; margin-top: 4px;"></div>
+
+            <div class="sstv-controls">
+                <button class="sstv-start-btn" id="sstvToggleBtn" onclick="toggleSstv()">▶ Décodeur RX</button>
+                <select id="sstvModeSelect" onchange="changeSstvMode(this.value)">
+                    <option value="0" selected>RX : Auto (VIS)</option>
+                    <option value="44">Martin M1 (320×256)</option>
+                    <option value="40">Martin M2 (320×256)</option>
+                    <option value="60">Scottie S1 (320×256)</option>
+                    <option value="56">Scottie S2 (320×256)</option>
+                    <option value="8">Robot 36 (320×240)</option>
+                    <option value="93">PD 120 - ISS (640×496)</option>
+                </select>
+            </div>
+
+            <div class="tone-pill">
+                Tonalité : <strong id="sstvToneDisplay" style="color:#00ff88;">--- Hz</strong> |
+                <span id="sstvStatusDisplay" style="color:#ffcc77;">Arrêté</span>
+            </div>
+
+            <div class="sstv-canvas-wrap">
+                <canvas id="sstvCanvas" width="320" height="256"></canvas>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-top: 8px;">
+                <button onclick="clearSstvCanvas()" style="flex: 1;">🗑️ Effacer</button>
+                <button onclick="saveSstvPng()" style="flex: 1; background: #224466; border-color: #4488cc;">💾 Enregistrer PNG</button>
+            </div>
+
+            <div class="sstv-tx-box">
+                <strong style="color: #ff8888; font-size: 0.95em;">📡 ENVOYER UNE IMAGE EN SSTV (TX)</strong>
+
+                <div class="field-row" style="margin-top: 8px;">
+                    <label>1. Choisir une photo (PC ou téléphone) :</label>
+                    <input type="file" id="sstvFileInput" accept="image/*" onchange="loadImageToSstvCanvas(event)">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
+                    <div>
+                        <label style="font-size: 0.8em; color: #aaa;">Mode d'émission :</label>
+                        <select id="sstvTxModeSelect" onchange="reRenderLoadedImage()">
+                            <option value="44" selected>Martin M1 (114 s)</option>
+                            <option value="40">Martin M2 (58 s)</option>
+                            <option value="60">Scottie S1 (110 s)</option>
+                            <option value="56">Scottie S2 (71 s)</option>
+                            <option value="8">Robot 36 (36 s)</option>
+                            <option value="93">PD 120 (126 s)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8em; color: #aaa;">Texte / Indicatif :</label>
+                        <div style="display: flex; gap: 4px;">
+                            <input type="text" id="sstvOverlayText" value="" placeholder="Indicatif 73">
+                            <button onclick="applyTextOverlay()" style="margin: 0; padding: 6px 8px;" title="Incruster le texte sur l'image">OK</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="sstv-tx-btn" id="sstvTxSendBtn" onclick="sendSstvImage()">📡 Émettre l'image sur le FTX-1</button>
+                <button class="sstv-stop-btn" id="sstvTxStopBtn" onclick="stopSstvTx()" style="display: none;">⏹ Interrompre l'émission TX</button>
+
+                <div id="sstvTxProgressWrap" style="display: none; margin-top: 8px;">
+                    <div class="meter-bg"><div class="swr-bar" id="sstvTxBar" style="width: 0%;"></div></div>
+                    <div id="sstvTxStatusText" style="font-size: 0.85em; color: #ffcc77; margin-top: 4px; text-align: center;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ONGLET 3 : RÉGLAGES ==================== -->
+    <div id="tabSettings" style="display: none;">
+        <div class="panel">
+            <strong style="color: #fff;">📶 DÉCODEUR FT8</strong>
+            <div class="field-row">
+                <label>Moteur de décodage :</label>
+                <select id="ft8EngineSelect">
+                    <option value="ft8lib">ft8lib intégré (pip install ft8lib) — sans WSJT-X</option>
+                    <option value="jt9">WSJT-X (jt9.exe)</option>
+                </select>
+            </div>
+            <div class="field-row">
+                <label>Chemin de jt9.exe ou du dossier WSJT-X\bin (vide = recherche automatique) :</label>
+                <input type="text" id="ft8Jt9Path" placeholder="C:\WSJT\wsjtx\bin\jt9.exe">
+            </div>
+            <div class="com-row">
+                <div class="field-row"><label>Mon indicatif :</label><input type="text" id="ft8MyCall" placeholder="ex. HB9ABC"></div>
+                <div class="field-row"><label>Mon locator :</label><input type="text" id="ft8MyGrid" placeholder="JN36"></div>
+            </div>
+            <div class="field-row">
+                <label style="display:flex; align-items:center; gap:8px; color:#ccc; cursor:pointer;">
+                    <input type="checkbox" id="ft8PskReport" style="width:auto;" checked>
+                    Signaler les stations reçues à PSK Reporter (toutes les 5 min)
+                </label>
+            </div>
+            <div class="com-row">
+                <div class="field-row"><label>Essais sans réponse avant abandon :</label><input type="number" id="ft8MaxTries" min="1" max="15" value="4"></div>
+                <div class="field-row"><label>Chien de garde (minutes sans action, 1 à 60) :</label>
+                    <select id="ft8Watchdog">
+                        <option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option>
+                        <option value="4">4 min</option><option value="5">5 min</option><option value="6">6 min</option>
+                        <option value="8">8 min</option><option value="10">10 min</option><option value="12">12 min</option>
+                        <option value="15">15 min</option><option value="20">20 min</option>
+                        <option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option>
+                    </select>
+                </div>
+                <div class="field-row">
+                    <label style="display:flex; align-items:center; gap:8px; color:#ccc; cursor:pointer; margin-top:18px;">
+                        <input type="checkbox" id="ft8AutoLog" style="width:auto;" checked> Journal automatique (ADIF)
+                    </label>
+                </div>
+            </div>
+            <button class="com-btn" onclick="saveFt8Config()">Enregistrer et tester le décodeur</button>
+            <div id="ft8EngineLog" class="status-text"></div>
+        </div>
+
+        <!-- Accès depuis Internet / Tailscale -->
+        <div class="panel">
+            <strong style="color: #fff;">🌍 ACCÈS DEPUIS INTERNET</strong>
+            <div class="field-row">
+                <label style="display:flex; align-items:center; gap:8px; color:#ccc; cursor:pointer;">
+                    <input type="checkbox" id="remoteEnabled" style="width:auto;"> Autoriser la connexion depuis Internet / Tailscale (écoute seule)
+                </label>
+            </div>
+            <div class="field-row">
+                <label>Mot de passe pour la connexion à distance (8 caractères minimum) :</label>
+                <input type="password" id="remotePassword" autocomplete="new-password" placeholder="laisser vide pour garder le mot de passe actuel">
+            </div>
+            <button class="com-btn" onclick="saveRemoteConfig()">Enregistrer l'accès à distance</button>
+            <div id="remoteStatus" class="status-text"></div>
+            <div style="font-size:0.78em; color:#888; margin-top:6px;">
+                Depuis le réseau de la maison, rien ne change. À distance, une page de connexion demande ce mot de passe.
+                L'émission (PTT, FT8, SSTV, TUNE) reste toujours réservée au réseau local.
+                Ce réglage ne peut être modifié que depuis le réseau local.
+            </div>
+        </div>
+
+        <!-- Protections TX : TOS max, Temps de parole max -->
+        <div class="panel">
+            <strong style="color: #fff;">🛡️ PROTECTIONS TX (COUPURE AUTO)</strong>
+            <div class="prot-grid">
+                <div class="prot-box">
+                    <label>TOS (SWR) max :</label>
+                    <input type="number" id="protMaxSwrInput" min="1.5" max="6.0" step="0.1" value="2.5"
+                           onchange="applyProtections()">
+                </div>
+                <div class="prot-box">
+                    <label>Parole max (sec) :</label>
+                    <input type="number" id="protMaxTxSecInput" min="15" max="600" step="5" value="180"
+                           onchange="applyProtections()">
+                </div>
+            </div>
+            <div id="protStatusLog" style="font-size: 0.8em; color: #88ddff; margin-top: 6px;">
+                Protections actives : TOS max 2.5:1 | Temps max 180s
+            </div>
+            <div style="margin-top: 10px;">
+                <button onclick="resetAllSettings()" style="width: 100%; background: #4a2218; border-color: #cc6644; color: #ffddcc; font-weight: bold;">
+                    ♻️ Réinitialiser tous les réglages par défaut
+                </button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <strong style="color: #fff;">TAILLE D'AFFICHAGE (SANS LUNETTES)</strong>
+            <div class="field-row">
+                <label>Zoom de l'interface (mémorisé sur cet appareil) :</label>
+                <div class="zoom-grid">
+                    <button class="zoom-btn active" id="zoomBtn100" onclick="setUiScale(100)">100%</button>
+                    <button class="zoom-btn" id="zoomBtn120" onclick="setUiScale(120)">120%</button>
+                    <button class="zoom-btn" id="zoomBtn140" onclick="setUiScale(140)">140%</button>
+                    <button class="zoom-btn" id="zoomBtn160" onclick="setUiScale(160)">160%</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <strong style="color: #fff;">CONNEXION SÉRIE CAT (PORT COM)</strong>
+            <div class="field-row com-row">
+                <div>
+                    <label>Port COM (Enhanced) :</label>
+                    <select id="comPortSelect"></select>
+                </div>
+                <div>
+                    <label>Vitesse (Bauds) :</label>
+                    <select id="comBaudSelect">
+                        <option value="4800">4800</option>
+                        <option value="9600">9600</option>
+                        <option value="19200">19200</option>
+                        <option value="38400" selected>38400</option>
+                        <option value="115200">115200</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+                <button class="com-btn" onclick="connectComPort()">Connecter / Changer de port COM</button>
+                <button onclick="loadComPorts()" title="Actualiser la liste des ports COM" style="width: 45px;">↻</button>
+            </div>
+            <div id="comStatusLog" class="status-text"></div>
+        </div>
+
+        <div class="panel">
+            <strong style="color: #fff;">PÉRIPHÉRIQUES AUDIO & GAINS</strong>
+
+            <div class="field-row">
+                <label>Entrée RX Yaesu (Carte son USB du poste) :</label>
+                <select id="rxSelect" onchange="startAudio()"></select>
+            </div>
+
+            <div class="field-row">
+                <label>Sortie TX Yaesu (Carte son USB du poste) :</label>
+                <select id="txSelect" onchange="startAudio()"></select>
+            </div>
+
+            <div class="field-row highlight-box">
+                <label style="color: #66ccff; font-weight: bold;">Où écouter le son (Casque / Haut-parleurs) :</label>
+                <select id="monitorSelect" onchange="setMonitorOutput()">
+                    <option value="none">Via le navigateur uniquement (Téléphone / Local)</option>
+                </select>
+            </div>
+
+            <div class="field-row">
+                <label>Votre microphone local (Pour parler en TX) :</label>
+                <select id="localMicSelect" onchange="startAudio()"></select>
+            </div>
+
+            <div class="field-row">
+                <label>Sortie son de cet appareil (casque Bluetooth, écouteurs…) :</label>
+                <select id="localSpkSelect" onchange="applyLocalSpeaker(true)">
+                    <option value="">Par défaut (système)</option>
+                </select>
+                <div id="localSpkHint" style="font-size: 0.78em; color: #88ddff; margin-top: 4px;"></div>
+            </div>
+            <button onclick="refreshLocalDevices(true)" style="width: 100%; margin-top: 2px;">🔄 Actualiser micros / casques (après connexion Bluetooth)</button>
+
+            <div class="gain-grid">
+                <div class="gain-box">
+                    <label>Gain RX (Écoute) : <strong style="color:#00aaff;">x<span id="rxGainVal">2.5</span></strong></label>
+                    <input type="range" id="rxGainSlider" min="0.5" max="25.0" step="0.5" value="2.5"
+                           oninput="updateRxGain(this.value)">
+                </div>
+                <div class="gain-box">
+                    <label>Gain TX (Micro PC/Tel) : <strong style="color:#ff8844;">x<span id="txGainVal">1.0</span></strong></label>
+                    <input type="range" id="txGainSlider" min="0.1" max="4.0" step="0.1" value="1.0"
+                           oninput="updateTxGain(this.value)">
+                </div>
+            </div>
+
+            <button class="audio-btn" id="audioBtnSettings" onclick="startAudio()">Redémarrer l'Audio RX & TX</button>
+            <div id="statusLogSettings" class="status-text"></div>
+        </div>
+    </div>
+
+    <audio id="rxAudio" autoplay playsinline></audio>
+
+    <script>
+        // --- WEBSOCKET (reconnexion automatique) ---
+        const wsProto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const TOKEN = new URLSearchParams(location.search).get('token') || '';
+        const withToken = (url) => TOKEN ? `${url}${url.includes('?') ? '&' : '?'}token=${encodeURIComponent(TOKEN)}` : url;
+        let ws = null;
+        function wsSend(obj) {
+            if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj));
+        }
+        function connectWs() {
+            ws = new WebSocket(withToken(`${wsProto}//${location.host}/ws`));
+            ws.onopen = () => { pwrInitialized = sqlInitialized = micGainInitialized = protInitialized = gainsInitialized = effectsInitialized = false; };
+            ws.onmessage = onWsMessage;
+            ws.onclose = (e) => {
+                setPtt(false);
+                const badge = document.getElementById('comBadge');
+                badge.innerText = e.code === 4401 ? "Accès refusé (jeton)" : "Serveur injoignable — reconnexion…";
+                badge.style.color = "#ff5555";
+                if (e.code !== 4401) setTimeout(connectWs, 2000);
+            };
+        }
+        function throttle(fn, ms) {
+            let last = 0, timer = null, lastArgs;
+            return (...args) => {
+                lastArgs = args;
+                const wait = ms - (Date.now() - last);
+                if (wait <= 0) { last = Date.now(); fn(...args); }
+                else if (!timer) timer = setTimeout(() => { timer = null; last = Date.now(); fn(...lastArgs); }, wait);
+            };
+        }
+        const sendThrottled = {};
+        function sendSlider(action, value) {
+            if (!sendThrottled[action]) sendThrottled[action] = throttle(v => wsSend({ action, value: v }), 120);
+            sendThrottled[action](value);
+        }
+        const modes = {'1': 'LSB', '2': 'USB', '3': 'CW-U', '4': 'FM', '6': 'RTTY', 'C': 'DATA-U'};
+        let pwrInitialized = false;
+        let sqlInitialized = false;
+        let micGainInitialized = false;
+        let protInitialized = false;
+        let effectsInitialized = false;
+        let currentPc = null;
+        let audioStarted = false;
+        let ascActive = false;
+        let echoActive = false;
+        let rogerActive = false;
+        let lastSqlOpen = true;
+        let isLocked = false;
+        let pttLocked = false;
+        let pttLatched = false;
+        let txAllowedOnBand = false;
+        let currentFreqHz = 28450000;
+        let currentModeCode = '2';
+        let maxSwrThreshold = 2.5;
+        let maxTxSecondsThreshold = 180.0;
+        let sstvRunning = false;
+        let loadedSourceImage = null;
+        let pttHeartbeatTimer = null;
+        let lastPowerTouch = 0;
+        let gainsInitialized = false;
+        let lastCutId = null;
+        let micTrack = null;
+        let pttActive = false;
+
+        const sstvDims = {
+            44: { w: 320, h: 256 },
+            40: { w: 320, h: 256 },
+            60: { w: 320, h: 256 },
+            56: { w: 320, h: 256 },
+            8:  { w: 320, h: 240 },
+            93: { w: 640, h: 496 }
+        };
+
+        function resetAllSettings() {
+            if (!confirm("Réinitialiser les gains, effets micro/écho, Roger Beep et protections par défaut ?")) {
+                return;
+            }
+            pwrInitialized = sqlInitialized = micGainInitialized = protInitialized = gainsInitialized = effectsInitialized = false;
+            wsSend({ action: "reset_settings" });
+        }
+
+        // --- PROTECTIONS TX (TOS MAX, TEMPS PAROLE MAX) ---
+        function applyProtections() {
+            const maxSwr = parseFloat(document.getElementById('protMaxSwrInput').value) || 2.5;
+            const maxTxSec = parseFloat(document.getElementById('protMaxTxSecInput').value) || 180.0;
+
+            wsSend({
+                action: "set_protections",
+                max_swr: maxSwr,
+                max_tx_seconds: maxTxSec
+            });
+            document.getElementById('protStatusLog').innerText =
+                `Protections actives : TOS max ${maxSwr.toFixed(1)}:1 | Temps max ${Math.round(maxTxSec)}s`;
+        }
+
+        // --- NAVIGATION ONGLETS ---
+        function switchTab(tab) {
+            currentTab = tab;
+            if (tab === 'ft8') { ft8Touch(true); setTimeout(ft8WfLabels, 50); }
+            document.getElementById('tabRadio').style.display = (tab === 'radio') ? 'block' : 'none';
+            document.getElementById('tabSstv').style.display = (tab === 'sstv') ? 'block' : 'none';
+            document.getElementById('tabFt8').style.display = (tab === 'ft8') ? 'block' : 'none';
+            document.getElementById('tabBtnFt8').classList.toggle('active', tab === 'ft8');
+            document.getElementById('tabSettings').style.display = (tab === 'settings') ? 'block' : 'none';
+            document.getElementById('tabBtnRadio').classList.toggle('active', tab === 'radio');
+            document.getElementById('tabBtnSstv').classList.toggle('active', tab === 'sstv');
+            document.getElementById('tabBtnSettings').classList.toggle('active', tab === 'settings');
+        }
+
+        // --- FT8 (disposition inspirée de Costas) ---
+        let ft8Enabled = false, ft8ConfigInit = false, ft8BandsKey = '', currentTab = 'radio';
+        let ft8Decodes = [], ft8Stations = [], ft8Op = {}, ft8Sel = '', ft8Hover = false, ft8PendingRows = null;
+        let ft8LastDecodeAt = Date.now(), ft8LastVersion = -1, ft8EnabledSince = 0, ft8LastTouch = 0, ft8MyCall = '';
+        let ft8LevelTouch = 0;
+        const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+        function ft8Touch(force) {
+            const now = Date.now();
+            if (force || now - ft8LastTouch > 15000) { ft8LastTouch = now; wsSend({ action: 'ft8_touch' }); }
+        }
+        function ft8Act(action, extra) { ft8LastTouch = Date.now(); wsSend(Object.assign({ action }, extra || {})); }
+        function toggleFt8() { wsSend({ action: "ft8_enable", value: !ft8Enabled }); }
+        function ft8WdReset() { ft8Touch(true); }
+        let ft8TriesTouch = 0;
+        function ft8SetTries(v) {
+            ft8TriesTouch = Date.now();
+            document.getElementById('ft8MaxTries').value = v;
+            ft8Act('ft8_max_tries', { value: Number(v) });
+        }
+        // Station : antenne / tuner (mêmes commandes que l'onglet Radio), TOS
+        let ft8TxNow = false, ft8SwrPeak = 0, ft8SwrLastTx = null, ft8WasTx = false;
+        let ft8TuneWas = false, ft8TuneResult = null, ft8TuneShowUntil = 0;
+        function ft8Antenna(a) {
+            if (ft8TxNow) { setAudioStatus("Changement d'antenne impossible pendant l'émission."); return; }
+            ft8Touch(true); setAntenna(a);
+        }
+        function ft8Tuner(code) {
+            if (code === 2 && (ft8Op.cq_running || ft8Op.auto_call || ft8Op.partner)) {
+                if (!confirm("Un appel FT8 est en cours. Lancer quand même le cycle d'accord (porteuse) ?")) return;
+            }
+            if (ft8TxNow && code === 2) return;
+            ft8Touch(true); setTuner(code);
+        }
+        // TOS sur une échelle 1:1 -> 3:1 (au-delà : barre pleine)
+        function swrPct(v) { return Math.max(0, Math.min(100, (v - 1) / 2 * 100)); }
+        function renderFt8Station(data) {
+            const tx = !!data.tx;
+            const tuning = !!data.tuning;
+            ft8TxNow = tx;
+            const max = maxSwrThreshold || 2.5;
+            const swr = tx ? (rawToSwr(data.swr_raw) ?? 1.0) : null;
+            if (tx) { ft8SwrPeak = Math.max(ft8SwrPeak, swr); }
+            if (ft8WasTx && !tx && ft8SwrPeak > 0) { ft8SwrLastTx = ft8SwrPeak; ft8SwrPeak = 0; }
+            ft8WasTx = tx;
+            // cycle TUNE : TOS en direct, puis TOS obtenu après l'accord
+            if (tuning) ft8TuneWas = true;
+            if (ft8TuneWas && !tuning && data.tune_swr_raw > 0) { ft8TuneResult = rawToSwr(data.tune_swr_raw); ft8TuneWas = false; ft8TuneShowUntil = Date.now() + 60000; }
+            const tuneLive = tuning && data.swr_raw > 0 ? rawToSwr(data.swr_raw) : null;
+            const tuneDone = !tx && !tuning && ft8TuneResult != null && Date.now() < ft8TuneShowUntil;
+            const shown = tx ? swr : (tuning ? tuneLive : (tuneDone ? ft8TuneResult : ft8SwrLastTx));
+            const cls = shown == null ? '' : (shown >= max ? 'bad' : (shown >= max * 0.8 ? 'warn' : ''));
+            const bar = document.getElementById('ft8SwrBar');
+            bar.style.width = `${shown == null ? 0 : swrPct(shown)}%`;
+            bar.parentElement.className = 'f8-swr ' + cls;
+            document.getElementById('ft8SwrMax').style.left = `${swrPct(max)}%`;
+            const val = document.getElementById('ft8SwrVal');
+            val.innerText = shown == null ? '--' : `${shown.toFixed(1)}:1`;
+            val.className = cls;
+            document.getElementById('ft8SwrLast').innerText = tx ? '(en émission)'
+                : tuning ? (tuneLive != null ? '(accord en cours…)' : '(accord en cours, lecture…)')
+                : tuneDone ? '(après accord)'
+                : (ft8SwrLastTx != null ? '(dernière émission)' : '(pas encore émis)');
+            const ant = data.antenna || '';
+            document.getElementById('ft8Ant1').classList.toggle('on', ant === '1');
+            document.getElementById('ft8Ant2').classList.toggle('on', ant === '2');
+            document.getElementById('ft8Ant1').disabled = document.getElementById('ft8Ant2').disabled = tx || isLocked;
+            const tun = Number(data.tuner_state || 0);
+            document.getElementById('ft8TunOff').classList.toggle('on', tun === 0);
+            document.getElementById('ft8TunOn').classList.toggle('on', tun === 1);
+            document.getElementById('ft8TunTune').classList.toggle('tuning', tun === 2);
+            document.getElementById('ft8TunTune').disabled = tx || isLocked || !data.tx_allowed;
+            document.getElementById('ft8TunState').innerText = tun === 2 ? 'ACCORD…' : (tun === 1 ? 'ON' : 'OFF');
+        }
+        function ft8Halt() { wsSend({ action: 'ft8_halt' }); }
+        function ft8Call(call) { if (call) ft8Act('ft8_call', { call }); }
+        function ft8Cq() { ft8Act(ft8Op.cq_running ? 'ft8_stop_cq' : 'ft8_cq'); }
+        function ft8Auto() { ft8Act('ft8_auto', { value: !ft8Op.auto_call }); }
+        let ft8LimitsTouch = 0;
+        function ft8SetAutoLimits() {
+            ft8LimitsTouch = Date.now();
+            ft8Act('ft8_auto_limits', { minutes: Number(document.getElementById('ft8StopMin').value),
+                                         qsos: Number(document.getElementById('ft8StopQsos').value) });
+        }
+        function fmtDur(sec) {
+            const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+            return h ? `${h} h ${String(m).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+        }
+        function ft8AutoModeToggle() {
+            ft8Act('ft8_auto_mode', { value: ft8Op.auto_mode === 'far' ? 'strong' : 'far' });
+        }
+        function ft8TxOffsetAuto() { ft8Act('ft8_tx_offset', { auto: true }); }
+        function ft8TxLevel(v) {
+            ft8LevelTouch = Date.now();
+            document.getElementById('ft8TxLevelVal').innerText = `${v} %`;
+            sendSlider('ft8_tx_level', Number(v));
+        }
+        let ft8PwrTouch = 0;
+        function ft8Power(w) {
+            if (isLocked) return;
+            ft8PwrTouch = Date.now();
+            document.getElementById('ft8Pwr').innerText = `${w} W`;
+            sendSlider('set_power', Number(w));
+        }
+        function ft8SelectBand(f) { if (f) { stopScan(); setBand(Number(f), 'C'); } }
+        function ft8WfClick(ev) {
+            const r = ev.currentTarget.getBoundingClientRect();
+            const hz = Math.round((ev.clientX - r.left) / r.width * 3000 / 5) * 5;
+            if (hz >= 200 && hz <= 2900) ft8Act('ft8_tx_offset', { value: hz });
+        }
+        let remoteInit = false;
+        function saveRemoteConfig() {
+            const pw = document.getElementById('remotePassword').value;
+            const en = document.getElementById('remoteEnabled').checked;
+            if (pw && pw.length < 8) { document.getElementById('remoteStatus').innerText = 'Mot de passe trop court (8 caractères minimum).'; return; }
+            wsSend({ action: 'remote_config', enabled: en, password: pw });
+            document.getElementById('remotePassword').value = '';
+            remoteInit = false;          // relire l'état réel renvoyé par le serveur
+        }
+        function renderRemote(r) {
+            if (!r) return;
+            if (!remoteInit) { document.getElementById('remoteEnabled').checked = !!r.enabled; remoteInit = true; }
+            document.getElementById('remoteStatus').innerText =
+                (r.enabled ? '✓ Accès à distance ACTIVÉ' : 'Accès à distance désactivé') +
+                (r.has_password ? ' · mot de passe défini' : ' · aucun mot de passe') +
+                (r.enabled ? ` · ${r.sessions} session(s) ouverte(s)` : '');
+        }
+        function saveFt8Config() {
+            wsSend({
+                action: "ft8_config",
+                engine: document.getElementById('ft8EngineSelect').value,
+                jt9_path: document.getElementById('ft8Jt9Path').value,
+                my_call: document.getElementById('ft8MyCall').value,
+                my_grid: document.getElementById('ft8MyGrid').value,
+                psk_report: document.getElementById('ft8PskReport').checked,
+                auto_log: document.getElementById('ft8AutoLog').checked,
+                max_tries: Number(document.getElementById('ft8MaxTries').value || 4),
+                watchdog_min: Number(document.getElementById('ft8Watchdog').value || 6),
+            });
+            document.getElementById('ft8EngineLog').innerText = "Test du décodeur…";
+        }
+
+        // Touches : Échap = halt, Entrée = appeler la station choisie, ↑/↓ = choisir, Ctrl+Q/R/L
+        document.addEventListener('keydown', (e) => {
+            if (currentTab !== 'ft8') return;
+            if (e.key === 'Escape') { e.preventDefault(); ft8Halt(); closeQsoMap(); return; }
+            if (e.target.matches('input, select, textarea')) return;
+            ft8Touch();
+            if (e.ctrlKey && (e.key === 'q' || e.key === 'Q')) { e.preventDefault(); ft8Cq(); }
+            else if (e.ctrlKey && (e.key === 'r' || e.key === 'R')) { e.preventDefault(); ft8Act('ft8_resend'); }
+            else if (e.ctrlKey && (e.key === 'l' || e.key === 'L')) { e.preventDefault(); ft8Act('ft8_log_now'); }
+            else if (e.key === 'Enter' && ft8Sel) { e.preventDefault(); ft8Call(ft8Sel); }
+            else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                const calls = (ft8Shown.length ? ft8Shown : ft8Stations).map(s => s.call);
+                let i = calls.indexOf(ft8Sel) + (e.key === 'ArrowDown' ? 1 : -1);
+                ft8Sel = calls[Math.max(0, Math.min(calls.length - 1, i))] || '';
+                renderFt8Tables(true);
+            }
+        });
+        ['pointerdown', 'wheel'].forEach(ev => document.addEventListener(ev, () => { if (currentTab === 'ft8') ft8Touch(); }, { passive: true }));
+
+        // Hauteur d'un tableau = en-tête + n lignes ; au-delà, ascenseur
+        function fitRows(boxId, n) {
+            const box = document.getElementById(boxId);
+            const head = box.querySelector('thead');
+            const row = box.querySelector('tbody tr');
+            if (!row || !row.offsetHeight) return;
+            box.style.maxHeight = `${(head ? head.offsetHeight : 0) + row.offsetHeight * n + 2}px`;
+        }
+        window.addEventListener('resize', () => { fitRows('ft8NextBox', 15); fitRows('ft8JournalBox', 20); });
+
+        function ft8Activity(s) {
+            const m = (s.msg || '').toUpperCase().split(/\s+/);
+            const last = m[m.length - 1] || '';
+            if (s.call === ft8Op.partner) return ['you', 'En QSO avec vous'];
+            if (s.to_me) return ['you', 'Vous appelle'];
+            if (s.is_cq) return ['cq', s.age < 16 ? `Appelle CQ${s.cq_tag ? ' ' + s.cq_tag : ''}` : 'CQ (silencieux)'];
+            if (last === 'RR73' || last === '73' || last === 'RRR') return ['', `Termine avec ${s.to}`];
+            if (s.to) return ['', `En QSO avec ${s.to}`];
+            return ['', ''];
+        }
+        function ft8Spark(hist) {
+            const pts = (hist || []).slice(-6);
+            if (!pts.length) return '';
+            const w = 46, h = 14;
+            const xy = pts.map((v, i) => v == null ? null : [i * (w / 5), h - Math.max(0, Math.min(1, (v + 26) / 36)) * h]);
+            const path = xy.filter(Boolean).map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+            return `<svg width="${w}" height="${h}" style="vertical-align:middle"><path d="${path}" fill="none" stroke="#33bbff" stroke-width="1.5"/></svg>`;
+        }
+        function ft8Row(s, i, needed) {
+            const [cls, act] = ft8Activity(s);
+            const w = s.worked;
+            const lastQso = w ? `${w.last}${w.last_band ? ' ' + w.last_band : ''}` : 'Jamais';
+            const need = !w ? '<span class="f8-need">nouveau</span>' : (!w.this_band ? '<span class="f8-need">nouvelle bande</span>' : '');
+            const rowCls = [s.call === ft8Op.partner ? 'partner' : '', s.to_me ? 'me' : '', s.call === ft8Sel ? 'sel' : '', s.age > 60 ? 'old' : ''].join(' ');
+            const btn = s.call === ft8Op.partner ? '' : s.to_me ? `<button class="answer" onclick="event.stopPropagation();ft8Call('${s.call}')">Répondre</button>`
+                                : `<button onclick="event.stopPropagation();ft8Call('${s.call}')">Appeler</button>`;
+            const dist = s.km != null ? `${s.km} km${s.az != null ? ' · ' + s.az + '°' : ''}` : '';
+            const heard = s.age < 1 ? 'à l\'instant' : (s.age < 60 ? `${s.age} s` : `${Math.floor(s.age / 60)} min`);
+            return `<tr class="${rowCls}" data-call="${escapeHtml(s.call)}" title="${escapeHtml(s.msg)} — ${s.freq} Hz, DT ${s.dt}">` +
+                (needed ? `<td>${s._rank + 1}</td>` : '') +
+                `<td class="call"><a href="#" class="f8-calllink" onclick="event.preventDefault();event.stopPropagation();openStationMap('${escapeHtml(s.call)}')" title="Voir où est ${escapeHtml(s.call)} sur la carte">${escapeHtml(s.call)}</a></td><td>${escapeHtml(s.grid || '')}</td><td>${dist}</td>` +
+                `<td class="act ${cls}">${escapeHtml(act)} ${needed ? need : ''}</td><td>${heard}</td><td>${s.snr}</td>` +
+                `<td>${ft8Spark(s.hist)}</td><td>${escapeHtml(lastQso)}</td><td>${btn}</td></tr>`;
+        }
+        // Tri de la liste « À contacter » : # = ordre conseillé (par défaut)
+        let ft8NSort = { k: 'rank', dir: 1 }, ft8Shown = [];
+        function ft8NValue(s, k) {
+            switch (k) {
+                case 'rank': return s._rank;
+                case 'km': return s.km == null ? null : s.km;
+                case 'age': return s.age;
+                case 'snr': return s.snr;
+                case 'act': { const a = ft8Activity(s)[1]; return a ? a.toUpperCase() : null; }
+                case 'last': return s.worked ? s.worked.last : null;
+                default: return (s[k] || '').toUpperCase() || null;
+            }
+        }
+        function ft8NSorted(rows) {
+            const { k, dir } = ft8NSort;
+            return rows.slice().sort((a, b) => {
+                const va = ft8NValue(a, k), vb = ft8NValue(b, k);
+                if (va === vb) return a._rank - b._rank;
+                if (va === null) return 1;
+                if (vb === null) return -1;
+                return (va < vb ? -1 : 1) * dir;
+            });
+        }
+        document.getElementById('ft8NextHead').addEventListener('click', (e) => {
+            const th = e.target.closest('th[data-k]');
+            if (!th) return;
+            const k = th.dataset.k;
+            // 1er clic : distance et signal du plus grand au plus petit, le reste dans l'ordre croissant
+            const desc = ['km', 'snr'].includes(k);
+            ft8NSort = ft8NSort.k === k ? { k, dir: -ft8NSort.dir } : { k, dir: desc ? -1 : 1 };
+            renderFt8Tables(true);
+        });
+
+        function renderFt8Tables(force) {
+            if (ft8Hover && !force) { document.getElementById('ft8ListPill').classList.remove('hidden'); return; }
+            document.getElementById('ft8ListPill').classList.add('hidden');
+            ft8Stations.forEach((s, i) => { s._rank = i; });
+            const needed = ft8NSorted(ft8Stations.filter(s => !(s.worked && s.worked.this_band) || s.to_me));
+            const reps = ft8NSorted(ft8Stations.filter(s => s.worked && s.worked.this_band && !s.to_me));
+            ft8Shown = needed.concat(reps);
+            document.querySelectorAll('#ft8NextHead th[data-k]').forEach(th => {
+                const on = th.dataset.k === ft8NSort.k && ft8NSort.k !== 'rank';
+                th.classList.toggle('sorted', on);
+                th.textContent = th.textContent.replace(/ [▲▼]$/, '') + (on ? (ft8NSort.dir > 0 ? ' ▲' : ' ▼') : '');
+            });
+            document.getElementById('ft8Next').innerHTML = needed.slice(0, 80).map((s, i) => ft8Row(s, i, true)).join('')
+                || '<tr><td colspan="10" style="color:#666;">Aucune station à contacter pour l\'instant.</td></tr>';
+            document.getElementById('ft8Rep').innerHTML = reps.slice(0, 12).map((s, i) => ft8Row(s, i, false)).join('')
+                || '<tr><td style="color:#666;">—</td></tr>';
+            document.getElementById('ft8RepCount').innerText = reps.length ? `${reps.length}` : '';
+            fitRows('ft8NextBox', 15);
+        }
+        (function bindFt8Tables() {
+            ['ft8NextTable', 'ft8RepTable'].forEach(id => {
+                const t = document.getElementById(id);
+                t.addEventListener('mouseenter', () => { ft8Hover = true; });
+                t.addEventListener('mouseleave', () => { ft8Hover = false; renderFt8Tables(true); });
+                t.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-call]'); if (tr) { ft8Sel = tr.dataset.call; renderFt8Tables(true); } });
+                t.addEventListener('dblclick', (e) => { const tr = e.target.closest('tr[data-call]'); if (tr) ft8Call(tr.dataset.call); });
+            });
+            document.getElementById('ft8Log').addEventListener('dblclick', (e) => {
+                const d = e.target.closest('div[data-call]'); if (d) ft8Call(d.dataset.call);
+            });
+        })();
+
+        function renderFt8Log() {
+            const box = document.getElementById('ft8Log');
+            const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 10;
+            box.innerHTML = ft8Decodes.map(d => {
+                const t = String(d.time || '').replace(/(\d\d)(\d\d)(\d\d)/, '$1$2$3');
+                if (d.tx) return `<div class="tx">${t}  TX ${String(d.freq).padStart(4)} ~ ${escapeHtml(d.msg)}</div>`;
+                const cls = d.to_me ? 'you' : (d.is_cq ? 'cq' : '');
+                const dc = d.is_cq || d.to_me ? ` data-call="${escapeHtml(d.sender)}" title="Double-clic : appeler ${escapeHtml(d.sender)}"` : '';
+                return `<div class="${cls}"${dc}>${t} ${String(d.snr).padStart(3)} ${Number(d.dt).toFixed(1).padStart(4)} ${String(d.freq).padStart(4)} ~ ${escapeHtml(d.msg)}</div>`;
+            }).join('') || '<div style="color:#666">Rien encore.</div>';
+            if (atBottom) box.scrollTop = box.scrollHeight;
+        }
+
+        // Chute d'eau
+        const ft8Palette = (() => {
+            const stops = [[0, 0, 0, 0], [70, 0, 30, 120], [130, 0, 160, 200], [190, 240, 220, 0], [255, 255, 255, 255]];
+            const p = new Uint8ClampedArray(256 * 3);
+            for (let i = 0; i < 256; i++) {
+                let k = 0; while (k < stops.length - 2 && i > stops[k + 1][0]) k++;
+                const [a, b] = [stops[k], stops[k + 1]];
+                const t = (i - a[0]) / Math.max(1, b[0] - a[0]);
+                for (let c = 0; c < 3; c++) p[i * 3 + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * t;
+            }
+            return p;
+        })();
+        function ft8WfPush(rowsB64) {
+            const cv = document.getElementById('ft8Wf');
+            const ctx = cv.getContext('2d');
+            rowsB64.forEach(b64 => {
+                const bin = atob(b64);
+                ctx.drawImage(cv, 0, 0, cv.width, cv.height - 1, 0, 1, cv.width, cv.height - 1);
+                const img = ctx.createImageData(cv.width, 1);
+                for (let i = 0; i < cv.width && i < bin.length; i++) {
+                    const v = bin.charCodeAt(i);
+                    img.data[i * 4] = ft8Palette[v * 3]; img.data[i * 4 + 1] = ft8Palette[v * 3 + 1];
+                    img.data[i * 4 + 2] = ft8Palette[v * 3 + 2]; img.data[i * 4 + 3] = 255;
+                }
+                ctx.putImageData(img, 0, 0);
+            });
+        }
+        function ft8WfLabels() {
+            const cv = document.getElementById('ft8WfLbl');
+            const wrap = document.getElementById('ft8WfWrap');
+            if (cv.width !== wrap.clientWidth && wrap.clientWidth) cv.width = wrap.clientWidth;
+            const ctx = cv.getContext('2d');
+            const W = cv.width, H = cv.height;
+            ctx.clearRect(0, 0, W, H);
+            const x = (hz) => hz / 3000 * W;
+            const off = ft8Op.tx_offset || 1500;
+            ctx.fillStyle = 'rgba(255,40,40,0.18)'; ctx.fillRect(x(off), 0, Math.max(2, x(off + 50) - x(off)), H);
+            ctx.strokeStyle = '#ff3333'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x(off), 0); ctx.lineTo(x(off), H); ctx.stroke();
+            ctx.font = 'bold 11px monospace'; ctx.textBaseline = 'top';
+            const used = [];
+            ft8Stations.filter(s => s.age < 31).forEach(s => {
+                let y = 3; const px = x(s.freq);
+                while (used.some(u => Math.abs(u[0] - px) < 62 && u[1] === y) && y < H - 14) y += 13;
+                used.push([px, y]);
+                const w = s.worked;
+                ctx.fillStyle = (s.to_me || s.call === ft8Op.partner) ? '#ff5555' : (!w ? (s.is_cq ? '#ffcc33' : '#ffffff') : (!w.this_band ? '#66bbff' : '#999999'));
+                ctx.fillStyle = ctx.fillStyle;
+                ctx.shadowColor = '#000'; ctx.shadowBlur = 3;
+                ctx.fillText(s.call, px, y);
+                ctx.shadowBlur = 0;
+            });
+        }
+
+        // Journal des QSO (ft8_log.adi)
+        let ft8Journal = [], ft8JournalOpen = true, ft8JournalKey = '';
+        async function loadFt8Journal() {
+            try {
+                const r = await fetch(withToken('/ft8/log'));
+                if (!r.ok) throw new Error(r.status);
+                ft8Journal = (await r.json()).qsos || [];
+            } catch (e) {
+                document.getElementById('ft8Journal').innerHTML = `<tr><td colspan="10" style="color:#ff6666;">Journal illisible (${escapeHtml(e.message)})</td></tr>`;
+                return;
+            }
+            renderFt8Journal();
+        }
+        function toggleFt8Journal() {
+            ft8JournalOpen = !ft8JournalOpen;
+            document.getElementById('ft8JournalBox').classList.toggle('hidden', !ft8JournalOpen);
+            document.getElementById('ft8JournalToggle').innerText = ft8JournalOpen ? 'Masquer' : 'Afficher';
+            if (ft8JournalOpen) loadFt8Journal();
+        }
+        const PSK_BANDS = {'160m':[1800000,2000000],'80m':[3500000,4000000],'60m':[5300000,5410000],'40m':[7000000,7300000],
+            '30m':[10100000,10150000],'20m':[14000000,14350000],'17m':[18068000,18168000],'15m':[21000000,21450000],
+            '12m':[24890000,24990000],'11m':[26500000,28000000],'10m':[28000000,29700000],'6m':[50000000,54000000],
+            '2m':[144000000,148000000],'70cm':[420000000,450000000]};
+        function qsoAgeHours(q) {
+            const t = Date.parse(`${q.date}T${q.time || '00:00'}:00Z`);
+            return isNaN(t) ? 99 : (Date.now() - t) / 3600000;
+        }
+        // Carte PSK Reporter : qui a reçu cette station (txrx=tx) ou qui elle a reçu (txrx=rx) — 24 h max
+        function pskMapUrl(call, band, txrx) {
+            const b = PSK_BANDS[band];
+            return 'https://pskreporter.info/pskmap.html?preset' +
+                `&callsign=${encodeURIComponent(call)}&txrx=${txrx}&mode=FT8` +
+                (b ? `&band=${b[0]}-${b[1]}` : '') + '&timerange=86400&showsnr=1&hidelight=1';
+        }
+        // Centre d'un locator Maidenhead (4 ou 6 caractères) -> [lat, lon]
+        function gridCenter(g) {
+            g = (g || '').toUpperCase();
+            if (!/^[A-R]{2}[0-9]{2}/.test(g)) return null;
+            let lon = (g.charCodeAt(0) - 65) * 20 - 180 + Number(g[2]) * 2;
+            let lat = (g.charCodeAt(1) - 65) * 10 - 90 + Number(g[3]);
+            if (/^[A-X]{2}$/.test(g.slice(4, 6))) {
+                lon += (g.charCodeAt(4) - 65) / 12 + 1 / 24;
+                lat += (g.charCodeAt(5) - 65) / 24 + 1 / 48;
+            } else { lon += 1; lat += 0.5; }
+            return [lat, lon];
+        }
+        // Carte des QSO (Leaflet + OpenStreetMap, chargés à la première ouverture)
+        let qmap = null, qmapLayer = null, leafletReady = null;
+        function loadLeaflet() {
+            if (leafletReady) return leafletReady;
+            leafletReady = new Promise((resolve, reject) => {
+                const css = document.createElement('link');
+                css.rel = 'stylesheet';
+                css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+                document.head.appendChild(css);
+                const js = document.createElement('script');
+                js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+                js.onload = () => resolve(window.L);
+                js.onerror = () => { leafletReady = null; reject(new Error('carte indisponible (pas d\'accès Internet ?)')); };
+                document.head.appendChild(js);
+            });
+            return leafletReady;
+        }
+        function gridBounds(g) {
+            g = (g || '').toUpperCase();
+            if (!/^[A-R]{2}[0-9]{2}/.test(g)) return null;
+            const lon = (g.charCodeAt(0) - 65) * 20 - 180 + Number(g[2]) * 2;
+            const lat = (g.charCodeAt(1) - 65) * 10 - 90 + Number(g[3]);
+            if (/^[A-X]{2}$/.test(g.slice(4, 6))) {
+                const lo = lon + (g.charCodeAt(4) - 65) / 12, la = lat + (g.charCodeAt(5) - 65) / 24;
+                return [[la, lo], [la + 1 / 24, lo + 1 / 12]];
+            }
+            return [[lat, lon], [lat + 1, lon + 2]];
+        }
+        // Trajet le plus court sur le globe (orthodromie)
+        function greatCircle(a, b, n = 64) {
+            const r = Math.PI / 180, toV = ([la, lo]) => [Math.cos(la * r) * Math.cos(lo * r), Math.cos(la * r) * Math.sin(lo * r), Math.sin(la * r)];
+            const A = toV(a), B = toV(b);
+            const d = Math.acos(Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])));
+            if (d < 1e-6) return [a, b];
+            const pts = [];
+            let prevLon = null;
+            for (let i = 0; i <= n; i++) {
+                const t = i / n, k1 = Math.sin((1 - t) * d) / Math.sin(d), k2 = Math.sin(t * d) / Math.sin(d);
+                const x = k1 * A[0] + k2 * B[0], y = k1 * A[1] + k2 * B[1], z = k1 * A[2] + k2 * B[2];
+                let lon = Math.atan2(y, x) / r;
+                if (prevLon !== null) { while (lon - prevLon > 180) lon -= 360; while (lon - prevLon < -180) lon += 360; }
+                prevLon = lon;
+                pts.push([Math.atan2(z, Math.hypot(x, y)) / r, lon]);
+            }
+            return pts;
+        }
+        const BAND_COLORS = {'160m':'#7cfc00','80m':'#e550e5','60m':'#00008b','40m':'#5959ff','30m':'#62d962','20m':'#f2c40c',
+            '17m':'#f2f261','15m':'#cca166','12m':'#b22222','11m':'#00ff00','10m':'#ff69b4','6m':'#ff0000','2m':'#ff1493','70cm':'#999900'};
+        function closeQsoMap() { document.getElementById('qmapOverlay').classList.add('hidden'); }
+        // i = index d'une ligne du journal affiché, ou null = tous les QSO
+        function currentBandName() {
+            const e = Object.entries(PSK_BANDS).find(([, [lo, hi]]) => currentFreqHz >= lo && currentFreqHz < hi);
+            return e ? e[0] : '';
+        }
+        // Carte d'une station de la liste « À contacter »
+        function openStationMap(call) {
+            const s = ft8Stations.find(x => x.call === call);
+            if (!s) return;
+            const w = s.worked;
+            openQsoMap(-1, {
+                call: s.call, grid: s.grid || '', km: s.km, az: s.az, band: currentBandName(), station: true,
+                snr: s.snr, act: ft8Activity(s)[1], msg: s.msg, freq_audio: s.freq,
+                last: w ? `${w.last}${w.last_band ? ' ' + w.last_band : ''}` : 'jamais contacté',
+            });
+        }
+        let qmapStation = null;
+        function openPskStationNow(who) {
+            if (!qmapStation) return;
+            const call = who === 'moi' ? (ft8MyCall || '') : qmapStation.call;
+            window.open(pskMapUrl(call, qmapStation.band, 'tx'), '_blank', 'noopener');
+        }
+        async function openQsoMap(i, st) {
+            // tous = les QSO affichés dans le journal (la recherche s'applique aussi à la carte)
+            qmapStation = st || null;
+            const list = st ? [st] : (i === null ? ft8JournalRows : [ft8JournalRows[i]].filter(Boolean));
+            const myGrid = (document.getElementById('ft8MyGrid').value || 'JN36').toUpperCase();
+            const me = gridCenter(myGrid);
+            const title = document.getElementById('qmapTitle');
+            const pskEl = document.getElementById('qmapPsk');
+            document.getElementById('qmapOverlay').classList.remove('hidden');
+            if (i === null) {
+                const withGrid = list.filter(q => gridCenter(q.grid));
+                const flt = (document.getElementById('ft8JournalFilter').value || '').trim();
+                const bands = [...new Set(list.map(q => q.band))];
+                title.innerHTML = `<b>${list.length} QSO</b>${flt ? ` (recherche « ${escapeHtml(flt)} »)` : ''} · ${withGrid.length} avec locator · depuis ${escapeHtml(myGrid)}`;
+                pskEl.innerHTML = bands.map(b => `<span style="color:${BAND_COLORS[b] || '#ffcc33'}; font-weight:bold;">● ${escapeHtml(b)}</span>`).join(' ');
+            } else if (st) {
+                title.innerHTML = `<b>${escapeHtml(st.call)}</b> ${escapeHtml(st.grid || 'locator non transmis')}` +
+                    (st.km != null ? ` · ${st.km} km · cap ${st.az}°` : '') +
+                    ` · ${st.snr} dB · ${escapeHtml(st.act || '')} · ${escapeHtml(st.last)}`;
+                pskEl.innerHTML = `<button onclick="closeQsoMap();ft8Call('${escapeHtml(st.call)}')">📞 Appeler</button> ` +
+                    `<button onclick="openPskStationNow('lui')">📡 qui l'a reçu</button> <button onclick="openPskStationNow('moi')">📡 qui m'a reçu</button>`;
+            } else {
+                const q = list[0];
+                title.innerHTML = `<b>${escapeHtml(q.call)}</b> ${escapeHtml(q.grid || 'locator non transmis')}` +
+                    (q.km != null ? ` · ${q.km} km · cap ${q.az}°` : '') + ` · ${escapeHtml(q.band)} · ${escapeHtml(q.date)} ${escapeHtml(q.time)} UTC · ${escapeHtml(q.sent)} / ${escapeHtml(q.rcvd)}`;
+                pskEl.innerHTML = `<button onclick="openPskQso(${i},'lui')">📡 qui l'a reçu</button> <button onclick="openPskQso(${i},'moi')">📡 qui m'a reçu</button>`;
+            }
+            let L;
+            try { L = await loadLeaflet(); }
+            catch (e) { document.getElementById('qmapMap').innerHTML = `<div style="padding:20px;color:#ff8888;">${escapeHtml(e.message)}</div>`; return; }
+            if (!qmap) {
+                qmap = L.map('qmapMap', { worldCopyJump: true });
+                qmap.on('zoomend', qmapLabels);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 12, attribution: '© OpenStreetMap'
+                }).addTo(qmap);
+            }
+            if (qmapLayer) qmapLayer.remove();
+            qmapLayer = L.layerGroup().addTo(qmap);
+            setTimeout(() => qmap.invalidateSize(), 50);
+            const pts = [];
+            if (me) {
+                L.circleMarker(me, { radius: 8, color: '#00ff88', fillColor: '#00ff88', fillOpacity: 0.9 })
+                    .bindTooltip(`${ft8MyCall || 'Moi'} ${myGrid}`, { permanent: true, direction: 'top', className: 'qmap-lbl' }).addTo(qmapLayer);
+                pts.push(me);
+            }
+            list.forEach(q => {
+                const c = gridCenter(q.grid);
+                if (!c) return;
+                const b = gridBounds(q.grid);
+                if (list.length === 1 && b) L.rectangle(b, { color: '#ff5555', weight: 1, fillOpacity: 0.12 }).addTo(qmapLayer);
+                const col = list.length === 1 ? '#ff5555' : (BAND_COLORS[q.band] || '#ffcc33');
+                if (me) L.polyline(greatCircle(me, c), { color: list.length === 1 ? '#ffcc33' : col, weight: list.length === 1 ? 3 : 1.5, opacity: 0.8 }).addTo(qmapLayer);
+                L.circleMarker(c, { radius: 6, color: col, fillColor: col, fillOpacity: 0.9 })
+                    .bindTooltip(`${q.call} ${q.grid}${q.km != null ? ' · ' + q.km + ' km' : ''}`, { direction: 'top', className: 'qmap-lbl qmap-q' })
+                    .bindPopup(q.station
+                        ? `<b>${escapeHtml(q.call)}</b> ${escapeHtml(q.grid)}<br>${q.km != null ? q.km + ' km, cap ' + q.az + '°<br>' : ''}${q.snr} dB · ${escapeHtml(q.act || '')}<br>${escapeHtml(q.msg || '')}`
+                        : `<b>${escapeHtml(q.call)}</b> ${escapeHtml(q.grid)}<br>${q.km != null ? q.km + ' km, cap ' + q.az + '°<br>' : ''}${escapeHtml(q.band)} · ${escapeHtml(q.date)} ${escapeHtml(q.time)} UTC<br>Envoyé ${escapeHtml(q.sent)} · reçu ${escapeHtml(q.rcvd)}`)
+                    .addTo(qmapLayer);
+                pts.push(c);
+            });
+            // étiquettes : toujours visibles si peu de QSO, sinon en zoomant (ou au survol de la souris)
+            qmapManyLabels = list.length > 8;
+            if (pts.length >= 2) qmap.fitBounds(L.latLngBounds(pts).pad(0.25), { maxZoom: 7 });
+            else if (pts.length === 1) qmap.setView(pts[0], 5);
+            else qmap.setView([47, 8], 4);
+            qmapLabels();
+        }
+        let qmapManyLabels = false;
+        function qmapLabels() {
+            if (!qmap || !qmapLayer) return;
+            const show = !qmapManyLabels || qmap.getZoom() >= 7;
+            qmapLayer.eachLayer(l => {
+                const t = l.getTooltip && l.getTooltip();
+                if (!t || !(t.options.className || '').includes('qmap-q')) return;
+                if (show) { t.options.permanent = true; l.openTooltip(); }
+                else { t.options.permanent = false; l.closeTooltip(); }
+            });
+        }
+        function openPskStation(i) { openQsoMap(i); }
+        function openPskQso(i, who) {
+            const q = ft8JournalRows[i];
+            if (!q) return;
+            if (qsoAgeHours(q) > 24 && !confirm(`PSK Reporter ne garde que les dernières 24 h :\nle QSO avec ${q.call} du ${q.date} n'y sera plus.\nOuvrir quand même la carte (activité actuelle) ?`)) return;
+            const url = who === 'moi' ? pskMapUrl(ft8MyCall || '', q.band, 'tx') : pskMapUrl(q.call, q.band, 'tx');
+            window.open(url, '_blank', 'noopener');
+        }
+        let ft8JournalRows = [], ft8JSort = { k: 'date', dir: -1 };
+        function ft8JValue(q, k) {
+            switch (k) {
+                case 'date': return `${q.date} ${q.time}`;              // date = date + heure
+                case 'time': return q.time || '';
+                case 'km': return q.km == null ? null : Number(q.km);
+                case 'freq': return q.freq ? Number(q.freq) : null;
+                case 'band': return q.freq ? Number(q.freq) : (PSK_BANDS[q.band] || [0])[0];
+                case 'sent': case 'rcvd': { const v = parseInt(q[k], 10); return isNaN(v) ? null : v; }
+                default: return (q[k] || '').toUpperCase() || null;
+            }
+        }
+        function ft8JSorted(rows) {
+            const { k, dir } = ft8JSort;
+            return rows.slice().sort((a, b) => {
+                const va = ft8JValue(a, k), vb = ft8JValue(b, k);
+                if (va === vb) return (`${b.date} ${b.time}`).localeCompare(`${a.date} ${a.time}`);
+                if (va === null) return 1;                               // vides toujours en bas
+                if (vb === null) return -1;
+                return (va < vb ? -1 : 1) * dir;
+            });
+        }
+        document.getElementById('ft8JournalHead').addEventListener('click', (e) => {
+            const th = e.target.closest('th[data-k]');
+            if (!th) return;
+            const k = th.dataset.k;
+            // 1er clic : distance / dates / rapports du plus grand au plus petit ; texte de A à Z
+            const numFirstDesc = ['date', 'time', 'km', 'freq', 'band', 'sent', 'rcvd'].includes(k);
+            ft8JSort = ft8JSort.k === k ? { k, dir: -ft8JSort.dir } : { k, dir: numFirstDesc ? -1 : 1 };
+            renderFt8Journal();
+        });
+
+        function renderFt8Journal() {
+            const f = (document.getElementById('ft8JournalFilter').value || '').trim().toUpperCase();
+            const rows = ft8JSorted(f ? ft8Journal.filter(q => [q.call, q.grid, q.band, q.date].join(' ').toUpperCase().includes(f)) : ft8Journal);
+            document.querySelectorAll('#ft8JournalHead th[data-k]').forEach(th => {
+                const on = th.dataset.k === ft8JSort.k;
+                th.classList.toggle('sorted', on);
+                th.textContent = th.textContent.replace(/ [▲▼]$/, '') + (on ? (ft8JSort.dir > 0 ? ' ▲' : ' ▼') : '');
+            });
+            document.getElementById('ft8JournalCount').innerText = ft8Journal.length ? `${ft8Journal.length} QSO` : '';
+            ft8JournalRows = rows;
+            document.getElementById('ft8Journal').innerHTML = rows.map((q, i) => {
+                const old = qsoAgeHours(q) > 24;
+                return `<tr onclick="openQsoMap(${i})" title="Clic : voir ${escapeHtml(q.call)} sur la carte"${old ? ' class="old"' : ''}><td>${escapeHtml(q.date)}</td><td>${escapeHtml(q.time)}</td><td class="call"><a href="#" class="f8-calllink" onclick="event.preventDefault();event.stopPropagation();openQsoMap(${i})" title="Voir où est ${escapeHtml(q.call)} sur une carte">${escapeHtml(q.call)}</a></td>` +
+                `<td>${escapeHtml(q.grid)}</td><td>${q.km != null ? q.km + ' km' : ''}</td><td>${escapeHtml(q.band)}</td>` +
+                `<td>${q.freq ? Number(q.freq).toFixed(6) : ''}</td><td>${escapeHtml(q.mode)}</td>` +
+                `<td>${escapeHtml(q.sent)}</td><td>${escapeHtml(q.rcvd)}</td>` +
+                `<td><button onclick="event.stopPropagation();openPskQso(${i},'lui')" title="Qui a reçu ${escapeHtml(q.call)} (24 h)">📡 ${escapeHtml(q.call)}</button> ` +
+                `<button onclick="event.stopPropagation();openPskQso(${i},'moi')" title="Qui m'a reçu sur ${escapeHtml(q.band)} (24 h)">📡 moi</button></td></tr>`;
+            }).join('')
+                || `<tr><td colspan="11" style="color:#666;">${ft8Journal.length ? 'Aucun QSO ne correspond.' : 'Aucun QSO enregistré pour l\'instant.'}</td></tr>`;
+            fitRows('ft8JournalBox', 20);
+            const calls = new Set(ft8Journal.map(q => q.call)), grids = new Set(ft8Journal.map(q => (q.grid || '').slice(0, 4)).filter(Boolean));
+            const bands = {}; ft8Journal.forEach(q => { bands[q.band] = (bands[q.band] || 0) + 1; });
+            const far = ft8Journal.reduce((m, q) => (q.km != null && (!m || q.km > m.km)) ? q : m, null);
+            document.getElementById('ft8JournalStats').innerText = ft8Journal.length ?
+                `${calls.size} indicatif(s) différent(s) · ${grids.size} locator(s) · ` +
+                Object.entries(bands).map(([b, n]) => `${b} : ${n}`).join(', ') +
+                (far ? ` · plus loin : ${far.call} (${far.km} km)` : '') : '';
+        }
+
+        function renderFt8Bands(freqs, txBands, freqHz) {
+            const key = JSON.stringify([freqs, txBands]);
+            const sel = document.getElementById('ft8BandSel');
+            if (key !== ft8BandsKey) {
+                ft8BandsKey = key;
+                sel.innerHTML = '<option value="">— bande FT8 —</option>' + (freqs || []).map(([name, f]) => {
+                    const ok = (txBands || []).some(([lo, hi]) => f >= lo && f <= hi);
+                    return `<option value="${f}">${name} ${(f / 1e6).toFixed(3)} ${ok ? '✓ TX' : '(écoute)'}</option>`;
+                }).join('');
+            }
+            const match = (freqs || []).find(([, f]) => Math.abs(f - freqHz) < 3000);
+            if (document.activeElement !== sel) sel.value = match ? String(match[1]) : '';
+        }
+        function ft8Dot(id, state, title) {
+            const el = document.getElementById(id);
+            el.className = 'f8-dot ' + state;
+            if (title) el.title = title;
+        }
+
+        function renderFt8(f8, txBands, data) {
+            data = data || {};
+            const wasEnabled = ft8Enabled;
+            ft8Enabled = !!f8.enabled;
+            if (ft8Enabled && !wasEnabled) { ft8EnabledSince = Date.now(); ft8LastDecodeAt = Date.now(); }
+            ft8MyCall = f8.my_call || '';
+            {   // texte SSTV par défaut : mon indicatif
+                const ov = document.getElementById('sstvOverlayText');
+                if (ov && !ov.value && ft8MyCall && document.activeElement !== ov) ov.value = `${ft8MyCall} 73`;
+            }
+            const op = f8.op || {};
+            ft8Op = op;
+            const btn = document.getElementById('ft8ToggleBtn');
+            btn.innerText = ft8Enabled ? '⏹ Arrêter' : '▶ Démarrer';
+            btn.classList.toggle('active', ft8Enabled);
+
+            // barre du haut
+            const freqHz = parseInt(data.freq, 10);
+            document.getElementById('ft8Dial').innerText = isNaN(freqHz) ? '--.------ MHz' : `${(freqHz / 1e6).toFixed(6)} MHz`;
+            renderFt8Bands(f8.freqs, txBands, freqHz);
+            const utc = document.getElementById('ft8Utc');
+            utc.innerText = f8.utc;
+            const off = Math.abs(Number(f8.dt_corr || 0));
+            utc.className = 'f8-clock' + (!f8.ntp_ok ? ' warn' : (off > 2 ? ' bad' : (off > 0.5 ? ' warn' : '')));
+            utc.title = `Heure UTC corrigée : ${Number(f8.clock_offset || 0) >= 0 ? '+' : ''}${Number(f8.clock_offset || 0).toFixed(2)} s ` +
+                        `${f8.ntp_ok ? '(NTP ' + (f8.ntp_server || '') + ')' : '(sans NTP)'}, recalage DT ${Number(f8.dt_corr || 0).toFixed(2)} s`;
+            const catAnswers = data.com_connected && !isNaN(parseInt(data.freq, 10)) && parseInt(data.freq, 10) > 0;
+            ft8Dot('ft8DotRadio', !data.com_connected ? 'bad' : (catAnswers ? 'ok' : 'warn'),
+                   !data.com_connected ? 'Port CAT non connecté'
+                   : (catAnswers ? `CAT ${data.com_port}` : `Port ${data.com_port} ouvert, mais le poste ne répond pas (mauvais port ou vitesse ?)`));
+            const lv = Number(f8.level_db);
+            ft8Dot('ft8DotAudio', !ft8Enabled ? '' : (lv > -6 ? 'bad' : (lv < -65 ? 'warn' : 'ok')), ft8Enabled ? `Audio ${lv.toFixed(0)} dB` : 'Arrêté');
+            const engOk = !/introuvable|absent|impossible|Erreur/i.test(f8.engine_msg || '');
+            ft8Dot('ft8DotDec', !ft8Enabled ? '' : (engOk ? 'ok' : 'bad'), f8.engine_msg || '');
+            const psk = f8.psk || {};
+            ft8Dot('ft8DotPsk', !psk.enabled ? '' : (psk.status && psk.status.includes('impossible') ? 'warn' : 'ok'), psk.status || 'PSK Reporter');
+
+            renderFt8Station(data);
+
+            // bandeau ON AIR
+            const onAir = document.getElementById('ft8OnAir');
+            const air = op.on_air;
+            onAir.classList.toggle('hidden', !(data.tx && data.tx_source === 'ft8' && air));
+            if (air) {
+                document.getElementById('ft8OnAirMsg').innerText = air.msg;
+                document.getElementById('ft8OnAirLeft').innerText = `${Math.ceil(air.left)} s`;
+                const swr = rawToSwr(data.swr_raw);
+                document.getElementById('ft8OnAirMeters').innerText = `${data.power} W · ROS ${swr ? swr.toFixed(1) : '--'}:1`;
+            }
+            const notice = document.getElementById('ft8Notice');
+            notice.classList.toggle('hidden', !op.notice);
+            notice.innerText = op.notice || '';
+            const err = document.getElementById('ft8Err');
+            const errTxt = op.watchdog_msg || ((data.tx_error && !/^[✓✗]/.test(data.tx_error)) ? data.tx_error : '');
+            err.classList.toggle('hidden', !errTxt);
+            err.innerText = errTxt;
+
+            // pourquoi c'est calme
+            if (f8.version !== ft8LastVersion) { if (f8.last_count > 0) ft8LastDecodeAt = Date.now(); ft8LastVersion = f8.version; }
+            const quiet = document.getElementById('ft8Quiet');
+            let why = '';
+            if (ft8Enabled && Date.now() - ft8LastDecodeAt > 35000 && Date.now() - ft8EnabledSince > 35000) {
+                if (!engOk) why = `Décodeur : ${f8.engine_msg}`;
+                else if (lv < -65) why = 'Aucun décodage : presque pas d\'audio. Vérifiez la carte son RX du poste et le gain.';
+                else if (lv > -6) why = 'Aucun décodage : audio saturé. Baissez le gain RX.';
+                else if (!f8.ntp_ok) why = 'Aucun décodage : heure non synchronisée (NTP indisponible). Vérifiez l\'heure de Windows.';
+                else if (!['C', '8', 'A', 'F'].includes(data.mode)) why = 'Aucun décodage : le poste n\'est pas en mode DATA.';
+                else if (!(f8.freqs || []).some(([, f]) => Math.abs(f - freqHz) < 3000)) why = 'Aucun décodage : la fréquence n\'est pas une fréquence FT8 habituelle.';
+                else why = 'Aucun décodage depuis 2 tranches : bande calme ou propagation fermée.';
+            }
+            quiet.classList.toggle('hidden', !why);
+            quiet.innerText = why;
+
+            // vous appellent
+            document.getElementById('ft8Callers').innerHTML = (op.callers || []).map(c =>
+                `<div class="f8-caller">📞 <b>${escapeHtml(c.call)}</b> vous appelle : ${escapeHtml(c.msg)} <span>(${c.snr} dB, ${c.freq} Hz)</span>` +
+                `<span class="sp"></span><button onclick="ft8Call('${escapeHtml(c.call)}')">${op.partner ? 'Répondre (abandonne le QSO)' : 'Répondre'}</button>` +
+                `<button onclick="ft8Act('ft8_dismiss',{call:'${escapeHtml(c.call)}'})">✕</button></div>`).join('');
+
+            // carte du contact
+            document.getElementById('ft8Card').classList.toggle('live', !!op.partner || !!op.cq_running);
+            document.getElementById('ft8Partner').innerText = op.partner || (op.cq_running ? `CQ ${ft8MyCall}` : 'Pas en contact');
+            document.getElementById('ft8PInfo').innerText = op.partner ? [op.grid, op.km != null ? `${op.km} km` : '', op.az != null ? `${op.az}°` : ''].filter(Boolean).join(' · ') : '';
+            let cap = op.caption || '';
+            if (op.cq_running && !op.partner) cap += op.cq_count ? ` — ${op.cq_count} CQ sans réponse` : '';
+            if (op.partner && op.tries) cap += ` — essai ${op.tries}/${op.max_tries}`;
+            document.getElementById('ft8Caption').innerText = cap;
+            document.getElementById('ft8RptSent').innerText = op.rpt_sent || '—';
+            document.getElementById('ft8RptRcvd').innerText = op.rpt_rcvd || '—';
+            const par = op.tx_parity;
+            const mine = par != null && par === f8.slot_parity;
+            document.getElementById('ft8SlotTxt').innerText = (par == null ? 'tranche' : `j'émets en ${par === 0 ? ':00/:30' : ':15/:45'}`) +
+                ` · reste ${Math.ceil(f8.slot_left)} s`;
+            document.getElementById('ft8SlotWrap').classList.toggle('mine', mine && !!op.next_msg);
+            document.getElementById('ft8SlotBar').style.width = `${(15 - f8.slot_left) / 15 * 100}%`;
+            const boxes = op.boxes && op.boxes.length ? op.boxes : [
+                { who: 'me', text: 'Appel', state: 'todo' }, { who: 'them', text: 'Rapport', state: 'todo' },
+                { who: 'me', text: 'R-rapport', state: 'todo' }, { who: 'them', text: 'RR73', state: 'todo' }, { who: 'me', text: '73', state: 'todo' }];
+            document.getElementById('ft8Strip').innerHTML = boxes.map((b, i) => {
+                const meta = b.state === 'tx' && air ? `émission… ${Math.ceil(air.left)} s` : (b.state === 'wait' ? 'attendu' : (b.t || ''));
+                const click = b.who === 'me' && b.state === 'todo' && op.boxes && op.boxes.length ? ` onclick="ft8Act('ft8_pick_box',{index:${i}})" title="Envoyer ce message au prochain tour"` : '';
+                return `<div class="f8-box ${b.who} ${b.state}"${click}><div class="who">${b.who === 'me' ? 'moi' : 'lui'}</div>` +
+                       `<div class="txt">${escapeHtml(b.text)}</div><div class="meta">${escapeHtml(meta)}</div>` +
+                       `${b.count > 1 ? `<span class="x2">×${b.count}</span>` : ''}</div>`;
+            }).join('');
+            const cqBtn = document.getElementById('ft8CqBtn');
+            cqBtn.innerText = op.cq_running ? '⏹ Stop CQ' : '📣 Appel CQ';
+            cqBtn.classList.toggle('on', !!op.cq_running);
+            const autoBtn = document.getElementById('ft8AutoBtn');
+            autoBtn.innerText = op.auto_call ? '⏹ Stop auto-call' : '🤖 Auto-call';
+            autoBtn.classList.toggle('on', !!op.auto_call);
+            {   // arrêt automatique : réglages + progression
+                const selM = document.getElementById('ft8StopMin'), selQ = document.getElementById('ft8StopQsos');
+                if (Date.now() - ft8LimitsTouch > 2000) {
+                    for (const [sel, v] of [[selM, op.auto_stop_min], [selQ, op.auto_stop_qsos]]) {
+                        if (v == null || document.activeElement === sel) continue;
+                        if (![...sel.options].some(o => o.value === String(v))) sel.add(new Option(String(v), String(v)));
+                        sel.value = String(v);
+                    }
+                }
+                const running = op.cq_running || op.auto_call;
+                const parts = [];
+                if (running) {
+                    parts.push(op.auto_stop_min ? `${fmtDur(op.auto_elapsed)} / ${op.auto_stop_min} min` : `depuis ${fmtDur(op.auto_elapsed)}`);
+                    parts.push(op.auto_stop_qsos ? `${op.auto_qsos} / ${op.auto_stop_qsos} QSO` : `${op.auto_qsos} QSO`);
+                }
+                document.getElementById('ft8AutoProgress').innerText = running ? '· ' + parts.join(' · ') : (op.auto_stop_msg ? '· ' + op.auto_stop_msg : '');
+            }
+            const amb = document.getElementById('ft8AutoModeBtn');
+            amb.innerText = op.auto_mode === 'far' ? '🌍 La plus lointaine' : '💪 La plus forte';
+            amb.title = (op.auto_mode === 'far'
+                ? "L'auto-call appelle d'abord la station la plus lointaine (jamais contactée d'abord). Clic : passer à « la plus forte »."
+                : "L'auto-call appelle d'abord la station la plus forte (jamais contactée d'abord). Clic : passer à « la plus lointaine ».");
+            document.getElementById('ft8ResendBtn').disabled = !(op.stage >= 0);
+            document.getElementById('ft8LogNowBtn').disabled = !(op.partner && op.rpt_sent && op.rpt_rcvd && !op.logged);
+            document.getElementById('ft8AbandonBtn').disabled = !(op.partner || op.cq_running || op.auto_call);
+            if (Date.now() - ft8PwrTouch > 2000) {
+                document.getElementById('ft8Pwr').innerText = `${data.power ?? '--'} W`;
+                if (data.power != null) document.getElementById('ft8PwrSlider').value = data.power;
+            }
+            document.getElementById('ft8WdMin').innerText = op.watchdog_min || 6;
+            {   // compte à rebours du chien de garde
+                const total = (op.watchdog_min || 6) * 60, left = Math.max(0, op.watchdog_left ?? total);
+                const active = !!(op.cq_running || op.auto_call || op.partner);
+                const wd = document.getElementById('ft8Wd');
+                document.getElementById('ft8WdLeft').innerText = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+                document.getElementById('ft8WdBar').style.width = `${left / total * 100}%`;
+                wd.className = 'f8-wd' + (left < 60 ? ' bad' : (left < Math.min(300, total / 4) ? ' warn' : '')) + (active ? '' : ' idle');
+                wd.title = active ? `L'émission automatique s'arrête dans ${Math.ceil(left / 60)} min sans action de ta part`
+                                  : 'Pas d\'émission automatique en cours';
+            }
+            if (Date.now() - ft8TriesTouch > 2000 && op.max_tries) {
+                const sel = document.getElementById('ft8TriesSel');
+                if (![...sel.options].some(o => o.value === String(op.max_tries))) sel.add(new Option(op.max_tries, op.max_tries));
+                if (document.activeElement !== sel) sel.value = String(op.max_tries);
+            }
+            document.getElementById('ft8TxOff').innerText = `${op.tx_offset || 1500} Hz`;
+            document.getElementById('ft8TxOffMode').innerText = op.tx_offset_auto ? '(auto)' : '(manuel)';
+            document.getElementById('ft8TxAutoBtn').disabled = !!op.tx_offset_auto;
+            if (Date.now() - ft8LevelTouch > 2000 && op.tx_level) {
+                document.getElementById('ft8TxLevel').value = op.tx_level;
+                document.getElementById('ft8TxLevelVal').innerText = `${op.tx_level} %`;
+            }
+
+            // session
+            const sess = op.session || [];
+            document.getElementById('ft8SessCount').innerText = sess.length ? `${sess.length} QSO` : '';
+            document.getElementById('ft8Session').innerHTML = sess.map(q =>
+                `<div>${q.time} <b style="color:#fff">${escapeHtml(q.call)}</b> ${escapeHtml(q.grid || '')} ${q.km != null ? q.km + ' km' : ''} ${q.band} · ${q.sent}/${q.rcvd}</div>`).join('')
+                || '<div style="color:#666;">Aucun QSO pour l\'instant.</div>';
+            const jKey = `${sess.length}|${sess[0] ? sess[0].call + sess[0].time : ''}`;
+            if (jKey !== ft8JournalKey) { ft8JournalKey = jKey; loadFt8Journal(); }
+            document.getElementById('ft8LogInfo').innerText = `Journal ADIF : ft8_log.adi (${op.log_count || 0} indicatif(s) déjà contacté(s))`;
+
+            // état / moteur / PSK
+            document.getElementById('ft8Status').innerText = f8.status + (f8.decode_ms ? ` — décodé en ${(f8.decode_ms / 1000).toFixed(1)} s` : '');
+            document.getElementById('ft8Engine').innerText = f8.engine_msg || '';
+            const pskEl = document.getElementById('ft8Psk');
+            if (!psk.enabled) {
+                pskEl.innerHTML = 'PSK Reporter : désactivé' + (f8.psk_report ? ' (indicatif manquant)' : '');
+            } else {
+                const map = `https://pskreporter.info/pskmap.html?preset&callsign=${encodeURIComponent(f8.my_call)}&timerange=3600&hideunrec=1&blankifnone=1`;
+                pskEl.innerHTML = `PSK Reporter : ${psk.sent} signalée(s), ${psk.pending} en attente, envoi dans ${Math.ceil(psk.next_s / 60)} min` +
+                    (psk.status && psk.status.includes('impossible') ? ` — <span style="color:#ff6666">${escapeHtml(psk.status)}</span>` : '') +
+                    ` — <a href="${map}" target="_blank" rel="noopener" style="color:#66ccff;">voir la carte</a>`;
+            }
+            if (!ft8ConfigInit) {
+                document.getElementById('ft8EngineSelect').value = f8.engine;
+                document.getElementById('ft8Jt9Path').value = f8.jt9_path || '';
+                document.getElementById('ft8MyCall').value = f8.my_call || '';
+                document.getElementById('ft8MyGrid').value = f8.my_grid || '';
+                document.getElementById('ft8PskReport').checked = f8.psk_report !== false;
+                document.getElementById('ft8AutoLog').checked = op.auto_log !== false;
+                document.getElementById('ft8MaxTries').value = op.max_tries || 4;
+                document.getElementById('ft8Watchdog').value = String(op.watchdog_min || 6);
+                ft8ConfigInit = true;
+            }
+            if (f8.stations) { ft8Stations = f8.stations; renderFt8Tables(false); }
+            if (f8.decodes) { ft8Decodes = f8.decodes; renderFt8Log(); }
+            if (f8.wf && f8.wf.length && currentTab === 'ft8') ft8WfPush(f8.wf);
+            if (currentTab === 'ft8') ft8WfLabels();
+        }
+
+        // --- MICRO SADELTA / EC-990P & ROGER BEEP ---
+        function toggleEcho() {
+            if (isLocked) return;
+            echoActive = !echoActive;
+            document.getElementById('echoBtn').classList.toggle('active', echoActive);
+            wsSend({ action: "set_echo", value: echoActive });
+        }
+
+        function updateEchoProfile() {
+            const prof = document.getElementById('echoProfileSelect').value;
+            wsSend({ action: "set_echo_profile", profile: prof });
+            const delayEl = document.getElementById('echoDelaySlider');
+            const intEl = document.getElementById('echoIntSlider');
+            if (prof === "sadelta_plus") {
+                delayEl.value = "175";
+                intEl.value = "48";
+            } else if (prof === "ec990p") {
+                delayEl.value = "220";
+                intEl.value = "58";
+            } else {
+                delayEl.value = "160";
+                intEl.value = "42";
+            }
+            updateEchoParams();
+        }
+
+        function updateEchoParams() {
+            const delayMs = parseInt(document.getElementById('echoDelaySlider').value);
+            const intPct = parseInt(document.getElementById('echoIntSlider').value);
+            document.getElementById('echoDelayVal').innerText = delayMs;
+            document.getElementById('echoIntVal').innerText = intPct;
+            wsSend({
+                action: "set_echo_params",
+                delay_ms: delayMs,
+                intensity_pct: intPct
+            });
+        }
+
+        function toggleRoger() {
+            if (isLocked) return;
+            rogerActive = !rogerActive;
+            document.getElementById('rogerBtn').classList.toggle('active', rogerActive);
+            wsSend({ action: "set_roger", value: rogerActive });
+        }
+
+        function updateRogerStyle() {
+            const styleVal = document.getElementById('rogerStyleSelect').value;
+            wsSend({
+                action: "set_roger_style",
+                style: styleVal
+            });
+        }
+
+        function updateRogerGap() {
+            const gapMs = parseInt(document.getElementById('rogerGapSlider').value);
+            document.getElementById('rogerGapVal').innerText = gapMs;
+            wsSend({
+                action: "set_roger_gap",
+                pre_gap_ms: gapMs
+            });
+        }
+
+        // --- ANTENNE ---
+        function setAntenna(ant) {
+            if (isLocked) return;
+            if (pttActive) { setAudioStatus("Changement d'antenne impossible pendant l'émission."); return; }
+            wsSend({ action: "set_antenna", value: ant });
+        }
+
+        // --- TUNER ---
+        function setTuner(stateCode) {
+            if (isLocked) return;
+            const code = parseInt(stateCode);
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                setAudioStatus("WebSocket non connecté au serveur.");
+                return;
+            }
+            if (code === 2 && !txAllowedOnBand) {
+                alert("Le cycle TUNE émet une porteuse : autorisé uniquement sur les bandes autorisées en émission.");
+                return;
+            }
+            if (code === 0 || code === 1) {
+                document.getElementById('tunerDisplay').innerText = code === 1 ? "ON" : "OFF";
+                document.getElementById('tunerOnBtn').classList.toggle('active-tuner', code === 1);
+                document.getElementById('tunerOffBtn').classList.toggle('active-tuner', code === 0);
+            }
+            wsSend({ action: "set_tuner", value: code });
+        }
+
+        // --- LOGIQUE SSTV RX & TX ---
+        function tuneSstvPreset(val) {
+            if (!val) return;
+            const [freqStr, modeCode] = val.split('|');
+            stopScan();
+            setBand(parseInt(freqStr), modeCode);
+            if (!sstvRunning) {
+                toggleSstv(true);
+            }
+        }
+
+        async function importKiwiSstv() {
+            const host = document.getElementById('kiwiHostInput').value.trim();
+            const log = document.getElementById('kiwiLog');
+            if (!host) {
+                log.innerText = "Saisissez l'IP de votre KiwiSDR.";
+                return;
+            }
+            log.innerText = "Connexion au KiwiSDR...";
+            try {
+                const resp = await fetch(withToken('/kiwisdr-sstv'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ host: host })
+                });
+                const data = await resp.json();
+                if (!data.ok) {
+                    log.innerText = "Erreur KiwiSDR : " + data.error;
+                    return;
+                }
+                const sel = document.getElementById('sstvFreqSelect');
+                data.items.forEach(item => {
+                    sel.add(new Option(`[Kiwi] ${item.label}`, `${item.freq}|${item.mode}`));
+                });
+                log.innerText = `${data.items.length} fréquence(s) SSTV importée(s) depuis KiwiSDR.`;
+            } catch (e) {
+                log.innerText = "Erreur : " + e;
+            }
+        }
+
+        function toggleSstv(forceState = null) {
+            sstvRunning = (forceState !== null) ? forceState : !sstvRunning;
+            const btn = document.getElementById('sstvToggleBtn');
+            btn.innerText = sstvRunning ? "⏹ Arrêter Décodeur" : "▶ Décodeur RX";
+            btn.classList.toggle('active', sstvRunning);
+            wsSend({ action: "sstv_toggle", value: sstvRunning });
+        }
+
+        function changeSstvMode(codeStr) {
+            wsSend({ action: "sstv_mode", value: parseInt(codeStr) });
+        }
+
+        function clearSstvCanvas() {
+            loadedSourceImage = null;
+            const canvas = document.getElementById('sstvCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = "#000000";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            wsSend({ action: "sstv_clear" });
+        }
+
+        function loadImageToSstvCanvas(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (sstvRunning) {
+                toggleSstv(false);
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    loadedSourceImage = img;
+                    reRenderLoadedImage();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function reRenderLoadedImage() {
+            const modeCode = parseInt(document.getElementById('sstvTxModeSelect').value);
+            const dim = sstvDims[modeCode] || { w: 320, h: 256 };
+            const canvas = document.getElementById('sstvCanvas');
+            canvas.width = dim.w;
+            canvas.height = dim.h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = "#000000";
+            ctx.fillRect(0, 0, dim.w, dim.h);
+
+            if (loadedSourceImage) {
+                const scale = Math.max(dim.w / loadedSourceImage.width, dim.h / loadedSourceImage.height);
+                const drawW = loadedSourceImage.width * scale;
+                const drawH = loadedSourceImage.height * scale;
+                const offsetX = (dim.w - drawW) / 2;
+                const offsetY = (dim.h - drawH) / 2;
+                ctx.drawImage(loadedSourceImage, offsetX, offsetY, drawW, drawH);
+            }
+        }
+
+        function applyTextOverlay() {
+            const text = document.getElementById('sstvOverlayText').value.trim();
+            if (loadedSourceImage) {
+                reRenderLoadedImage();
+            }
+            if (!text) return;
+
+            const canvas = document.getElementById('sstvCanvas');
+            const ctx = canvas.getContext('2d');
+            const fontSize = Math.max(18, Math.round(canvas.height * 0.085));
+            ctx.font = `bold ${fontSize}px monospace`;
+            ctx.textAlign = "left";
+            ctx.textBaseline = "top";
+
+            const pad = Math.round(fontSize * 0.35);
+            const metrics = ctx.measureText(text);
+            ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+            ctx.fillRect(8, 8, metrics.width + pad * 2, fontSize + pad * 1.6);
+
+            ctx.fillStyle = "#ffee00";
+            ctx.fillText(text, 8 + pad, 8 + Math.round(pad * 0.7));
+        }
+
+        async function sendSstvImage() {
+            if (isLocked) {
+                alert("Déverrouillez l'interface (LOCK) avant d'émettre.");
+                return;
+            }
+            if (!txAllowedOnBand) {
+                alert("Émission interdite sur cette fréquence.");
+                return;
+            }
+            const modeCode = parseInt(document.getElementById('sstvTxModeSelect').value);
+            const dim = sstvDims[modeCode] || { w: 320, h: 256 };
+            const canvas = document.getElementById('sstvCanvas');
+
+            if (canvas.width !== dim.w || canvas.height !== dim.h) {
+                const tempCanvas = document.createElement('canvas');
+                tempCanvas.width = canvas.width;
+                tempCanvas.height = canvas.height;
+                tempCanvas.getContext('2d').drawImage(canvas, 0, 0);
+                canvas.width = dim.w;
+                canvas.height = dim.h;
+                canvas.getContext('2d').drawImage(tempCanvas, 0, 0, dim.w, dim.h);
+            }
+
+            const ctx = canvas.getContext('2d');
+            const rgba = ctx.getImageData(0, 0, dim.w, dim.h).data;
+            const rgb = new Uint8Array(dim.w * dim.h * 3);
+            for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) {
+                rgb[j]     = rgba[i];
+                rgb[j + 1] = rgba[i + 1];
+                rgb[j + 2] = rgba[i + 2];
+            }
+
+            let binary = "";
+            const chunk = 0x8000;
+            for (let i = 0; i < rgb.length; i += chunk) {
+                binary += String.fromCharCode.apply(null, rgb.subarray(i, i + chunk));
+            }
+            const rgbB64 = btoa(binary);
+
+            const wrap = document.getElementById('sstvTxProgressWrap');
+            const statusText = document.getElementById('sstvTxStatusText');
+            wrap.style.display = "block";
+            statusText.innerText = "Préparation de l'émission SSTV...";
+
+            try {
+                const resp = await fetch(withToken('/sstv-tx'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        mode: modeCode,
+                        rgb_b64: rgbB64
+                    })
+                });
+                const res = await resp.json();
+                if (!res.ok) {
+                    statusText.innerText = "Erreur : " + res.error;
+                }
+            } catch (e) {
+                statusText.innerText = "Erreur réseau : " + e;
+            }
+        }
+
+        async function stopSstvTx() {
+            await fetch(withToken('/sstv-tx-stop'), { method: 'POST' });
+        }
+
+        function drawSstvLines(lines, clearFirst) {
+            const canvas = document.getElementById('sstvCanvas');
+            const ctx = canvas.getContext('2d');
+            if (clearFirst) {
+                ctx.fillStyle = "#000000";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            if (!lines || lines.length === 0) return;
+
+            lines.forEach(line => {
+                if (canvas.width !== line.w || canvas.height !== line.h) {
+                    canvas.width = line.w;
+                    canvas.height = line.h;
+                    ctx.fillStyle = "#000000";
+                    ctx.fillRect(0, 0, line.w, line.h);
+                }
+                const bin = atob(line.rgb);
+                const imgData = ctx.createImageData(line.w, 1);
+                for (let i = 0, p = 0; i < line.w; i++, p += 3) {
+                    const dst = i * 4;
+                    imgData.data[dst]     = bin.charCodeAt(p);
+                    imgData.data[dst + 1] = bin.charCodeAt(p + 1);
+                    imgData.data[dst + 2] = bin.charCodeAt(p + 2);
+                    imgData.data[dst + 3] = 255;
+                }
+                ctx.putImageData(imgData, 0, line.y);
+            });
+        }
+
+        function saveSstvPng() {
+            const canvas = document.getElementById('sstvCanvas');
+            const link = document.createElement('a');
+            const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            link.download = `FTX1_SSTV_${ts}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // --- GESTION DU VERROUILLAGE (LOCK), BLOCAGE PTT, LATCH TX & HEARTBEAT PTT ---
+        function syncLatchUi() {
+            const btn = document.getElementById('pttLatchBtn');
+            if (!btn) return;
+            btn.innerText = pttLatched ? "🔓 DÉVERROUILLER TX" : "🔒 LATCH TX";
+            btn.classList.toggle('latched', pttLatched);
+            btn.disabled = isLocked || pttLocked || !txAllowedOnBand;
+        }
+
+        function setPttLatch(flag) {
+            pttLatched = Boolean(flag);
+            if (pttLatched) {
+                if (isLocked || pttLocked || !txAllowedOnBand) {
+                    pttLatched = false;
+                    syncLatchUi();
+                    return;
+                }
+                pttLocked = false;
+                const lockPttBtn = document.getElementById('pttLockBtn');
+                if (lockPttBtn) {
+                    lockPttBtn.innerText = "🔓 PTT OFF";
+                    lockPttBtn.classList.remove('ptt-blocked');
+                }
+                stopScan();
+                setPtt(true);
+            } else {
+                setPtt(false);
+            }
+            syncLatchUi();
+            updateTxControlsState();
+        }
+
+        function togglePttLatch() {
+            if (isLocked || pttLocked) return;
+            setPttLatch(!pttLatched);
+        }
+
+        function togglePttLock() {
+            if (isLocked) return;
+            pttLocked = !pttLocked;
+            if (pttLocked) {
+                pttLatched = false;
+                syncLatchUi();
+                setPtt(false);
+            }
+            const btn = document.getElementById('pttLockBtn');
+            btn.innerText = pttLocked ? "🔒 PTT BLOQUÉ" : "🔓 PTT OFF";
+            btn.classList.toggle('ptt-blocked', pttLocked);
+            syncLatchUi();
+            updateTxControlsState();
+        }
+
+        function toggleLock() {
+            isLocked = !isLocked;
+            if (isLocked) {
+                pttLatched = false;
+                syncLatchUi();
+                setPtt(false);
+            }
+            const btn = document.getElementById('lockBtn');
+            btn.innerText = isLocked ? "🔒 LOCK" : "🔓 LOCK";
+            btn.classList.toggle('locked', isLocked);
+            document.getElementById('mainPanel').classList.toggle('locked-panel', isLocked);
+
+            document.querySelectorAll('.lockable').forEach(el => {
+                if (el.id !== 'pttBtn' && el.id !== 'tuneStartBtn') {
+                    el.disabled = isLocked;
+                }
+            });
+            const pttLockBtn = document.getElementById('pttLockBtn');
+            if (pttLockBtn) pttLockBtn.disabled = isLocked;
+            syncLatchUi();
+            updateTxControlsState();
+        }
+
+        function updateTxControlsState() {
+            const pttBtn = document.getElementById('pttBtn');
+            const tuneBtn = document.getElementById('tuneStartBtn');
+            syncLatchUi();
+
+            if (isLocked) {
+                pttBtn.disabled = true;
+                pttBtn.classList.remove('tx-forbidden');
+                pttBtn.innerText = "🔒 VERROUILLÉ";
+                tuneBtn.disabled = true;
+            } else if (pttLocked) {
+                pttBtn.disabled = true;
+                pttBtn.classList.remove('tx-forbidden');
+                pttBtn.innerText = "🔒 PTT BLOQUÉ";
+                tuneBtn.disabled = !txAllowedOnBand;
+            } else if (!txAllowedOnBand) {
+                pttBtn.disabled = true;
+                pttBtn.classList.add('tx-forbidden');
+                pttBtn.innerText = "🚫 RX SEULEMENT (Hors bande)";
+                tuneBtn.disabled = true;
+            } else if (pttLatched) {
+                pttBtn.disabled = false;
+                pttBtn.classList.remove('tx-forbidden');
+                pttBtn.innerText = "📡 TX VERROUILLÉ (Cliquer LATCH pour couper)";
+                tuneBtn.disabled = true;
+            } else {
+                pttBtn.disabled = false;
+                pttBtn.classList.remove('tx-forbidden');
+                pttBtn.innerText = "PTT (Maintenir pour parler)";
+                tuneBtn.disabled = false;
+            }
+        }
+
+        function handlePttDown(e) {
+            if (e && e.cancelable) e.preventDefault();
+            if (isLocked || pttLocked || !txAllowedOnBand) return;
+            if (pttLatched) {
+                setPttLatch(false);
+                return;
+            }
+            stopScan();
+            setPtt(true);
+        }
+
+        function handlePttUp(e) {
+            if (e && e.cancelable) e.preventDefault();
+            if (pttLatched) return;
+            setPtt(false);
+        }
+
+        function setPtt(state) {
+            const btn = document.getElementById('pttBtn');
+            if (state && !isLocked && !pttLocked && txAllowedOnBand) {
+                if (!pttActive) {
+                    pttActive = true;
+                    if (micTrack) micTrack.enabled = true;
+                    btn.classList.add('active');
+                    wsSend({ action: "ptt", value: true });
+                }
+                if (!pttHeartbeatTimer) {
+                    pttHeartbeatTimer = setInterval(() => wsSend({ action: "ptt_heartbeat" }), 500);
+                }
+            } else {
+                const wasActive = pttActive;
+                pttActive = false;
+                if (pttLatched) {
+                    pttLatched = false;
+                    syncLatchUi();
+                    updateTxControlsState();
+                }
+                if (micTrack) micTrack.enabled = false;
+                btn.classList.remove('active');
+                if (pttHeartbeatTimer) {
+                    clearInterval(pttHeartbeatTimer);
+                    pttHeartbeatTimer = null;
+                }
+                if (wasActive) wsSend({ action: "ptt", value: false });
+            }
+        }
+
+        (function bindPtt() {
+            const btn = document.getElementById('pttBtn');
+            btn.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                handlePttDown(e);
+            });
+            ['pointerup', 'pointercancel'].forEach(ev => btn.addEventListener(ev, handlePttUp));
+        })();
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !e.repeat && !e.target.matches('input, select, textarea') && currentTab !== 'ft8') {
+                e.preventDefault();
+                handlePttDown();
+            }
+        });
+        document.addEventListener('keyup', (e) => { if (e.code === 'Space') handlePttUp(); });
+        window.addEventListener('blur', () => { if (!pttLatched) setPtt(false); });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                setPtt(false);
+            }
+        });
+
+        // --- GESTION DES 5 MÉMOIRES FAVORITES ---
+        const defaultMemories = [
+            { label: "80m", freq: 3650000, mode: "1" },
+            { label: "15m", freq: 21250000, mode: "2" },
+            { label: "10m", freq: 28450000, mode: "2" },
+            { label: "2m SSTV", freq: 145800000, mode: "4" },
+            { label: "CB 19", freq: 27185000, mode: "4" }
+        ];
+        let memories = [];
+        let memSaveMode = false;
+
+        function loadMemories() {
+            try {
+                const raw = localStorage.getItem('ftx1_memories');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length === 5) {
+                        memories = parsed;
+                        renderMemories();
+                        return;
+                    }
+                }
+            } catch (e) {}
+            memories = JSON.parse(JSON.stringify(defaultMemories));
+            renderMemories();
+        }
+
+        function saveMemoriesToStorage() {
+            try {
+                localStorage.setItem('ftx1_memories', JSON.stringify(memories));
+            } catch (e) {}
+        }
+
+        function toggleMemSaveMode() {
+            if (isLocked) return;
+            memSaveMode = !memSaveMode;
+            const btn = document.getElementById('memSaveBtn');
+            btn.classList.toggle('saving', memSaveMode);
+            btn.innerText = memSaveMode ? "Annuler" : "💾 Mémoriser";
+            document.getElementById('memHint').style.display = memSaveMode ? "block" : "none";
+            renderMemories();
+        }
+
+        function renderMemories() {
+            const grid = document.getElementById('memGrid');
+            grid.innerHTML = "";
+            memories.forEach((m, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "mem-btn lockable" + (memSaveMode ? " saving-target" : "");
+                btn.disabled = isLocked;
+                const mhzShort = (m.freq / 1000000).toFixed(3);
+                const modeLabel = modes[m.mode] || m.mode;
+                btn.innerHTML = `<strong>M${idx + 1}</strong><span>${m.label}</span><small>${mhzShort}</small><small>${modeLabel}</small>`;
+                btn.onclick = () => onMemoryClick(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        function onMemoryClick(idx) {
+            if (isLocked) return;
+            if (memSaveMode) {
+                const defaultName = (currentFreqHz / 1000000).toFixed(3);
+                const customLabel = prompt(`Nom court pour M${idx + 1} (${defaultName} MHz) :`, memories[idx].label || defaultName);
+                if (customLabel !== null) {
+                    memories[idx] = {
+                        label: customLabel.trim().slice(0, 8) || defaultName,
+                        freq: currentFreqHz,
+                        mode: currentModeCode
+                    };
+                    saveMemoriesToStorage();
+                }
+                memSaveMode = false;
+                document.getElementById('memSaveBtn').classList.remove('saving');
+                document.getElementById('memSaveBtn').innerText = "💾 Mémoriser";
+                document.getElementById('memHint').style.display = "none";
+                renderMemories();
+            } else {
+                stopScan();
+                const m = memories[idx];
+                setBand(m.freq, m.mode);
+            }
+        }
+        loadMemories();
+
+        // --- TAILLE D'AFFICHAGE (ZOOM) ---
+        function setUiScale(percent) {
+            const basePx = 16;
+            document.body.style.fontSize = `${(basePx * percent) / 100}px`;
+            [100, 120, 140, 160].forEach(val => {
+                const btn = document.getElementById(`zoomBtn${val}`);
+                if (btn) btn.classList.toggle('active', val === percent);
+            });
+            try {
+                localStorage.setItem('ftx1_ui_scale', String(percent));
+            } catch (e) {}
+        }
+
+        (function restoreUiScale() {
+            try {
+                const saved = parseInt(localStorage.getItem('ftx1_ui_scale'));
+                if ([100, 120, 140, 160].includes(saved)) {
+                    setUiScale(saved);
+                }
+            } catch (e) {}
+        })();
+
+        // --- VARIABLES DU SCANNER CB ---
+        const cbFreqs = [
+            26965000, 26975000, 26985000, 27005000, 27015000, 27025000, 27035000, 27055000,
+            27065000, 27075000, 27085000, 27105000, 27115000, 27125000, 27135000, 27155000,
+            27165000, 27175000, 27185000, 27205000, 27215000, 27225000, 27255000, 27235000,
+            27245000, 27265000, 27275000, 27285000, 27295000, 27305000, 27315000, 27325000,
+            27335000, 27345000, 27355000, 27365000, 27375000, 27385000, 27395000, 27405000
+        ];
+        let scanMode = null;
+        let scanIndex = 0;
+        let scanTimer = null;
+        let scanHoldUntil = 0;
+
+        function setAudioStatus(msg) {
+            document.getElementById('statusLogQuick').innerText = msg;
+            document.getElementById('statusLogSettings').innerText = msg;
+        }
+
+        function initCbChannels() {
+            const normSel = document.getElementById('cbNormalSelect');
+            const supSel = document.getElementById('cbSupSelect');
+
+            cbFreqs.forEach((f, idx) => {
+                const ch = idx + 1;
+                const mhzNorm = (f / 1000000).toFixed(3);
+                normSel.add(new Option(`CH ${String(ch).padStart(2, '0')} (${mhzNorm})`, f));
+
+                const fSup = f + 450000;
+                const mhzSup = (fSup / 1000000).toFixed(3);
+                const labelSup = (ch === 14) ? `SUP 14 (${mhzSup} - T5)` : `SUP ${String(ch).padStart(2, '0')} (${mhzSup})`;
+                supSel.add(new Option(labelSup, fSup));
+            });
+        }
+        initCbChannels();
+
+        function selectCbChannel(freqHz, defaultMode) {
+            if (!freqHz || isLocked) return;
+            setBand(parseInt(freqHz), defaultMode);
+        }
+
+        function toggleScan(type) {
+            if (isLocked) return;
+            if (scanMode === type) {
+                stopScan();
+                return;
+            }
+            stopScan();
+
+            if (!ascActive && parseInt(document.getElementById('sqlSlider').value) === 0) {
+                toggleAsc(true);
+            }
+
+            scanMode = type;
+            scanIndex = 0;
+            scanHoldUntil = 0;
+
+            document.getElementById('scanNormBtn').classList.toggle('scanning', type === 'normal');
+            document.getElementById('scanSupBtn').classList.toggle('scanning', type === 'sup');
+            document.getElementById('scanNormBtn').innerText = type === 'normal' ? "⏹ Stop Scan CH" : "🔍 Scan CH 1-40";
+            document.getElementById('scanSupBtn').innerText = type === 'sup' ? "⏹ Stop Scan SUP" : "🔍 Scan SUP 1-40";
+
+            stepScan();
+            scanTimer = setInterval(stepScan, 450);
+        }
+
+        function stepScan() {
+            if (!scanMode) return;
+            const now = Date.now();
+
+            if (lastSqlOpen) {
+                scanHoldUntil = now + 2000;
+                const chNum = scanIndex === 0 ? 40 : scanIndex;
+                document.getElementById('scanStatus').innerText = `Signal détecté sur ${scanMode === 'normal' ? 'CH' : 'SUP'} ${chNum} !`;
+                return;
+            }
+            if (now < scanHoldUntil) {
+                return;
+            }
+
+            const baseFreq = cbFreqs[scanIndex];
+            const targetFreq = (scanMode === 'sup') ? baseFreq + 450000 : baseFreq;
+            const chNum = scanIndex + 1;
+
+            document.getElementById('scanStatus').innerText = `Balayage ${scanMode === 'normal' ? 'CH' : 'SUP'} ${String(chNum).padStart(2, '0')} (${(targetFreq / 1000000).toFixed(3)} MHz)...`;
+            wsSend({ action: "set_freq", value: targetFreq });
+
+            if (scanMode === 'normal') {
+                document.getElementById('cbNormalSelect').value = String(targetFreq);
+            } else {
+                document.getElementById('cbSupSelect').value = String(targetFreq);
+            }
+
+            scanIndex = (scanIndex + 1) % 40;
+        }
+
+        function stopScan() {
+            if (scanTimer) {
+                clearInterval(scanTimer);
+                scanTimer = null;
+            }
+            scanMode = null;
+            document.getElementById('scanNormBtn').classList.remove('scanning');
+            document.getElementById('scanSupBtn').classList.remove('scanning');
+            document.getElementById('scanNormBtn').innerText = "🔍 Scan CH 1-40";
+            document.getElementById('scanSupBtn').innerText = "🔍 Scan SUP 1-40";
+            document.getElementById('scanStatus').innerText = "";
+        }
+
+        function toggleAsc(forceState = null) {
+            if (isLocked && forceState === null) return;
+            ascActive = (forceState !== null) ? forceState : !ascActive;
+            document.getElementById('ascBtn').classList.toggle('active', ascActive);
+            wsSend({ action: "set_asc", value: ascActive });
+        }
+
+        async function loadComPorts() {
+            try {
+                const resp = await fetch(withToken('/com-ports'));
+                const data = await resp.json();
+                const comSel = document.getElementById('comPortSelect');
+                comSel.innerHTML = "";
+                data.ports.forEach(p => {
+                    const opt = new Option(`${p.device} - ${p.description}`, p.device);
+                    if (p.device === data.current_port) opt.selected = true;
+                    comSel.add(opt);
+                });
+                document.getElementById('comBaudSelect').value = String(data.current_baud);
+                document.getElementById('comStatusLog').innerText = data.connected
+                    ? `Actif sur ${data.current_port} (${data.current_baud} bps)`
+                    : `Non connecté (${data.current_port})`;
+            } catch (e) {
+                document.getElementById('comStatusLog').innerText = "Erreur lecture ports COM : " + e;
+            }
+        }
+        loadComPorts();
+
+        async function connectComPort() {
+            const port = document.getElementById('comPortSelect').value;
+            const baud = document.getElementById('comBaudSelect').value;
+            const log = document.getElementById('comStatusLog');
+            log.innerText = "Connexion en cours...";
+            try {
+                const resp = await fetch(withToken('/set-com'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ port: port, baud: baud })
+                });
+                const data = await resp.json();
+                log.innerText = data.message;
+                pwrInitialized = false;
+                sqlInitialized = false;
+                micGainInitialized = false;
+            } catch (e) {
+                log.innerText = "Erreur : " + e;
+            }
+        }
+
+        async function initApp() {
+            try {
+                const resp = await fetch(withToken('/audio-devices'));
+                const data = await resp.json();
+
+                const savedRx = localStorage.getItem('ftx1_rx_device');
+                const savedTx = localStorage.getItem('ftx1_tx_device');
+                const savedMon = localStorage.getItem('ftx1_monitor_device');
+
+                const rxSel = document.getElementById('rxSelect');
+                let rxSelectedSet = false;
+                data.inputs.forEach(d => {
+                    const opt = new Option(`[${d.id}] ${d.name}`, d.id);
+                    if (savedRx !== null && String(d.id) === savedRx) {
+                        opt.selected = true;
+                        rxSelectedSet = true;
+                    } else if (savedRx === null && d.id === data.default_rx) {
+                        opt.selected = true;
+                        rxSelectedSet = true;
+                    }
+                    rxSel.add(opt);
+                });
+                if (!rxSelectedSet && data.inputs.length > 0) {
+                    if (data.default_rx !== null && data.default_rx !== undefined) {
+                        rxSel.value = String(data.default_rx);
+                    } else {
+                        const usbRx = data.inputs.find(d => /usb/i.test(d.name) && !/webcam|camera|ir /i.test(d.name));
+                        rxSel.value = String((usbRx || data.inputs[0]).id);
+                    }
+                }
+
+                const txSel = document.getElementById('txSelect');
+                const monSel = document.getElementById('monitorSelect');
+                let txSelectedSet = false;
+                data.outputs.forEach(d => {
+                    const optTx = new Option(`[${d.id}] ${d.name}`, d.id);
+                    if (savedTx !== null && String(d.id) === savedTx) {
+                        optTx.selected = true;
+                        txSelectedSet = true;
+                    } else if (savedTx === null && d.id === data.default_tx) {
+                        optTx.selected = true;
+                        txSelectedSet = true;
+                    }
+                    txSel.add(optTx);
+
+                    const optMon = new Option(`[${d.id}] ${d.name}`, d.id);
+                    if (savedMon !== null && String(d.id) === savedMon) {
+                        optMon.selected = true;
+                    }
+                    monSel.add(optMon);
+                });
+                if (!txSelectedSet && data.outputs.length > 0) {
+                    if (data.default_tx !== null && data.default_tx !== undefined) {
+                        txSel.value = String(data.default_tx);
+                    } else {
+                        const usbTx = data.outputs.find(d => /usb/i.test(d.name));
+                        txSel.value = String((usbTx || data.outputs[0]).id);
+                    }
+                }
+            } catch (e) {
+                setAudioStatus("Erreur chargement cartes son : " + e);
+            }
+
+            await refreshLocalDevices(false);
+
+            await startAudio();
+        }
+        // --- MICROS ET SORTIES SON DE CET APPAREIL (téléphone / PC) ---
+        let devicePermissionAsked = false;
+        async function refreshLocalDevices(restartIfChanged) {
+            if (!(navigator.mediaDevices && navigator.mediaDevices.enumerateDevices)) {
+                setAudioStatus("Micro bloqué : utilisez https:// sur mobile.");
+                return;
+            }
+            try {
+                if (!devicePermissionAsked) {
+                    // La permission micro est nécessaire pour voir les noms des appareils (dont le Bluetooth)
+                    const tmp = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    tmp.getTracks().forEach(t => t.stop());
+                    devicePermissionAsked = true;
+                }
+            } catch (e) {
+                setAudioStatus("Autorisez le micro dans le navigateur.");
+            }
+            const devs = await navigator.mediaDevices.enumerateDevices();
+
+            // Micros
+            const micSel = document.getElementById('localMicSelect');
+            const oldMic = micSel.value;
+            const savedMic = localStorage.getItem('ftx1_local_mic');
+            micSel.innerHTML = "";
+            const audioInputs = devs.filter(d => d.kind === 'audioinput');
+            audioInputs.forEach((d, i) => micSel.add(new Option(d.label || `Micro ${i + 1}`, d.deviceId)));
+            const wantedMic = [oldMic, savedMic].find(id => id && audioInputs.some(d => d.deviceId === id));
+            if (wantedMic) {
+                micSel.value = wantedMic;
+            } else {
+                const bt = audioInputs.find(d => /bluetooth|headset|casque|airpods|buds/i.test(d.label || ''));
+                const nonWebcam = audioInputs.find(d => !/webcam|camera|ir /i.test(d.label || ''));
+                if (bt || nonWebcam) micSel.value = (bt || nonWebcam).deviceId;
+            }
+
+            // Sorties son (casque Bluetooth…)
+            const spkSel = document.getElementById('localSpkSelect');
+            const hint = document.getElementById('localSpkHint');
+            const savedSpk = localStorage.getItem('ftx1_local_spk') || "";
+            const outputs = devs.filter(d => d.kind === 'audiooutput' && d.deviceId !== 'default');
+            spkSel.innerHTML = "";
+            spkSel.add(new Option("Par défaut (système)", ""));
+            outputs.forEach((d, i) => spkSel.add(new Option(d.label || `Sortie ${i + 1}`, d.deviceId)));
+            const canChoose = typeof HTMLMediaElement.prototype.setSinkId === 'function' && outputs.length > 0;
+            spkSel.disabled = !canChoose;
+            if (canChoose && outputs.some(d => d.deviceId === savedSpk)) spkSel.value = savedSpk;
+            hint.innerText = canChoose ? "" :
+                "Sur ce téléphone, le son suit la sortie du système : connecte le casque Bluetooth, puis appuie sur « Actualiser ».";
+            await applyLocalSpeaker(false);
+
+            if (restartIfChanged && micSel.value !== oldMic) await startAudio();
+        }
+
+        async function applyLocalSpeaker(save) {
+            const spkSel = document.getElementById('localSpkSelect');
+            const audioEl = document.getElementById('rxAudio');
+            const id = spkSel.value || "";
+            if (save) { try { localStorage.setItem('ftx1_local_spk', id); } catch (e) {} }
+            if (typeof audioEl.setSinkId === 'function') {
+                try { await audioEl.setSinkId(id); }
+                catch (e) { setAudioStatus("Sortie son impossible : " + e.message); }
+            }
+        }
+
+        if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+            // Casque Bluetooth connecté / déconnecté pendant que la page est ouverte
+            navigator.mediaDevices.addEventListener('devicechange', () => refreshLocalDevices(false));
+        }
+
+        connectWs();
+        initApp();
+
+        document.body.addEventListener('touchstart', () => {
+            const audioEl = document.getElementById('rxAudio');
+            if (audioEl && audioEl.paused && audioEl.srcObject) {
+                audioEl.play().catch(() => {});
+            }
+            if (!audioStarted) {
+                startAudio();
+            }
+        }, { once: true });
+
+        document.body.addEventListener('click', () => {
+            const audioEl = document.getElementById('rxAudio');
+            if (audioEl && audioEl.paused && audioEl.srcObject) {
+                audioEl.play().catch(() => {});
+            }
+        }, { once: true });
+
+        async function setMonitorOutput() {
+            const devId = document.getElementById('monitorSelect').value;
+            const audioEl = document.getElementById('rxAudio');
+            audioEl.muted = (devId !== "none");
+
+            await fetch(withToken('/set-monitor'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ device_id: devId })
+            });
+        }
+
+        function rawToSwr(raw) {
+            if (raw <= 10) return 1.0;
+            if (raw <= 60) return 1.0 + (raw / 60.0) * 0.5;
+            if (raw <= 130) return 1.5 + ((raw - 60) / 70.0) * 1.0;
+            return 2.5 + ((raw - 130) / 125.0) * 2.5;
+        }
+
+        function onWsMessage(event) {
+            const data = JSON.parse(event.data);
+            lastSqlOpen = data.sql_open;
+            ascActive = data.asc_enabled;
+            txAllowedOnBand = Boolean(data.tx_allowed);
+            document.getElementById('ascBtn').classList.toggle('active', ascActive);
+
+            if (data.effects) {
+                echoActive = Boolean(data.effects.echo_enabled);
+                rogerActive = Boolean(data.effects.roger_enabled);
+                document.getElementById('echoBtn').classList.toggle('active', echoActive);
+                document.getElementById('rogerBtn').classList.toggle('active', rogerActive);
+                if (!effectsInitialized) {
+                    if (data.effects.echo_profile) {
+                        document.getElementById('echoProfileSelect').value = data.effects.echo_profile;
+                    }
+                    if (typeof data.effects.echo_delay_ms === "number") {
+                        document.getElementById('echoDelaySlider').value = data.effects.echo_delay_ms;
+                        document.getElementById('echoDelayVal').innerText = data.effects.echo_delay_ms;
+                    }
+                    if (typeof data.effects.echo_intensity === "number") {
+                        document.getElementById('echoIntSlider').value = data.effects.echo_intensity;
+                        document.getElementById('echoIntVal').innerText = data.effects.echo_intensity;
+                    }
+                    if (data.effects.roger_style) {
+                        document.getElementById('rogerStyleSelect').value = data.effects.roger_style;
+                    }
+                    if (typeof data.effects.roger_pre_gap_ms === "number") {
+                        document.getElementById('rogerGapSlider').value = data.effects.roger_pre_gap_ms;
+                        document.getElementById('rogerGapVal').innerText = data.effects.roger_pre_gap_ms;
+                    }
+                    effectsInitialized = true;
+                }
+            }
+
+            if (typeof data.max_swr === "number") maxSwrThreshold = data.max_swr;
+            if (typeof data.max_tx_seconds === "number") maxTxSecondsThreshold = data.max_tx_seconds;
+
+            if (!protInitialized) {
+                document.getElementById('protMaxSwrInput').value = maxSwrThreshold;
+                document.getElementById('protMaxTxSecInput').value = maxTxSecondsThreshold;
+                document.getElementById('protStatusLog').innerText =
+                    `Protections actives : TOS max ${maxSwrThreshold.toFixed(1)}:1 | Temps max ${Math.round(maxTxSecondsThreshold)}s`;
+                protInitialized = true;
+            }
+
+            const hb3Badge = document.getElementById('hb3Badge');
+            const pwrSlider = document.getElementById('pwrSlider');
+            if (txAllowedOnBand) {
+                hb3Badge.className = "hb3-badge hb3-ok";
+                hb3Badge.innerText = `${(data.ft8 && data.ft8.my_call) ? data.ft8.my_call + ' : ' : ''}TX AUTORISÉ (Max ${data.hb3_max_w} W)`;
+                pwrSlider.max = String(data.hb3_max_w);
+            } else {
+                hb3Badge.className = "hb3-badge hb3-rxonly";
+                hb3Badge.innerText = "ÉCOUTE RX UNIQUEMENT (Hors bande)";
+            }
+            updateTxControlsState();
+
+            document.getElementById('txErrorBanner').innerText = data.tx_error || "";
+
+            const antVal = data.antenna || "";
+            document.getElementById('antDisplay').innerText = antVal || "-";
+            document.getElementById('ant1Btn').classList.toggle('active-ant', antVal === "1");
+            document.getElementById('ant2Btn').classList.toggle('active-ant', antVal === "2");
+
+            const tunerVal = Number(data.tuner_state || 0);
+            const tunerLabel = tunerVal === 2 ? "ACCORD…" : (tunerVal === 1 ? "ON" : "OFF");
+            document.getElementById('tunerDisplay').innerText = tunerLabel;
+            document.getElementById('tunerOnBtn').classList.toggle('active-tuner', tunerVal >= 1);
+            document.getElementById('tunerOffBtn').classList.toggle('active-tuner', tunerVal === 0);
+
+            const badge = document.getElementById('comBadge');
+            badge.innerText = data.com_connected
+                ? `CAT : ${data.com_port} (Connecté)`
+                : `CAT : ${data.com_port} (Déconnecté)`;
+            badge.style.color = data.com_connected ? "#00ff88" : "#ff5555";
+
+            if (data.freq !== "---") {
+                currentFreqHz = parseInt(data.freq);
+                const f = data.freq.padStart(9, '0');
+                document.getElementById('freqDisplay').innerText = `${f.slice(0,3)}.${f.slice(3,6)}.${f.slice(6,9)}`;
+            } else {
+                document.getElementById('freqDisplay').innerText = "000.000.000";
+            }
+            if (data.mode && data.mode !== "?") {
+                currentModeCode = data.mode;
+            }
+            document.getElementById('modeDisplay').innerText = modes[data.mode] || data.mode;
+            document.getElementById('pwrDisplay').innerText = data.power;
+            if (Date.now() - lastPowerTouch > 1500) {
+                document.getElementById('pwrSlider').value = data.power;
+                document.getElementById('pwrSliderVal').innerText = data.power;
+            }
+            document.getElementById('sqlDisplay').innerText = data.asc_enabled ? "ASC" : data.squelch;
+
+            const sqlBadge = document.getElementById('sqlStateBadge');
+            if (!data.asc_enabled && data.squelch === 0) {
+                sqlBadge.innerText = "";
+            } else if (data.sql_open) {
+                sqlBadge.innerText = "(OUVERT)";
+                sqlBadge.style.color = "#00ff88";
+            } else {
+                sqlBadge.innerText = "(MUET)";
+                sqlBadge.style.color = "#ff5555";
+            }
+
+            document.getElementById('rxAudioBar').style.width = `${Math.min(100, data.rx_audio_level)}%`;
+
+            renderRemote(data.remote);
+            if (data.ft8) renderFt8(data.ft8, data.tx_bands || txBandsFromBadge(), data);
+            if (data.tx_error && data.tx_error.startsWith('✓') || (data.tx_error || '').startsWith('✗')) {
+                document.getElementById('ft8EngineLog').innerText = data.tx_error;
+            }
+
+            if (data.sstv) {
+                sstvRunning = data.sstv.enabled;
+                const sstvBtn = document.getElementById('sstvToggleBtn');
+                sstvBtn.innerText = sstvRunning ? "⏹ Arrêter Décodeur" : "▶ Décodeur RX";
+                sstvBtn.classList.toggle('active', sstvRunning);
+                document.getElementById('sstvToneDisplay').innerText = data.sstv.enabled ? `${data.sstv.tone} Hz` : "--- Hz";
+                document.getElementById('sstvStatusDisplay').innerText = data.sstv.status;
+                drawSstvLines(data.sstv.lines, data.sstv.clear);
+
+                const sendBtn = document.getElementById('sstvTxSendBtn');
+                const stopBtn = document.getElementById('sstvTxStopBtn');
+                const txWrap = document.getElementById('sstvTxProgressWrap');
+                sendBtn.disabled = data.sstv.tx_active || !txAllowedOnBand;
+                stopBtn.style.display = data.sstv.tx_active ? "block" : "none";
+                if (data.sstv.tx_active || data.sstv.tx_status) {
+                    txWrap.style.display = "block";
+                    document.getElementById('sstvTxBar').style.width = `${data.sstv.tx_progress}%`;
+                    document.getElementById('sstvTxStatusText').innerText = `${data.sstv.tx_status} (${data.sstv.tx_progress}%)`;
+                }
+            }
+
+            const mainPanel = document.getElementById('mainPanel');
+            const rxBlock = document.getElementById('rxMeterBlock');
+            const txBlock = document.getElementById('txMeterBlock');
+
+            rxBlock.style.display = 'block';
+            txBlock.style.display = 'block';
+            document.getElementById('smeterVal').innerText = data.smeter;
+            document.getElementById('smeterBar').style.width = `${Math.min(100, (data.smeter / 255) * 100)}%`;
+
+            const pwrOutEl = document.getElementById('fixedPowerOut');
+            if (pwrOutEl) {
+                pwrOutEl.innerText = data.tx ? `TX Out : ${data.power} W` : `Pwr Out : ${data.power} W`;
+            }
+
+            if (data.tuning && data.swr_raw > 0 && !data.tx) {
+                const sv = rawToSwr(data.swr_raw);
+                document.getElementById('swrText').innerText = `TOS (SWR) : ${sv.toFixed(1)} : 1 (accord en cours)`;
+                document.getElementById('swrBar').style.width = `${Math.min(100, (data.swr_raw / 255) * 100)}%`;
+            } else if (data.tx) {
+                mainPanel.classList.add('tx-active');
+                document.getElementById('txTimerText').innerText =
+                    `Durée TX : ${data.tx_elapsed}s / ${Math.round(maxTxSecondsThreshold)}s (Max TOS ${maxSwrThreshold.toFixed(1)}:1)`;
+
+                const swrVal = rawToSwr(data.swr_raw) ?? 1.0;
+                const swrText = document.getElementById('swrText');
+                swrText.innerText = `TOS (SWR) : ${swrVal.toFixed(1)} : 1 (brut: ${data.swr_raw})`;
+                if (swrVal >= maxSwrThreshold) {
+                    swrText.classList.add('swr-warn');
+                } else {
+                    swrText.classList.remove('swr-warn');
+                }
+                document.getElementById('swrBar').style.width = `${Math.min(100, (data.swr_raw / 255) * 100)}%`;
+            } else {
+                mainPanel.classList.remove('tx-active');
+                if (!pttActive) {
+                    document.getElementById('pttBtn').classList.remove('active');
+                }
+                const swrText = document.getElementById('swrText');
+                swrText.innerText = `TOS (SWR) : 1.0 : 1`;
+                swrText.classList.remove('swr-warn');
+                document.getElementById('swrBar').style.width = `0%`;
+                document.getElementById('txTimerText').innerText =
+                    `Veille TX (Max ${Math.round(maxTxSecondsThreshold)}s / TOS ${maxSwrThreshold.toFixed(1)}:1)`;
+            }
+
+            if (!pwrInitialized && data.com_connected) {
+                document.getElementById('pwrSlider').value = data.power;
+                document.getElementById('pwrSliderVal').innerText = data.power;
+                pwrInitialized = true;
+            }
+            if (!sqlInitialized && data.com_connected) {
+                document.getElementById('sqlSlider').value = data.squelch;
+                document.getElementById('sqlSliderVal').innerText = data.squelch;
+                sqlInitialized = true;
+            }
+            if (!gainsInitialized && data.gains) {
+                const rxFormatted = Number(data.gains.rx).toFixed(1);
+                document.getElementById('rxGainSlider').value = data.gains.rx;
+                document.getElementById('rxGainVal').innerText = rxFormatted;
+                const radioRfSlider = document.getElementById('radioRfGainSlider');
+                const radioRfVal = document.getElementById('radioRfGainVal');
+                if (radioRfSlider) radioRfSlider.value = data.gains.rx;
+                if (radioRfVal) radioRfVal.innerText = rxFormatted;
+
+                const txFormatted = Number(data.gains.tx).toFixed(1);
+                document.getElementById('txGainSlider').value = data.gains.tx;
+                document.getElementById('txGainVal').innerText = txFormatted;
+                const echoMicSlider = document.getElementById('echoMicGainSlider');
+                const echoMicVal = document.getElementById('echoMicGainVal');
+                if (echoMicSlider) echoMicSlider.value = data.gains.tx;
+                if (echoMicVal) echoMicVal.innerText = txFormatted;
+                gainsInitialized = true;
+            }
+            if (lastCutId !== null && data.ptt_cut_id !== lastCutId && (pttActive || pttLatched)) { pttLatched = false; syncLatchUi(); setPtt(false); }
+            lastCutId = data.ptt_cut_id;
+
+            if (!micGainInitialized && data.com_connected) {
+                document.getElementById('micGainSlider').value = data.mic_gain;
+                document.getElementById('micGainVal').innerText = data.mic_gain;
+                micGainInitialized = true;
+            }
+        }
+
+        // Bandes HB3 connues du serveur (la liste TX_BANDS n'est pas envoyée par cette version : repli local)
+        function txBandsFromBadge() {
+            return [[1810000, 2000000], [3500000, 3800000], [21000000, 21450000], [28000000, 29700000],
+                    [144000000, 146000000], [430000000, 440000000]];
+        }
+
+        function setFreq() {
+            if (isLocked) return;
+            const val = document.getElementById('freqInput').value;
+            if (val) wsSend({action: "set_freq", value: val});
+        }
+        function setBand(freqHz, modeCode) {
+            if (isLocked) return;
+            wsSend({action: "set_band", freq: freqHz, mode: modeCode});
+        }
+        function setMode(m) {
+            if (isLocked) return;
+            wsSend({action: "set_mode", value: m});
+        }
+        function updatePower(w) {
+            if (isLocked) return;
+            document.getElementById('pwrSliderVal').innerText = w;
+            lastPowerTouch = Date.now();
+            sendSlider("set_power", w);
+        }
+        function updateSquelch(val) {
+            if (isLocked) return;
+            ascActive = false;
+            document.getElementById('ascBtn').classList.remove('active');
+            document.getElementById('sqlSliderVal').innerText = val;
+            sendSlider("set_squelch", val);
+        }
+        function updateMicGain(val) {
+            if (isLocked) return;
+            document.getElementById('micGainVal').innerText = val;
+            sendSlider("set_mic_gain", val);
+        }
+        function updateRxGain(val) {
+            const formatted = parseFloat(val).toFixed(1);
+            document.getElementById('rxGainVal').innerText = formatted;
+            document.getElementById('rxGainSlider').value = val;
+            const radioRfVal = document.getElementById('radioRfGainVal');
+            const radioRfSlider = document.getElementById('radioRfGainSlider');
+            if (radioRfVal) radioRfVal.innerText = formatted;
+            if (radioRfSlider) radioRfSlider.value = val;
+            sendSlider("set_rx_gain", val);
+        }
+        function updateTxGain(val) {
+            const formatted = parseFloat(val).toFixed(1);
+            document.getElementById('txGainVal').innerText = formatted;
+            document.getElementById('txGainSlider').value = val;
+            const echoMicVal = document.getElementById('echoMicGainVal');
+            const echoMicSlider = document.getElementById('echoMicGainSlider');
+            if (echoMicVal) echoMicVal.innerText = formatted;
+            if (echoMicSlider) echoMicSlider.value = val;
+            sendSlider("set_tx_gain", val);
+        }
+
+        function waitForIceGathering(pc, timeoutMs = 2000) {
+            if (pc.iceGatheringState === 'complete') {
+                return Promise.resolve();
+            }
+            return new Promise((resolve) => {
+                const timer = setTimeout(() => {
+                    pc.removeEventListener('icegatheringstatechange', onStateChange);
+                    resolve();
+                }, timeoutMs);
+
+                function onStateChange() {
+                    if (pc.iceGatheringState === 'complete') {
+                        clearTimeout(timer);
+                        pc.removeEventListener('icegatheringstatechange', onStateChange);
+                        resolve();
+                    }
+                }
+                pc.addEventListener('icegatheringstatechange', onStateChange);
+            });
+        }
+
+        async function startAudio() {
+            setAudioStatus("Connexion audio (collecte ICE)...");
+            try {
+                await setMonitorOutput();
+
+                if (currentPc) {
+                    currentPc.close();
+                }
+                const pc = new RTCPeerConnection();
+                currentPc = pc;
+
+                const transceiver = pc.addTransceiver('audio', { direction: 'sendrecv' });
+
+                pc.ontrack = (event) => {
+                    const audioEl = document.getElementById('rxAudio');
+                    audioEl.srcObject = event.streams[0];
+                    applyLocalSpeaker(false);
+                    audioEl.play().catch(() => {
+                        setAudioStatus("Touchez l'écran pour activer le son.");
+                    });
+                };
+
+                let hasMic = false;
+                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                    try {
+                        const micId = document.getElementById('localMicSelect').value;
+                        const audioConstraints = {
+                            echoCancellation: false,
+                            noiseSuppression: false,
+                            autoGainControl: false
+                        };
+                        if (micId) {
+                            audioConstraints.deviceId = { exact: micId };
+                        }
+                        const stream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints, video: false });
+                        if (micTrack) micTrack.stop();
+                        micTrack = stream.getAudioTracks()[0];
+                        micTrack.enabled = pttActive;
+                        await transceiver.sender.replaceTrack(micTrack);
+                        hasMic = true;
+                    } catch (micErr) {
+                        console.warn("Micro non disponible :", micErr);
+                    }
+                }
+
+                const offer = await pc.createOffer();
+                await pc.setLocalDescription(offer);
+
+                await waitForIceGathering(pc, 2000);
+
+                const rxDevice = document.getElementById('rxSelect').value;
+                const txDevice = document.getElementById('txSelect').value;
+                const monDevice = document.getElementById('monitorSelect').value;
+                const micDevice = document.getElementById('localMicSelect').value;
+                try {
+                    if (rxDevice) localStorage.setItem('ftx1_rx_device', String(rxDevice));
+                    if (txDevice) localStorage.setItem('ftx1_tx_device', String(txDevice));
+                    if (monDevice) localStorage.setItem('ftx1_monitor_device', String(monDevice));
+                    if (micDevice) localStorage.setItem('ftx1_local_mic', String(micDevice));
+                } catch (e) {}
+
+                const resp = await fetch(withToken('/offer'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        sdp: pc.localDescription.sdp,
+                        type: pc.localDescription.type,
+                        rx_device: rxDevice,
+                        tx_device: txDevice
+                    })
+                });
+                const answer = await resp.json();
+                if (!resp.ok) throw new Error(answer.detail || resp.statusText);
+                await pc.setRemoteDescription(answer);
+
+                audioStarted = true;
+                const btn2 = document.getElementById('audioBtnSettings');
+                btn2.innerText = hasMic ? "Audio RX & TX Actif (Redémarrer)" : "Audio RX Actif (HTTPS requis pour TX)";
+                btn2.classList.add("connected");
+                setAudioStatus(hasMic ? "Audio RX & TX connecté." : "Écoute RX active (utilisez https:// pour le micro).");
+            } catch (e) {
+                setAudioStatus("Erreur Audio : " + e);
+            }
+        }
+    </script>
+</body>
+</html>

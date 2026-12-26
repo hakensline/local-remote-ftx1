@@ -1,0 +1,9 @@
+# LOCAL REMOTE FTX-1 — bibliothèques Python (installées par installer.bat)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+aiortc>=1.9
+av>=12
+numpy>=1.26
+sounddevice>=0.4.6
+pyserial>=3.5
+ft8lib>=1.3

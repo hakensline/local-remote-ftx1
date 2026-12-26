@@ -1,0 +1,41 @@
+LOCAL REMOTE FTX-1 sous Linux
+=============================
+
+1. Brancher le FTX-1 en USB sur le PC Linux et l'allumer.
+
+2. Copier le dossier du logiciel sur le PC Linux, par exemple dans  ~/ftx1
+   Reprendre aussi depuis l'ancien dossier Windows (« Commander ») :
+     - ft8_log.adi     votre journal de QSO (important !)
+     - settings.json   vos réglages (indicatif, locator, FT8, accès à distance…)
+   Ne PAS reprendre .venv (s'il existe) : il est recréé.
+   cert.pem / key.pem : facultatif (sinon un nouveau certificat est créé).
+
+3. Dans un terminal :
+       cd ~/ftx1
+       bash installer.sh
+   Le script demande votre mot de passe (sudo) pour installer les paquets et le service.
+   Il se termine par la vérification et l'adresse de la page : https://<ip-du-pc>:8000
+
+4. C'est tout : le serveur démarre tout seul avec le PC (service « ftx1 »).
+
+Commandes utiles
+----------------
+  Voir les messages en direct :   journalctl -u ftx1 -f
+  Redémarrer le serveur :         sudo systemctl restart ftx1
+  Arrêter / désactiver :          sudo systemctl stop ftx1   /   sudo systemctl disable ftx1
+  Lancer à la main (service arrêté) :  ./lancer.sh
+  Revérifier l'installation :     .venv/bin/python verifier.py
+  Mise à jour : remplacer les fichiers, puis  bash installer.sh  (vos réglages et votre journal sont gardés)
+
+Réglages facultatifs : fichier  ftx1.env  dans le dossier (une ligne par réglage), puis redémarrer :
+  FTX_PORT=/dev/ttyUSB0          port CAT forcé (par défaut : détection automatique du FTX-1)
+  REMOTE_TOKEN=motdepasse        mot de passe aussi sur le réseau local
+
+Si la page n'a pas de son ou que le poste n'est pas trouvé
+----------------------------------------------------------
+  - Carte son :  aplay -l   doit lister la carte USB du poste.
+    Si vous avez un bureau, installer.sh a demandé à PipeWire de la laisser au serveur
+    (fichier ~/.config/wireplumber/…/51-ftx1-laisser-carte-du-poste.*). Poste éteint pendant
+    l'installation ? Relancer  bash installer.sh  poste allumé.
+  - Port série : ls -l /dev/serial/by-id/   doit montrer le poste (interface « if00 » = CAT).
+    Accès refusé ? Se déconnecter puis se reconnecter (groupe dialout), ou redémarrer le PC.
