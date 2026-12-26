@@ -106,7 +106,8 @@ pip install -r ftx1/requirements.txt pyinstaller
 pyinstaller ftx1.spec          # résultat : dist/ftx1/
 dist/ftx1/ftx1 --check         # contrôle
 ```
-Sur GitHub, l'`.exe` est fabriqué automatiquement à chaque version (*tag* `v1.0`, `v1.1`…), voir `.github/workflows/fabrication.yml`.
+Sur GitHub, l'`.exe` est fabriqué automatiquement : changez le numéro dans le fichier `VERSION`, et la release
+correspondante est créée avec `ftx1-windows.zip` (voir `.github/workflows/fabrication.yml`).
 
 ## Outils de diagnostic
 `tools/test_tuner.py` et `tools/test_antenne.py` : interrogent le poste par CAT (serveur arrêté) pour vérifier tuner et antenne.

@@ -1,5 +1,7 @@
 # Fabrique ftx1.exe (Windows) sur les machines de GitHub.
-#  - à chaque version : créez un « tag » v1.0, v1.1… → l'.exe est joint à la page « Releases »
+#  - nouvelle version : changez le numéro dans le fichier VERSION (ex. 1.2) → la release v1.2 est créée
+#    avec ftx1-windows.zip, automatiquement
+#  - ou créez vous-même une release / un tag v… → l'.exe y est joint
 #  - à la demande : onglet Actions → Fabrication → Run workflow (l'.exe est dans « Artifacts »)
 name: Fabrication
 
@@ -14,12 +16,20 @@ permissions:
 
 jobs:
   windows:
-    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     env:
       PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
+
+      - name: Numéro de version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = (Get-Content VERSION -Raw).Trim()
+          "version=$v" >> $env:GITHUB_OUTPUT
+          $exists = git ls-remote --tags origin "refs/tags/v$v"
+          "nouvelle=$([string]::IsNullOrEmpty($exists).ToString().ToLower())" >> $env:GITHUB_OUTPUT
 
       - uses: actions/setup-python@v5
         with:
@@ -47,10 +57,20 @@ jobs:
           name: ftx1-windows
           path: ftx1-windows.zip
 
-      - name: Publication dans « Releases » (seulement pour un tag v…)
+      - name: Publication dans « Releases » (tag v… créé à la main)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
+          files: ftx1-windows.zip
+          generate_release_notes: true
+
+      - name: Publication dans « Releases » (nouveau numéro dans VERSION)
+        if: github.ref == 'refs/heads/main' && steps.ver.outputs.nouvelle == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: v${{ steps.ver.outputs.version }}
+          target_commitish: ${{ github.sha }}
           files: ftx1-windows.zip
           generate_release_notes: true
 
