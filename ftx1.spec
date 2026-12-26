@@ -18,5 +18,5 @@ a = Analysis(["ftx1/server.py"], pathex=["ftx1"], binaries=binaries, datas=datas
              hiddenimports=hiddenimports, excludes=["tkinter", "matplotlib", "PyQt5", "PySide6"])
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="ftx1", console=True,
-          icon=None, upx=False)
+          icon="ftx1/ftx1.ico", upx=False)
 coll = COLLECT(exe, a.binaries, a.datas, name="ftx1", upx=False)

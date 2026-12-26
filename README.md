@@ -1,3 +1,5 @@
+<img src="docs/icone.png" width="96" align="right" alt="">
+
 # 📻 LOCAL REMOTE FTX-1
 
 **Télécommande web pour le Yaesu FTX-1** : pilotez votre poste depuis un navigateur (PC, tablette, téléphone),
