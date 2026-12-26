@@ -1,0 +1,409 @@
+# Traductions de l'interface. Colonne fr = texte d'origine. {} = valeur variable.
+fr	en	de	it	es	pt
+Appelle CQ	Calling CQ	Ruft CQ	Chiama CQ	Llamando CQ	Chamando CQ
+En attente	Waiting	Wartend	In attesa	En espera	Aguardando
+RF Gain (Écoute RX)	RF gain (RX listening)	HF-Verstärkung (RX)	Guadagno RF (ascolto RX)	Ganancia RF (escucha RX)	Ganho RF (escuta RX)
+Envoyer ce message au prochain tour	Send this message on the next slot	Diese Nachricht im nächsten Zeitfenster senden	Invia questo messaggio al prossimo turno	Enviar este mensaje en el próximo periodo	Enviar esta mensagem no próximo intervalo
+Ordre conseillé (t'appelle, puis CQ jamais contactés…)	Suggested order (calling you, then never-worked CQ…)	Empfohlene Reihenfolge (ruft Sie, dann nie gearbeitete CQ…)	Ordine consigliato (ti chiama, poi CQ mai collegati…)	Orden sugerido (te llama, luego CQ nunca contactados…)	Ordem sugerida (chama você, depois CQ nunca contatados…)
+Indicatif 73	Callsign 73	Rufzeichen 73	Nominativo 73	Indicativo 73	Indicativo 73
+ex. HB9ABC	e.g. HB9ABC	z. B. HB9ABC	es. HB9ABC	ej. HB9ABC	ex. HB9ABC
+IP KiwiSDR (ex: 192.168.1.40:8073)	KiwiSDR IP (e.g. 192.168.1.40:8073)	KiwiSDR-IP (z. B. 192.168.1.40:8073)	IP KiwiSDR (es. 192.168.1.40:8073)	IP KiwiSDR (ej.: 192.168.1.40:8073)	IP KiwiSDR (ex.: 192.168.1.40:8073)
+Sortie son de cet appareil (casque Bluetooth, écouteurs…)	Sound output of this device (Bluetooth headset, earphones…)	Tonausgabe dieses Geräts (Bluetooth-Headset, Ohrhörer…)	Uscita audio di questo dispositivo (cuffie Bluetooth, auricolari…)	Salida de sonido de este dispositivo (auriculares Bluetooth…)	Saída de som deste dispositivo (fone Bluetooth, auriculares…)
+{} (écoute)	{} (RX only)	{} (nur RX)	{} (solo RX)	{} (solo RX)	{} (só RX)
+Voir où est {} sur la carte	See where {} is on the map	Zeigen, wo {} auf der Karte ist	Vedi dov'è {} sulla mappa	Ver dónde está {} en el mapa	Ver onde está {} no mapa
+Double-clic : appeler {}	Double-click: call {}	Doppelklick: {} rufen	Doppio clic: chiama {}	Doble clic: llamar a {}	Duplo clique: chamar {}
+Heure UTC corrigée : {} s (NTP {}), recalage DT {} s	UTC time corrected: {} s (NTP {}), DT offset {} s	UTC-Zeit korrigiert: {} s (NTP {}), DT-Korrektur {} s	Ora UTC corretta: {} s (NTP {}), correzione DT {} s	Hora UTC corregida: {} s (NTP {}), ajuste DT {} s	Hora UTC corrigida: {} s (NTP {}), ajuste DT {} s
+Erreur Audio : {}	Audio error: {}	Audiofehler: {}	Errore audio: {}	Error de audio: {}	Erro de áudio: {}
+Radio	Radio	Funkgerät	Radio	Radio	Rádio
+Réglages	Settings	Einstellungen	Impostazioni	Ajustes	Configurações
+Poste	Radio	Gerät	Apparato	Equipo	Rádio
+Audio	Audio	Audio	Audio	Audio	Áudio
+Décodeur	Decoder	Decoder	Decoder	Decodificador	Decodificador
+Démarrer	Start	Starten	Avvia	Iniciar	Iniciar
+Arrêter	Stop	Stoppen	Ferma	Detener	Parar
+Arrêté	Stopped	Gestoppt	Fermato	Detenido	Parado
+Antenne	Antenna	Antenne	Antenna	Antena	Antena
+Tuner	Tuner	Tuner	Accordatore	Acoplador	Acoplador
+TOS	SWR	SWR	ROS	ROE	ROE
+Puissance	Power	Leistung	Potenza	Potencia	Potência
+Puissance RF	RF power	HF-Leistung	Potenza RF	Potencia RF	Potência RF
+Fréquence	Frequency	Frequenz	Frequenza	Frecuencia	Frequência
+Fréquence TX	TX frequency	TX-Frequenz	Frequenza TX	Frecuencia TX	Frequência TX
+Bande	Band	Band	Banda	Banda	Banda
+Mode	Mode	Betriebsart	Modo	Modo	Modo
+Mode d'émission	Transmit mode	Sendeart	Modo di trasmissione	Modo de transmisión	Modo de transmissão
+Indicatif	Callsign	Rufzeichen	Nominativo	Indicativo	Indicativo
+Mon indicatif	My callsign	Mein Rufzeichen	Il mio nominativo	Mi indicativo	Meu indicativo
+Mon locator	My locator	Mein Locator	Il mio locatore	Mi localizador	Meu localizador
+Locator	Locator	Locator	Locatore	Localizador	Localizador
+Loc	Loc	Loc	Loc	Loc	Loc
+Distance	Distance	Entfernung	Distanza	Distancia	Distância
+Activité	Activity	Aktivität	Attività	Actividad	Atividade
+Entendu	Heard	Gehört	Sentito	Oído	Ouvido
+Signal	Signal	Signal	Segnale	Señal	Sinal
+Dernier QSO	Last QSO	Letztes QSO	Ultimo QSO	Último QSO	Último QSO
+Date	Date	Datum	Data	Fecha	Data
+Envoyé	Sent	Gesendet	Inviato	Enviado	Enviado
+Reçu	Received	Empfangen	Ricevuto	Recibido	Recebido
+reçu	received	empfangen	ricevuto	recibido	recebido
+Rapport	Report	Rapport	Rapporto	Reporte	Reporte
+Rapport envoyé	Report sent	Rapport gesendet	Rapporto inviato	Reporte enviado	Reporte enviado
+R-rapport	R-report	R-Rapport	R-rapporto	R-reporte	R-reporte
+Appel	Call	Anruf	Chiamata	Llamada	Chamada
+Appeler	Call	Anrufen	Chiama	Llamar	Chamar
+Répondre	Reply	Antworten	Rispondi	Responder	Responder
+Répondre (abandonne le QSO)	Reply (drops current QSO)	Antworten (bricht QSO ab)	Rispondi (abbandona il QSO)	Responder (abandona el QSO)	Responder (abandona o QSO)
+Appel CQ	Call CQ	CQ rufen	Chiama CQ	Llamar CQ	Chamar CQ
+Stop CQ	Stop CQ	CQ stoppen	Ferma CQ	Detener CQ	Parar CQ
+Auto-call	Auto-call	Auto-Anruf	Auto-chiamata	Auto-llamada	Auto-chamada
+Stop auto-call	Stop auto-call	Auto-Anruf stoppen	Ferma auto-chiamata	Detener auto-llamada	Parar auto-chamada
+La plus forte	Strongest	Stärkste	Più forte	Más fuerte	Mais forte
+La plus lointaine	Farthest	Entfernteste	Più lontana	Más lejana	Mais distante
+Renvoyer	Resend	Erneut senden	Reinvia	Reenviar	Reenviar
+Logger	Log it	Loggen	Registra	Registrar	Registrar
+Abandonner	Abort	Abbrechen	Abbandona	Abandonar	Abandonar
+Abandonné	Aborted	Abgebrochen	Abbandonato	Abandonado	Abandonado
+Effacer	Clear	Löschen	Cancella	Borrar	Limpar
+Fermer	Close	Schließen	Chiudi	Cerrar	Fechar
+Masquer	Hide	Ausblenden	Nascondi	Ocultar	Ocultar
+Afficher	Show	Anzeigen	Mostra	Mostrar	Mostrar
+Annuler	Cancel	Abbrechen	Annulla	Cancelar	Cancelar
+Recharger	Reload	Neu laden	Ricarica	Recargar	Recarregar
+Carte	Map	Karte	Mappa	Mapa	Mapa
+Reset	Reset	Zurücksetzen	Reset	Reiniciar	Redefinir
+Aller	Go	Los	Vai	Ir	Ir
+Mémoriser	Save	Speichern	Memorizza	Memorizar	Memorizar
+Essais	Tries	Versuche	Tentativi	Intentos	Tentativas
+ou	or	oder	o	o	ou
+pas de limite	no limit	keine Grenze	nessun limite	sin límite	sem limite
+Jamais	Never	Nie	Mai	Nunca	Nunca
+jamais contacté	never worked	nie gearbeitet	mai collegato	nunca contactado	nunca contatado
+nouveau	new	neu	nuovo	nuevo	novo
+nouvelle bande	new band	neues Band	nuova banda	banda nueva	banda nova
+moi	me	ich	io	yo	eu
+lui	them	Gegenstation	lui	él	ele
+attendu	expected	erwartet	atteso	esperado	esperado
+à l'instant	just now	gerade eben	adesso	ahora mismo	agora mesmo
+tranche	slot	Zeitfenster	intervallo	periodo	intervalo
+Pas en contact	Not in contact	Keine Verbindung	Nessun contatto	Sin contacto	Sem contato
+QSO en cours	QSO in progress	QSO läuft	QSO in corso	QSO en curso	QSO em andamento
+Pas de QSO en cours	No QSO in progress	Kein QSO aktiv	Nessun QSO in corso	Ningún QSO en curso	Nenhum QSO em andamento
+Pas de réponse	No answer	Keine Antwort	Nessuna risposta	Sin respuesta	Sem resposta
+Loggé	Logged	Geloggt	Registrato	Registrado	Registrado
+Terminé	Finished	Beendet	Terminato	Terminado	Concluído
+Envoi 73	Sending 73	Sende 73	Invio 73	Enviando 73	Enviando 73
+envoi 73	sending 73	sende 73	invio 73	enviando 73	enviando 73
+envoi RR73	sending RR73	sende RR73	invio RR73	enviando RR73	enviando RR73
+CQ continue	CQ continues	CQ läuft weiter	CQ continua	CQ continúa	CQ continua
+CQ (silencieux)	CQ (silent)	CQ (still)	CQ (silenzioso)	CQ (silencioso)	CQ (silencioso)
+Vous appelle	Calling you	Ruft Sie	Ti chiama	Te llama	Chamando você
+En QSO avec vous	In QSO with you	Im QSO mit Ihnen	In QSO con te	En QSO contigo	Em QSO com você
+Arrêté par le chien de garde	Stopped by the watchdog	Vom Watchdog gestoppt	Fermato dal watchdog	Detenido por el watchdog	Parado pelo watchdog
+Chien de garde	Watchdog	Watchdog	Watchdog	Watchdog	Watchdog
+Rapports pas encore échangés	Reports not yet exchanged	Rapporte noch nicht ausgetauscht	Rapporti non ancora scambiati	Reportes aún no intercambiados	Reportes ainda não trocados
+Aucun message à renvoyer	No message to resend	Keine Nachricht zum erneuten Senden	Nessun messaggio da reinviare	Ningún mensaje para reenviar	Nenhuma mensagem para reenviar
+Case non disponible	Box not available	Feld nicht verfügbar	Casella non disponibile	Casilla no disponible	Caixa indisponível
+Émission arrêtée	Transmission stopped	Senden gestoppt	Trasmissione fermata	Transmisión detenida	Transmissão parada
+écoute (RR73/73 loggera le QSO)	listening (RR73/73 will log the QSO)	Empfang (RR73/73 loggt das QSO)	ascolto (RR73/73 registrerà il QSO)	escucha (RR73/73 registrará el QSO)	escuta (RR73/73 registrará o QSO)
+fin du QSO en cours	finishing current QSO	laufendes QSO wird beendet	fine del QSO in corso	terminando el QSO en curso	terminando o QSO em andamento
+ÉMISSION	ON AIR	SENDEN	IN TRASMISSIONE	TRANSMITIENDO	TRANSMITINDO
+Halt (Échap)	Halt (Esc)	Halt (Esc)	Halt (Esc)	Parar (Esc)	Parar (Esc)
+À CONTACTER	TO WORK	ZU ARBEITEN	DA COLLEGARE	POR CONTACTAR	A CONTATAR
+DÉJÀ CONTACTÉS SUR CETTE BANDE	ALREADY WORKED ON THIS BAND	AUF DIESEM BAND SCHON GEARBEITET	GIÀ COLLEGATI SU QUESTA BANDA	YA CONTACTADOS EN ESTA BANDA	JÁ CONTATADOS NESTA BANDA
+SESSION	SESSION	SITZUNG	SESSIONE	SESIÓN	SESSÃO
+MESSAGES BRUTS	RAW MESSAGES	ROHMELDUNGEN	MESSAGGI GREZZI	MENSAJES BRUTOS	MENSAGENS BRUTAS
+JOURNAL	LOG	LOGBUCH	LOG	REGISTRO	REGISTRO
+Liste mise à jour	List updated	Liste aktualisiert	Lista aggiornata	Lista actualizada	Lista atualizada
+Aucune station pour l'instant	No stations yet	Noch keine Stationen	Nessuna stazione per ora	Ninguna estación por ahora	Nenhuma estação por enquanto
+Aucune station à contacter pour l'instant	No stations to work yet	Noch keine Stationen zu arbeiten	Nessuna stazione da collegare per ora	Ninguna estación por contactar por ahora	Nenhuma estação a contatar por enquanto
+Aucun QSO pour l'instant	No QSO yet	Noch kein QSO	Nessun QSO per ora	Ningún QSO por ahora	Nenhum QSO por enquanto
+Aucun QSO enregistré pour l'instant	No QSO logged yet	Noch kein QSO geloggt	Nessun QSO registrato per ora	Ningún QSO registrado por ahora	Nenhum QSO registrado por enquanto
+Aucun QSO ne correspond	No matching QSO	Kein passendes QSO	Nessun QSO corrispondente	Ningún QSO coincide	Nenhum QSO corresponde
+Rien encore	Nothing yet	Noch nichts	Ancora niente	Nada todavía	Nada ainda
+Chargement	Loading	Laden	Caricamento	Cargando	Carregando
+Rechercher (indicatif, bande, locator…)	Search (callsign, band, locator…)	Suchen (Rufzeichen, Band, Locator…)	Cerca (nominativo, banda, locatore…)	Buscar (indicativo, banda, localizador…)	Pesquisar (indicativo, banda, localizador…)
+Tous les QSO sur une carte	All QSOs on a map	Alle QSOs auf einer Karte	Tutti i QSO su una mappa	Todos los QSO en un mapa	Todos os QSO num mapa
+Télécharger le fichier ADIF (à importer dans un carnet de trafic, QRZ, LoTW…)	Download the ADIF file (import into a logbook, QRZ, LoTW…)	ADIF-Datei herunterladen (für Logbuch, QRZ, LoTW…)	Scarica il file ADIF (da importare in un log, QRZ, LoTW…)	Descargar el archivo ADIF (para importar en un libro de guardia, QRZ, LoTW…)	Baixar o arquivo ADIF (para importar num livro de registro, QRZ, LoTW…)
+qui l'a reçu	who heard them	wer sie gehört hat	chi l'ha ricevuto	quién lo recibió	quem o recebeu
+qui m'a reçu	who heard me	wer mich gehört hat	chi mi ha ricevuto	quién me recibió	quem me recebeu
+voir la carte	see the map	Karte ansehen	vedi la mappa	ver el mapa	ver o mapa
+PSK Reporter : désactivé	PSK Reporter: off	PSK Reporter: aus	PSK Reporter: disattivato	PSK Reporter: desactivado	PSK Reporter: desativado
+indicatif manquant	callsign missing	Rufzeichen fehlt	nominativo mancante	falta el indicativo	indicativo ausente
+Liaison CAT	CAT link	CAT-Verbindung	Collegamento CAT	Enlace CAT	Ligação CAT
+Niveau audio reçu	Received audio level	Empfangspegel	Livello audio ricevuto	Nivel de audio recibido	Nível de áudio recebido
+Heure UTC corrigée par NTP	UTC time corrected by NTP	UTC-Zeit per NTP korrigiert	Ora UTC corretta via NTP	Hora UTC corregida por NTP	Hora UTC corrigida por NTP
+Bande FT8 (✓ = émission autorisée HB3)	FT8 band (✓ = transmit allowed)	FT8-Band (✓ = Senden erlaubt)	Banda FT8 (✓ = trasmissione consentita)	Banda FT8 (✓ = transmisión permitida)	Banda FT8 (✓ = transmissão permitida)
+bande FT8	FT8 band	FT8-Band	banda FT8	banda FT8	banda FT8
+Rouvrir les cartes son (après avoir éteint/rallumé le poste)	Reopen the sound cards (after switching the radio off/on)	Soundkarten neu öffnen (nach Aus-/Einschalten des Geräts)	Riapri le schede audio (dopo aver spento/riacceso l'apparato)	Reabrir las tarjetas de sonido (tras apagar/encender el equipo)	Reabrir as placas de som (após desligar/ligar o rádio)
+Cycle d'accord : émet une porteuse quelques secondes	Tune cycle: transmits a carrier for a few seconds	Abstimmzyklus: sendet einige Sekunden einen Träger	Ciclo di accordo: trasmette una portante per alcuni secondi	Ciclo de sintonía: transmite una portadora unos segundos	Ciclo de sintonia: transmite uma portadora por alguns segundos
+Appelle tout seul une station en CQ, puis la suivante	Automatically calls a station calling CQ, then the next one	Ruft automatisch eine CQ-Station, dann die nächste	Chiama automaticamente una stazione in CQ, poi la successiva	Llama automáticamente a una estación en CQ, y luego a la siguiente	Chama automaticamente uma estação em CQ, depois a seguinte
+Quelle station l'auto-call choisit en premier (clic pour changer)	Which station auto-call picks first (click to change)	Welche Station der Auto-Anruf zuerst wählt (Klick zum Ändern)	Quale stazione sceglie per prima l'auto-chiamata (clic per cambiare)	Qué estación elige primero la auto-llamada (clic para cambiar)	Qual estação a auto-chamada escolhe primeiro (clique para mudar)
+L'auto-call appelle d'abord la station la plus forte (jamais contactée d'abord). Clic : passer à « la plus lointaine »	Auto-call calls the strongest station first (never-worked first). Click: switch to “farthest”	Auto-Anruf ruft zuerst die stärkste Station (nie gearbeitete zuerst). Klick: auf „entfernteste“ wechseln	L'auto-chiamata chiama prima la stazione più forte (mai collegate per prime). Clic: passa a «più lontana»	La auto-llamada llama primero a la estación más fuerte (nunca contactadas primero). Clic: cambiar a «más lejana»	A auto-chamada chama primeiro a estação mais forte (nunca contatadas primeiro). Clique: mudar para «mais distante»
+L'auto-call appelle d'abord la station la plus lointaine (jamais contactée d'abord). Clic : passer à « la plus forte »	Auto-call calls the farthest station first (never-worked first). Click: switch to “strongest”	Auto-Anruf ruft zuerst die entfernteste Station (nie gearbeitete zuerst). Klick: auf „stärkste“ wechseln	L'auto-chiamata chiama prima la stazione più lontana (mai collegate per prime). Clic: passa a «più forte»	La auto-llamada llama primero a la estación más lejana (nunca contactadas primero). Clic: cambiar a «más fuerte»	A auto-chamada chama primeiro a estação mais distante (nunca contatadas primeiro). Clique: mudar para «mais forte»
+Arrêt automatique (CQ / Auto-call) après	Automatic stop (CQ / auto-call) after	Automatischer Stopp (CQ / Auto-Anruf) nach	Arresto automatico (CQ / auto-chiamata) dopo	Parada automática (CQ / auto-llamada) tras	Parada automática (CQ / auto-chamada) após
+Durée maximale de la session automatique	Maximum length of the automatic session	Maximale Dauer der automatischen Sitzung	Durata massima della sessione automatica	Duración máxima de la sesión automática	Duração máxima da sessão automática
+Nombre de QSO avant arrêt	Number of QSOs before stopping	Anzahl QSOs bis zum Stopp	Numero di QSO prima dell'arresto	Número de QSO antes de parar	Número de QSO antes de parar
+Nombre d'appels sans réponse avant d'abandonner une station	Unanswered calls before giving up on a station	Unbeantwortete Anrufe, bevor eine Station aufgegeben wird	Chiamate senza risposta prima di abbandonare una stazione	Llamadas sin respuesta antes de abandonar una estación	Chamadas sem resposta antes de desistir de uma estação
+Remettre le compteur au maximum (comme n'importe quel clic dans la page)	Reset the counter to the maximum (like any click in the page)	Zähler auf Maximum zurücksetzen (wie jeder Klick auf der Seite)	Riporta il contatore al massimo (come qualsiasi clic nella pagina)	Restablecer el contador al máximo (como cualquier clic en la página)	Repor o contador no máximo (como qualquer clique na página)
+Puissance d'émission (même réglage que l'onglet Radio)	Transmit power (same setting as the Radio tab)	Sendeleistung (gleiche Einstellung wie im Reiter Funkgerät)	Potenza di trasmissione (stessa impostazione della scheda Radio)	Potencia de transmisión (mismo ajuste que la pestaña Radio)	Potência de transmissão (mesma configuração da aba Rádio)
+Choisir automatiquement un trou libre	Automatically pick a free gap	Automatisch eine freie Lücke wählen	Scegli automaticamente uno spazio libero	Elegir automáticamente un hueco libre	Escolher automaticamente um espaço livre
+Niveau audio TX	TX audio level	TX-Audiopegel	Livello audio TX	Nivel de audio TX	Nível de áudio TX
+Réglez le niveau audio pour que l'ALC du poste bouge à peine. Clic dans la chute d'eau = fréquence TX. Échap = arrêt immédiat	Set the audio level so that the radio's ALC barely moves. Click in the waterfall = TX frequency. Esc = immediate stop	Audiopegel so einstellen, dass sich die ALC kaum bewegt. Klick in den Wasserfall = TX-Frequenz. Esc = sofortiger Stopp	Regola il livello audio in modo che l'ALC dell'apparato si muova appena. Clic nel waterfall = frequenza TX. Esc = arresto immediato	Ajuste el nivel de audio para que el ALC del equipo apenas se mueva. Clic en la cascada = frecuencia TX. Esc = parada inmediata	Ajuste o nível de áudio para que o ALC do rádio mal se mova. Clique na cascata = frequência TX. Esc = parada imediata
+Au démarrage, le logiciel ouvre le squelch, coupe l'ASC et passe le poste en DATA-U. Émission uniquement depuis le réseau local, sur les bandes HB3. Chien de garde : rien de nouveau ne part après	At start the software opens the squelch, turns ASC off and puts the radio in DATA-U. Transmit only from the local network, on the allowed bands. Watchdog: nothing new is sent after	Beim Start öffnet die Software die Rauschsperre, schaltet ASC aus und setzt das Gerät auf DATA-U. Senden nur aus dem lokalen Netz, auf den erlaubten Bändern. Watchdog: nichts Neues wird gesendet nach	All'avvio il programma apre lo squelch, disattiva l'ASC e mette l'apparato in DATA-U. Trasmissione solo dalla rete locale, sulle bande consentite. Watchdog: nulla di nuovo parte dopo	Al iniciar, el programa abre el squelch, apaga el ASC y pone el equipo en DATA-U. Transmisión solo desde la red local, en las bandas permitidas. Watchdog: no sale nada nuevo después de	Ao iniciar, o programa abre o squelch, desliga o ASC e coloca o rádio em DATA-U. Transmissão só a partir da rede local, nas bandas permitidas. Watchdog: nada de novo sai após
+min sans action (réglable dans Réglages)	min without action (adjustable in Settings)	Min. ohne Aktion (einstellbar in Einstellungen)	min senza azione (regolabile in Impostazioni)	min sin acción (ajustable en Ajustes)	min sem ação (ajustável em Configurações)
+Pas d'émission automatique en cours	No automatic transmission running	Kein automatisches Senden aktiv	Nessuna trasmissione automatica in corso	Ninguna transmisión automática en curso	Nenhuma transmissão automática em andamento
+Un appel FT8 est en cours. Lancer quand même le cycle d'accord (porteuse)	An FT8 call is in progress. Start the tune cycle (carrier) anyway	Ein FT8-Anruf läuft. Abstimmzyklus (Träger) trotzdem starten	È in corso una chiamata FT8. Avviare comunque il ciclo di accordo (portante)	Hay una llamada FT8 en curso. ¿Iniciar igualmente el ciclo de sintonía (portadora)	Há uma chamada FT8 em andamento. Iniciar mesmo assim o ciclo de sintonia (portadora)
+Changement d'antenne impossible pendant l'émission	Cannot change antenna while transmitting	Antennenwechsel beim Senden nicht möglich	Impossibile cambiare antenna durante la trasmissione	No se puede cambiar de antena mientras se transmite	Não é possível trocar de antena durante a transmissão
+Changement d'antenne impossible pendant une émission	Cannot change antenna while transmitting	Antennenwechsel beim Senden nicht möglich	Impossibile cambiare antenna durante la trasmissione	No se puede cambiar de antena mientras se transmite	Não é possível trocar de antena durante a transmissão
+en émission	transmitting	sendet	in trasmissione	transmitiendo	transmitindo
+accord en cours…	tuning…	Abstimmung läuft…	accordo in corso…	sintonizando…	sintonizando…
+accord en cours, lecture…	tuning, reading…	Abstimmung läuft, lese…	accordo in corso, lettura…	sintonizando, leyendo…	sintonizando, lendo…
+après accord	after tuning	nach Abstimmung	dopo l'accordo	tras sintonizar	após sintonizar
+dernière émission	last transmission	letzte Sendung	ultima trasmissione	última transmisión	última transmissão
+pas encore émis	not transmitted yet	noch nicht gesendet	non ancora trasmesso	aún no transmitido	ainda não transmitido
+auto	auto	auto	auto	auto	auto
+manuel	manual	manuell	manuale	manual	manual
+Accord en cours	Tuning	Abstimmung läuft	Accordo in corso	Sintonizando	Sintonizando
+ACCORD	TUNING	ABSTIMMUNG	ACCORDO	SINTONÍA	SINTONIA
+Aucun décodage : audio saturé. Baissez le gain RX	No decodes: audio overloaded. Lower the RX gain	Keine Dekodierung: Audio übersteuert. RX-Pegel senken	Nessuna decodifica: audio saturato. Abbassa il guadagno RX	Sin decodificaciones: audio saturado. Baje la ganancia RX	Sem decodificações: áudio saturado. Baixe o ganho RX
+Aucun décodage : heure non synchronisée (NTP indisponible). Vérifiez l'heure de Windows	No decodes: clock not synchronised (NTP unavailable). Check the computer clock	Keine Dekodierung: Uhr nicht synchronisiert (NTP nicht verfügbar). Uhrzeit des PCs prüfen	Nessuna decodifica: orologio non sincronizzato (NTP non disponibile). Controlla l'ora del PC	Sin decodificaciones: hora no sincronizada (NTP no disponible). Compruebe la hora del PC	Sem decodificações: relógio não sincronizado (NTP indisponível). Verifique a hora do PC
+Aucun décodage : la fréquence n'est pas une fréquence FT8 habituelle	No decodes: this is not a usual FT8 frequency	Keine Dekodierung: keine übliche FT8-Frequenz	Nessuna decodifica: non è una frequenza FT8 abituale	Sin decodificaciones: no es una frecuencia FT8 habitual	Sem decodificações: não é uma frequência FT8 habitual
+Aucun décodage : le poste n'est pas en mode DATA	No decodes: the radio is not in DATA mode	Keine Dekodierung: Gerät nicht im DATA-Modus	Nessuna decodifica: l'apparato non è in modo DATA	Sin decodificaciones: el equipo no está en modo DATA	Sem decodificações: o rádio não está em modo DATA
+Aucun décodage : presque pas d'audio. Vérifiez la carte son RX du poste et le gain	No decodes: almost no audio. Check the radio's RX sound card and gain	Keine Dekodierung: fast kein Audio. RX-Soundkarte und Pegel prüfen	Nessuna decodifica: quasi nessun audio. Controlla la scheda audio RX e il guadagno	Sin decodificaciones: casi no hay audio. Compruebe la tarjeta de sonido RX y la ganancia	Sem decodificações: quase sem áudio. Verifique a placa de som RX e o ganho
+Aucun décodage depuis 2 tranches : bande calme ou propagation fermée	No decodes for 2 slots: quiet band or propagation closed	Seit 2 Zeitfenstern keine Dekodierung: ruhiges Band oder keine Ausbreitung	Nessuna decodifica da 2 intervalli: banda calma o propagazione chiusa	Sin decodificaciones desde 2 periodos: banda tranquila o propagación cerrada	Sem decodificações há 2 intervalos: banda calma ou propagação fechada
+En attente d'une tranche complète	Waiting for a complete slot	Warte auf ein vollständiges Zeitfenster	In attesa di un intervallo completo	Esperando un periodo completo	Aguardando um intervalo completo
+Écoute… premier décodage à la fin de la tranche de 15 s	Listening… first decode at the end of the 15 s slot	Empfang… erste Dekodierung am Ende des 15-s-Fensters	Ascolto… prima decodifica alla fine dell'intervallo di 15 s	Escuchando… primera decodificación al final del periodo de 15 s	Escutando… primeira decodificação no fim do intervalo de 15 s
+Installation de ft8lib en cours	Installing ft8lib	ft8lib wird installiert	Installazione di ft8lib in corso	Instalando ft8lib	Instalando ft8lib
+Vérification du décodeur ft8lib	Checking the ft8lib decoder	Prüfe den ft8lib-Decoder	Verifica del decoder ft8lib	Comprobando el decodificador ft8lib	Verificando o decodificador ft8lib
+Test du décodeur	Testing the decoder	Decoder wird getestet	Test del decoder	Probando el decodificador	Testando o decodificador
+ft8lib absent de cette version : utilisez le moteur WSJT-X (jt9)	ft8lib is missing from this version: use the WSJT-X engine (jt9)	ft8lib fehlt in dieser Version: WSJT-X-Engine (jt9) verwenden	ft8lib assente in questa versione: usa il motore WSJT-X (jt9)	ft8lib no está en esta versión: use el motor WSJT-X (jt9)	ft8lib ausente nesta versão: use o motor WSJT-X (jt9)
+jt9.exe introuvable : indiquez le chemin de WSJT-X dans Réglages	jt9.exe not found: set the WSJT-X path in Settings	jt9.exe nicht gefunden: WSJT-X-Pfad in Einstellungen angeben	jt9.exe non trovato: indica il percorso di WSJT-X nelle Impostazioni	jt9.exe no encontrado: indique la ruta de WSJT-X en Ajustes	jt9.exe não encontrado: indique o caminho do WSJT-X em Configurações
+Démarrez d'abord la réception FT8	Start FT8 reception first	Zuerst den FT8-Empfang starten	Avvia prima la ricezione FT8	Inicie primero la recepción FT8	Inicie primeiro a recepção FT8
+Indiquez votre indicatif et votre locator dans Réglages → Décodeur FT8	Enter your callsign and locator in Settings → FT8 decoder	Rufzeichen und Locator in Einstellungen → FT8-Decoder eingeben	Inserisci nominativo e locatore in Impostazioni → Decoder FT8	Indique su indicativo y localizador en Ajustes → Decodificador FT8	Indique seu indicativo e localizador em Configurações → Decodificador FT8
+Émission FT8 interdite sur cette fréquence (bandes HB3)	FT8 transmit not allowed on this frequency	FT8-Senden auf dieser Frequenz nicht erlaubt	Trasmissione FT8 non consentita su questa frequenza	Transmisión FT8 no permitida en esta frecuencia	Transmissão FT8 não permitida nesta frequência
+Émission FT8 refusée : uniquement depuis le réseau local	FT8 transmit refused: local network only	FT8-Senden abgelehnt: nur aus dem lokalen Netz	Trasmissione FT8 rifiutata: solo dalla rete locale	Transmisión FT8 rechazada: solo desde la red local	Transmissão FT8 recusada: apenas a partir da rede local
+Émission refusée : uniquement depuis le réseau local	Transmit refused: local network only	Senden abgelehnt: nur aus dem lokalen Netz	Trasmissione rifiutata: solo dalla rete locale	Transmisión rechazada: solo desde la red local	Transmissão recusada: apenas a partir da rede local
+Émission déjà en cours	Already transmitting	Senden läuft bereits	Trasmissione già in corso	Ya se está transmitiendo	Transmissão já em andamento
+Émission interdite sur cette fréquence	Transmit not allowed on this frequency	Senden auf dieser Frequenz nicht erlaubt	Trasmissione non consentita su questa frequenza	Transmisión no permitida en esta frecuencia	Transmissão não permitida nesta frequência
+TUNE bloqué : fréquence hors des bandes autorisées	TUNE blocked: frequency outside the allowed bands	TUNE gesperrt: Frequenz außerhalb der erlaubten Bänder	TUNE bloccato: frequenza fuori dalle bande consentite	TUNE bloqueado: frecuencia fuera de las bandas permitidas	TUNE bloqueado: frequência fora das bandas permitidas
+TUNE impossible pendant une émission	TUNE not possible while transmitting	TUNE beim Senden nicht möglich	TUNE impossibile durante la trasmissione	TUNE imposible mientras se transmite	TUNE impossível durante a transmissão
+TUNE refusé : uniquement depuis le réseau local	TUNE refused: local network only	TUNE abgelehnt: nur aus dem lokalen Netz	TUNE rifiutato: solo dalla rete locale	TUNE rechazado: solo desde la red local	TUNE recusado: apenas a partir da rede local
+TX bloqué : fréquence inconnue	TX blocked: unknown frequency	TX gesperrt: unbekannte Frequenz	TX bloccato: frequenza sconosciuta	TX bloqueado: frecuencia desconocida	TX bloqueado: frequência desconhecida
+Tuner : port CAT non connecté	Tuner: CAT port not connected	Tuner: CAT-Port nicht verbunden	Accordatore: porta CAT non collegata	Acoplador: puerto CAT no conectado	Acoplador: porta CAT não conectada
+Le poste refuse le changement d'antenne	The radio refuses the antenna change	Das Gerät verweigert den Antennenwechsel	L'apparato rifiuta il cambio d'antenna	El equipo rechaza el cambio de antena	O rádio recusa a troca de antena
+Le cycle TUNE émet une porteuse : autorisé uniquement sur les bandes autorisées en émission	The TUNE cycle transmits a carrier: only allowed on bands where you may transmit	Der TUNE-Zyklus sendet einen Träger: nur auf erlaubten Sendebändern	Il ciclo TUNE trasmette una portante: consentito solo sulle bande autorizzate	El ciclo TUNE transmite una portadora: solo en las bandas permitidas para transmitir	O ciclo TUNE transmite uma portadora: só nas bandas permitidas para transmitir
+la sortie audio TX ne joue pas le signal	the TX audio output is not playing the signal	der TX-Audioausgang gibt das Signal nicht aus	l'uscita audio TX non riproduce il segnale	la salida de audio TX no reproduce la señal	a saída de áudio TX não reproduz o sinal
+réouverture des cartes son	reopening the sound cards	Soundkarten werden neu geöffnet	riapertura delle schede audio	reabriendo las tarjetas de sonido	reabrindo as placas de som
+Réglages réinitialisés par défaut	Settings reset to defaults	Einstellungen auf Standard zurückgesetzt	Impostazioni ripristinate ai valori predefiniti	Ajustes restablecidos por defecto	Configurações restauradas para o padrão
+ÉCOUTE RX UNIQUEMENT (Hors bande)	RX ONLY (out of band)	NUR EMPFANG (außerhalb des Bandes)	SOLO RICEZIONE (fuori banda)	SOLO RECEPCIÓN (fuera de banda)	SÓ RECEPÇÃO (fora da banda)
+RX SEULEMENT (Hors bande)	RX ONLY (out of band)	NUR EMPFANG (außerhalb des Bandes)	SOLO RX (fuori banda)	SOLO RX (fuera de banda)	SÓ RX (fora da banda)
+HB3 : Vérification	Checking band…	Band wird geprüft…	Verifica banda…	Comprobando banda…	Verificando banda…
+PTT (Maintenir pour parler)	PTT (hold to talk)	PTT (gedrückt halten zum Sprechen)	PTT (tieni premuto per parlare)	PTT (mantener para hablar)	PTT (segure para falar)
+Bloquer ou débloquer le PTT	Lock or unlock the PTT	PTT sperren oder entsperren	Blocca o sblocca il PTT	Bloquear o desbloquear el PTT	Bloquear ou desbloquear o PTT
+Verrouiller le PTT en émission continue	Latch the PTT in continuous transmit	PTT im Dauersenden verriegeln	Blocca il PTT in trasmissione continua	Enclavar el PTT en transmisión continua	Travar o PTT em transmissão contínua
+Interrompre l'émission TX	Stop TX transmission	TX-Sendung unterbrechen	Interrompi la trasmissione TX	Interrumpir la transmisión TX	Interromper a transmissão TX
+TX VERROUILLÉ (Cliquer LATCH pour couper)	TX LATCHED (click LATCH to stop)	TX VERRIEGELT (LATCH klicken zum Beenden)	TX BLOCCATO (clic su LATCH per fermare)	TX ENCLAVADO (clic en LATCH para cortar)	TX TRAVADO (clique em LATCH para cortar)
+DÉVERROUILLER TX	UNLOCK TX	TX ENTRIEGELN	SBLOCCA TX	DESBLOQUEAR TX	DESBLOQUEAR TX
+PTT BLOQUÉ	PTT LOCKED	PTT GESPERRT	PTT BLOCCATO	PTT BLOQUEADO	PTT BLOQUEADO
+VERROUILLÉ	LOCKED	GESPERRT	BLOCCATO	BLOQUEADO	BLOQUEADO
+Déverrouillez l'interface (LOCK) avant d'émettre	Unlock the interface (LOCK) before transmitting	Oberfläche entsperren (LOCK) vor dem Senden	Sblocca l'interfaccia (LOCK) prima di trasmettere	Desbloquee la interfaz (LOCK) antes de transmitir	Desbloqueie a interface (LOCK) antes de transmitir
+Veille TX (Max 180s / TOS 2.5:1)	TX standby (max 180 s / SWR 2.5:1)	TX bereit (max. 180 s / SWR 2,5:1)	TX in attesa (max 180 s / ROS 2,5:1)	TX en espera (máx. 180 s / ROE 2,5:1)	TX em espera (máx. 180 s / ROE 2,5:1)
+BANDES (Bleu = TX autorisé	BANDS (blue = TX allowed	BÄNDER (blau = TX erlaubt	BANDE (blu = TX consentito	BANDAS (azul = TX permitido	BANDAS (azul = TX permitido
+Gris = RX seul	grey = RX only	grau = nur RX	grigio = solo RX	gris = solo RX	cinza = só RX
+MÉMOIRES FAVORITES	FAVOURITE MEMORIES	FAVORITEN-SPEICHER	MEMORIE PREFERITE	MEMORIAS FAVORITAS	MEMÓRIAS FAVORITAS
+Cliquez sur M1..M5 pour enregistrer la fréquence et le mode actuels	Click M1..M5 to store the current frequency and mode	M1..M5 klicken, um aktuelle Frequenz und Betriebsart zu speichern	Clicca M1..M5 per memorizzare frequenza e modo attuali	Pulse M1..M5 para guardar la frecuencia y el modo actuales	Clique em M1..M5 para guardar a frequência e o modo atuais
+Fréquence en Hz (ex: 21250000)	Frequency in Hz (e.g. 21250000)	Frequenz in Hz (z. B. 21250000)	Frequenza in Hz (es. 21250000)	Frecuencia en Hz (ej.: 21250000)	Frequência em Hz (ex.: 21250000)
+ANTENNE & TUNER (ATU)	ANTENNA & TUNER (ATU)	ANTENNE & TUNER (ATU)	ANTENNA E ACCORDATORE (ATU)	ANTENA Y ACOPLADOR (ATU)	ANTENA E ACOPLADOR (ATU)
+S-Mètre	S-meter	S-Meter	S-meter	S-metro	S-metro
+CANAUX CB 11m & SUP (ÉCOUTE) + EFFETS MICRO / BOÎTE ÉCHO	CB 11 m CHANNELS & SUP (LISTEN) + MIC EFFECTS / ECHO BOX	CB-11-m-KANÄLE & SUP (EMPFANG) + MIKROFONEFFEKTE / ECHOBOX	CANALI CB 11 m E SUP (ASCOLTO) + EFFETTI MICROFONO / ECO	CANALES CB 11 m Y SUP (ESCUCHA) + EFECTOS DE MICRO / CAJA DE ECO	CANAIS CB 11 m E SUP (ESCUTA) + EFEITOS DE MICROFONE / CAIXA DE ECO
+Normaux (CEPT)	Standard (CEPT)	Normal (CEPT)	Normali (CEPT)	Normales (CEPT)	Normais (CEPT)
+Supérieurs (SUP)	Upper (SUP)	Obere (SUP)	Superiori (SUP)	Superiores (SUP)	Superiores (SUP)
+Micro / Boîte Écho	Mic / echo box	Mikro / Echobox	Microfono / eco	Micro / caja de eco	Microfone / caixa de eco
+Écho / Préampli ON	Echo / preamp ON	Echo / Vorverstärker EIN	Eco / preampli ON	Eco / preamplificador ON	Eco / pré-amplificador ON
+Mic Gain (Préampli)	Mic gain (preamp)	Mikrofonpegel (Vorverstärker)	Guadagno microfono (preampli)	Ganancia de micro (preamplificador)	Ganho do microfone (pré-amplificador)
+Mic Gain TX (Poste)	Mic gain TX (radio)	Mikrofonpegel TX (Gerät)	Guadagno microfono TX (apparato)	Ganancia de micro TX (equipo)	Ganho do microfone TX (rádio)
+Délai Écho	Echo delay	Echo-Verzögerung	Ritardo eco	Retardo del eco	Atraso do eco
+Intensité Écho	Echo intensity	Echo-Stärke	Intensità eco	Intensidad del eco	Intensidade do eco
+Roger Beep	Roger beep	Roger-Piep	Roger beep	Roger beep	Roger beep
+Tonalité	Tone	Ton	Tono	Tono	Tom
+Tonalité Roger Beep	Roger beep tone	Roger-Piep-Ton	Tono roger beep	Tono de roger beep	Tom do roger beep
+Délai fin modul → Roger	Delay end of speech → roger	Verzögerung Sprechende → Roger	Ritardo fine modulazione → roger	Retardo fin de modulación → roger	Atraso fim da modulação → roger
+Grave 780 Hz	Low 780 Hz	Tief 780 Hz	Grave 780 Hz	Grave 780 Hz	Grave 780 Hz
+Aigu 1450 Hz	High 1450 Hz	Hoch 1450 Hz	Acuto 1450 Hz	Agudo 1450 Hz	Agudo 1450 Hz
+Pip unique 1050 Hz	Single pip 1050 Hz	Einzelner Piep 1050 Hz	Bip singolo 1050 Hz	Pip único 1050 Hz	Bip único 1050 Hz
+Double Pip (1100/1350 Hz)	Double pip (1100/1350 Hz)	Doppelpiep (1100/1350 Hz)	Doppio bip (1100/1350 Hz)	Doble pip (1100/1350 Hz)	Bip duplo (1100/1350 Hz)
+Chirp Montant (850→1650 Hz)	Rising chirp (850→1650 Hz)	Steigender Chirp (850→1650 Hz)	Chirp ascendente (850→1650 Hz)	Chirp ascendente (850→1650 Hz)	Chirp ascendente (850→1650 Hz)
+Descente Écho (1350→920 Hz)	Falling echo (1350→920 Hz)	Fallendes Echo (1350→920 Hz)	Eco discendente (1350→920 Hz)	Eco descendente (1350→920 Hz)	Eco descendente (1350→920 Hz)
+Triple Pip Écho (3 impulsions)	Triple echo pip (3 pulses)	Dreifacher Echo-Piep (3 Impulse)	Triplo bip eco (3 impulsi)	Triple pip de eco (3 impulsos)	Bip triplo de eco (3 pulsos)
+Warble / Trille Écho	Warble / echo trill	Warble / Echo-Triller	Warble / trillo eco	Warble / trino de eco	Warble / trinado de eco
+Queue d'Écho (répétition)	Echo tail (repeat)	Echo-Nachhall (Wiederholung)	Coda d'eco (ripetizione)	Cola de eco (repetición)	Cauda de eco (repetição)
+Classic Sweep (Echo Master)	Classic sweep (Echo Master)	Klassischer Sweep (Echo Master)	Sweep classico (Echo Master)	Barrido clásico (Echo Master)	Varredura clássica (Echo Master)
+3 Bips : Sadelta Echo Master + President	3 beeps: Sadelta Echo Master + President	3 Pieptöne: Sadelta Echo Master + President	3 bip: Sadelta Echo Master + President	3 pitidos: Sadelta Echo Master + President	3 bipes: Sadelta Echo Master + President
+Sadelta Echo Master (Classique)	Sadelta Echo Master (classic)	Sadelta Echo Master (klassisch)	Sadelta Echo Master (classico)	Sadelta Echo Master (clásico)	Sadelta Echo Master (clássico)
+Boîte d'écho EC-990P	Echo box EC-990P	Echobox EC-990P	Eco EC-990P	Caja de eco EC-990P	Caixa de eco EC-990P
+Auto Squelch Control (President)	Auto squelch control (President)	Automatische Rauschsperre (President)	Squelch automatico (President)	Squelch automático (President)	Squelch automático (President)
+RÉCEPTION & ÉMISSION	RECEIVE & TRANSMIT	EMPFANG & SENDEN	RICEZIONE E TRASMISSIONE	RECEPCIÓN Y TRANSMISIÓN	RECEPÇÃO E TRANSMISSÃO
+Choisir une fréquence SSTV --	Choose an SSTV frequency --	SSTV-Frequenz wählen --	Scegli una frequenza SSTV --	Elija una frecuencia SSTV --	Escolha uma frequência SSTV --
+Fréquences SSTV connues (HF / 11m / ISS)	Known SSTV frequencies (HF / 11 m / ISS)	Bekannte SSTV-Frequenzen (KW / 11 m / ISS)	Frequenze SSTV note (HF / 11 m / ISS)	Frecuencias SSTV conocidas (HF / 11 m / ISS)	Frequências SSTV conhecidas (HF / 11 m / ISS)
+Importer Kiwi	Import from Kiwi	Von Kiwi importieren	Importa da Kiwi	Importar de Kiwi	Importar do Kiwi
+Décodeur RX	RX decoder	RX-Decoder	Decoder RX	Decodificador RX	Decodificador RX
+Arrêter Décodeur	Stop decoder	Decoder stoppen	Ferma decoder	Detener decodificador	Parar decodificador
+RX : Auto (VIS)	RX: auto (VIS)	RX: automatisch (VIS)	RX: auto (VIS)	RX: auto (VIS)	RX: auto (VIS)
+Enregistrer PNG	Save PNG	PNG speichern	Salva PNG	Guardar PNG	Salvar PNG
+ENVOYER UNE IMAGE EN SSTV (TX)	SEND AN IMAGE IN SSTV (TX)	BILD PER SSTV SENDEN (TX)	INVIA UN'IMMAGINE IN SSTV (TX)	ENVIAR UNA IMAGEN EN SSTV (TX)	ENVIAR UMA IMAGEM EM SSTV (TX)
+1. Choisir une photo (PC ou téléphone)	1. Choose a picture (PC or phone)	1. Bild wählen (PC oder Telefon)	1. Scegli una foto (PC o telefono)	1. Elija una foto (PC o teléfono)	1. Escolha uma foto (PC ou telefone)
+Texte / Indicatif	Text / callsign	Text / Rufzeichen	Testo / nominativo	Texto / indicativo	Texto / indicativo
+Incruster le texte sur l'image	Overlay the text on the image	Text ins Bild einblenden	Sovrapponi il testo all'immagine	Superponer el texto en la imagen	Sobrepor o texto na imagem
+Émettre l'image sur le FTX-1	Transmit the image on the FTX-1	Bild über den FTX-1 senden	Trasmetti l'immagine sul FTX-1	Transmitir la imagen en el FTX-1	Transmitir a imagem no FTX-1
+Préparation de l'émission SSTV	Preparing SSTV transmission	SSTV-Sendung wird vorbereitet	Preparazione della trasmissione SSTV	Preparando la transmisión SSTV	Preparando a transmissão SSTV
+Saisissez l'IP de votre KiwiSDR	Enter your KiwiSDR IP address	IP-Adresse Ihres KiwiSDR eingeben	Inserisci l'IP del tuo KiwiSDR	Introduzca la IP de su KiwiSDR	Introduza o IP do seu KiwiSDR
+Connexion au KiwiSDR	Connecting to KiwiSDR	Verbinde mit KiwiSDR	Connessione al KiwiSDR	Conectando al KiwiSDR	Conectando ao KiwiSDR
+CONNEXION SÉRIE CAT (PORT COM)	CAT SERIAL CONNECTION (COM PORT)	SERIELLE CAT-VERBINDUNG (COM-PORT)	CONNESSIONE SERIALE CAT (PORTA COM)	CONEXIÓN SERIE CAT (PUERTO COM)	CONEXÃO SERIAL CAT (PORTA COM)
+Port COM (Enhanced)	COM port (Enhanced)	COM-Port (Enhanced)	Porta COM (Enhanced)	Puerto COM (Enhanced)	Porta COM (Enhanced)
+Vitesse (Bauds)	Speed (baud)	Geschwindigkeit (Baud)	Velocità (baud)	Velocidad (baudios)	Velocidade (baud)
+Actualiser la liste des ports COM	Refresh the COM port list	COM-Port-Liste aktualisieren	Aggiorna l'elenco delle porte COM	Actualizar la lista de puertos COM	Atualizar a lista de portas COM
+Connecter / Changer de port COM	Connect / change COM port	Verbinden / COM-Port wechseln	Collega / cambia porta COM	Conectar / cambiar de puerto COM	Conectar / mudar de porta COM
+Port CAT : ---	CAT port: ---	CAT-Port: ---	Porta CAT: ---	Puerto CAT: ---	Porta CAT: ---
+Port CAT non connecté	CAT port not connected	CAT-Port nicht verbunden	Porta CAT non collegata	Puerto CAT no conectado	Porta CAT não conectada
+PÉRIPHÉRIQUES AUDIO & GAINS	AUDIO DEVICES & GAINS	AUDIOGERÄTE & PEGEL	DISPOSITIVI AUDIO E GUADAGNI	DISPOSITIVOS DE AUDIO Y GANANCIAS	DISPOSITIVOS DE ÁUDIO E GANHOS
+Entrée RX Yaesu (Carte son USB du poste)	Yaesu RX input (radio's USB sound card)	Yaesu-RX-Eingang (USB-Soundkarte des Geräts)	Ingresso RX Yaesu (scheda audio USB dell'apparato)	Entrada RX Yaesu (tarjeta de sonido USB del equipo)	Entrada RX Yaesu (placa de som USB do rádio)
+Sortie TX Yaesu (Carte son USB du poste)	Yaesu TX output (radio's USB sound card)	Yaesu-TX-Ausgang (USB-Soundkarte des Geräts)	Uscita TX Yaesu (scheda audio USB dell'apparato)	Salida TX Yaesu (tarjeta de sonido USB del equipo)	Saída TX Yaesu (placa de som USB do rádio)
+Où écouter le son (Casque / Haut-parleurs)	Where to hear the sound (headphones / speakers)	Wo der Ton gehört wird (Kopfhörer / Lautsprecher)	Dove ascoltare l'audio (cuffie / altoparlanti)	Dónde escuchar el sonido (auriculares / altavoces)	Onde ouvir o som (fones / alto-falantes)
+Via le navigateur uniquement (Téléphone / Local)	Through the browser only (phone / local)	Nur über den Browser (Telefon / lokal)	Solo tramite il browser (telefono / locale)	Solo por el navegador (teléfono / local)	Apenas pelo navegador (telefone / local)
+Gain RX (Écoute)	RX gain (listening)	RX-Pegel (Hören)	Guadagno RX (ascolto)	Ganancia RX (escucha)	Ganho RX (escuta)
+Gain TX (Micro PC/Tel)	TX gain (PC/phone mic)	TX-Pegel (Mikro PC/Telefon)	Guadagno TX (microfono PC/telefono)	Ganancia TX (micro PC/teléfono)	Ganho TX (microfone PC/telefone)
+Redémarrer l'Audio RX & TX	Restart RX & TX audio	RX- & TX-Audio neu starten	Riavvia l'audio RX e TX	Reiniciar el audio RX y TX	Reiniciar o áudio RX e TX
+Votre microphone local (Pour parler en TX)	Your local microphone (to talk on TX)	Ihr lokales Mikrofon (zum Sprechen in TX)	Il tuo microfono locale (per parlare in TX)	Su micrófono local (para hablar en TX)	O seu microfone local (para falar em TX)
+Actualiser micros / casques (après connexion Bluetooth)	Refresh mics / headsets (after Bluetooth connection)	Mikros / Headsets aktualisieren (nach Bluetooth-Verbindung)	Aggiorna microfoni / cuffie (dopo la connessione Bluetooth)	Actualizar micros / auriculares (tras conectar Bluetooth)	Atualizar microfones / fones (após ligar o Bluetooth)
+Par défaut (système)	Default (system)	Standard (System)	Predefinito (sistema)	Predeterminado (sistema)	Padrão (sistema)
+Niveau audio RX	RX audio level	RX-Audiopegel	Livello audio RX	Nivel de audio RX	Nível de áudio RX
+DÉCODEUR FT8	FT8 DECODER	FT8-DECODER	DECODER FT8	DECODIFICADOR FT8	DECODIFICADOR FT8
+Moteur de décodage	Decoding engine	Dekodier-Engine	Motore di decodifica	Motor de decodificación	Motor de decodificação
+ft8lib intégré (pip install ft8lib)	built-in ft8lib (pip install ft8lib)	integriertes ft8lib (pip install ft8lib)	ft8lib integrato (pip install ft8lib)	ft8lib integrado (pip install ft8lib)	ft8lib integrado (pip install ft8lib)
+sans WSJT-X	without WSJT-X	ohne WSJT-X	senza WSJT-X	sin WSJT-X	sem WSJT-X
+Chemin de jt9.exe ou du dossier WSJT-X\bin (vide = recherche automatique)	Path to jt9.exe or the WSJT-X\bin folder (empty = automatic search)	Pfad zu jt9.exe oder zum Ordner WSJT-X\bin (leer = automatische Suche)	Percorso di jt9.exe o della cartella WSJT-X\bin (vuoto = ricerca automatica)	Ruta de jt9.exe o de la carpeta WSJT-X\bin (vacío = búsqueda automática)	Caminho do jt9.exe ou da pasta WSJT-X\bin (vazio = busca automática)
+Signaler les stations reçues à PSK Reporter (toutes les 5 min)	Report received stations to PSK Reporter (every 5 min)	Empfangene Stationen an PSK Reporter melden (alle 5 Min.)	Segnala le stazioni ricevute a PSK Reporter (ogni 5 min)	Informar las estaciones recibidas a PSK Reporter (cada 5 min)	Reportar as estações recebidas ao PSK Reporter (a cada 5 min)
+Essais sans réponse avant abandon	Unanswered tries before giving up	Versuche ohne Antwort bis zum Aufgeben	Tentativi senza risposta prima di abbandonare	Intentos sin respuesta antes de abandonar	Tentativas sem resposta antes de desistir
+Chien de garde (minutes sans action, 1 à 60)	Watchdog (minutes without action, 1 to 60)	Watchdog (Minuten ohne Aktion, 1 bis 60)	Watchdog (minuti senza azione, da 1 a 60)	Watchdog (minutos sin acción, de 1 a 60)	Watchdog (minutos sem ação, de 1 a 60)
+Journal automatique (ADIF)	Automatic log (ADIF)	Automatisches Log (ADIF)	Log automatico (ADIF)	Registro automático (ADIF)	Registro automático (ADIF)
+Enregistrer et tester le décodeur	Save and test the decoder	Speichern und Decoder testen	Salva e testa il decoder	Guardar y probar el decodificador	Salvar e testar o decodificador
+ACCÈS DEPUIS INTERNET	ACCESS FROM THE INTERNET	ZUGRIFF AUS DEM INTERNET	ACCESSO DA INTERNET	ACCESO DESDE INTERNET	ACESSO PELA INTERNET
+Autoriser la connexion depuis Internet / Tailscale (écoute seule)	Allow connection from the Internet / Tailscale (listen only)	Verbindung aus dem Internet / Tailscale erlauben (nur Empfang)	Consenti la connessione da Internet / Tailscale (solo ascolto)	Permitir la conexión desde Internet / Tailscale (solo escucha)	Permitir a ligação pela Internet / Tailscale (só escuta)
+Mot de passe pour la connexion à distance (8 caractères minimum)	Password for remote connection (8 characters minimum)	Passwort für Fernzugriff (mindestens 8 Zeichen)	Password per la connessione remota (minimo 8 caratteri)	Contraseña para la conexión remota (mínimo 8 caracteres)	Senha para a ligação remota (mínimo 8 caracteres)
+laisser vide pour garder le mot de passe actuel	leave empty to keep the current password	leer lassen, um das aktuelle Passwort zu behalten	lascia vuoto per mantenere la password attuale	dejar vacío para conservar la contraseña actual	deixe vazio para manter a senha atual
+Enregistrer l'accès à distance	Save remote access	Fernzugriff speichern	Salva l'accesso remoto	Guardar el acceso remoto	Salvar o acesso remoto
+Depuis le réseau de la maison, rien ne change. À distance, une page de connexion demande ce mot de passe. L'émission (PTT, FT8, SSTV, TUNE) reste toujours réservée au réseau local. Ce réglage ne peut être modifié que depuis le réseau local	Nothing changes on the home network. Remotely, a login page asks for this password. Transmitting (PTT, FT8, SSTV, TUNE) is always limited to the local network. This setting can only be changed from the local network	Im Heimnetz ändert sich nichts. Aus der Ferne fragt eine Anmeldeseite nach diesem Passwort. Senden (PTT, FT8, SSTV, TUNE) bleibt immer dem lokalen Netz vorbehalten. Diese Einstellung lässt sich nur im lokalen Netz ändern	Dalla rete di casa non cambia nulla. Da remoto, una pagina di accesso chiede questa password. La trasmissione (PTT, FT8, SSTV, TUNE) resta sempre riservata alla rete locale. Questa impostazione si può modificare solo dalla rete locale	Desde la red de casa no cambia nada. A distancia, una página de acceso pide esta contraseña. La transmisión (PTT, FT8, SSTV, TUNE) queda siempre reservada a la red local. Este ajuste solo se puede cambiar desde la red local	Na rede de casa nada muda. À distância, uma página de acesso pede esta senha. A transmissão (PTT, FT8, SSTV, TUNE) fica sempre reservada à rede local. Esta configuração só pode ser alterada a partir da rede local
+Accès à distance ACTIVÉ	Remote access ON	Fernzugriff AKTIV	Accesso remoto ATTIVO	Acceso remoto ACTIVADO	Acesso remoto ATIVADO
+Accès à distance désactivé	Remote access off	Fernzugriff deaktiviert	Accesso remoto disattivato	Acceso remoto desactivado	Acesso remoto desativado
+mot de passe défini	password set	Passwort gesetzt	password impostata	contraseña definida	senha definida
+aucun mot de passe	no password	kein Passwort	nessuna password	sin contraseña	sem senha
+Mot de passe trop court (8 caractères minimum)	Password too short (8 characters minimum)	Passwort zu kurz (mindestens 8 Zeichen)	Password troppo corta (minimo 8 caratteri)	Contraseña demasiado corta (mínimo 8 caracteres)	Senha muito curta (mínimo 8 caracteres)
+Choisissez d'abord un mot de passe (8 caractères minimum)	Choose a password first (8 characters minimum)	Zuerst ein Passwort wählen (mindestens 8 Zeichen)	Scegli prima una password (minimo 8 caratteri)	Elija primero una contraseña (mínimo 8 caracteres)	Escolha primeiro uma senha (mínimo 8 caracteres)
+Réglage de l'accès à distance : uniquement depuis le réseau local	Remote access setting: local network only	Fernzugriff-Einstellung: nur aus dem lokalen Netz	Impostazione dell'accesso remoto: solo dalla rete locale	Ajuste del acceso remoto: solo desde la red local	Configuração do acesso remoto: apenas a partir da rede local
+Accès refusé (jeton)	Access denied (token)	Zugriff verweigert (Token)	Accesso negato (token)	Acceso denegado (token)	Acesso negado (token)
+PROTECTIONS TX (COUPURE AUTO)	TX PROTECTIONS (AUTO CUT-OFF)	TX-SCHUTZ (AUTOMATISCHE ABSCHALTUNG)	PROTEZIONI TX (INTERRUZIONE AUTOMATICA)	PROTECCIONES TX (CORTE AUTOMÁTICO)	PROTEÇÕES TX (CORTE AUTOMÁTICO)
+TOS (SWR) max	Max SWR	Max. SWR	ROS massimo	ROE máxima	ROE máxima
+Parole max (sec)	Max talk time (s)	Max. Sprechzeit (s)	Tempo max di parola (s)	Tiempo máx. de habla (s)	Tempo máx. de fala (s)
+TAILLE D'AFFICHAGE (SANS LUNETTES)	DISPLAY SIZE (NO GLASSES)	ANZEIGEGRÖSSE (OHNE BRILLE)	DIMENSIONE DI VISUALIZZAZIONE (SENZA OCCHIALI)	TAMAÑO DE PANTALLA (SIN GAFAS)	TAMANHO DE EXIBIÇÃO (SEM ÓCULOS)
+Zoom de l'interface (mémorisé sur cet appareil)	Interface zoom (remembered on this device)	Oberflächenzoom (auf diesem Gerät gespeichert)	Zoom dell'interfaccia (memorizzato su questo dispositivo)	Zoom de la interfaz (guardado en este dispositivo)	Zoom da interface (guardado neste dispositivo)
+Réinitialiser tous les réglages par défaut	Reset all settings to defaults	Alle Einstellungen zurücksetzen	Ripristina tutte le impostazioni predefinite	Restablecer todos los ajustes por defecto	Restaurar todas as configurações padrão
+Réinitialiser les gains, effets micro/écho, Roger Beep et protections par défaut	Reset gains, mic/echo effects, roger beep and protections to defaults	Pegel, Mikro-/Echoeffekte, Roger-Piep und Schutz zurücksetzen	Ripristinare guadagni, effetti microfono/eco, roger beep e protezioni predefiniti	¿Restablecer ganancias, efectos de micro/eco, roger beep y protecciones por defecto	Restaurar ganhos, efeitos de microfone/eco, roger beep e proteções padrão
+Audio RX & TX Actif (Redémarrer)	RX & TX audio active (restart)	RX- & TX-Audio aktiv (neu starten)	Audio RX e TX attivo (riavvia)	Audio RX y TX activo (reiniciar)	Áudio RX e TX ativo (reiniciar)
+Audio RX & TX connecté	RX & TX audio connected	RX- & TX-Audio verbunden	Audio RX e TX collegato	Audio RX y TX conectado	Áudio RX e TX conectado
+Audio RX Actif (HTTPS requis pour TX)	RX audio active (HTTPS needed for TX)	RX-Audio aktiv (HTTPS für TX nötig)	Audio RX attivo (HTTPS necessario per TX)	Audio RX activo (HTTPS necesario para TX)	Áudio RX ativo (HTTPS necessário para TX)
+Autorisez le micro dans le navigateur	Allow the microphone in the browser	Mikrofon im Browser erlauben	Consenti il microfono nel browser	Permita el micrófono en el navegador	Permita o microfone no navegador
+Micro bloqué : utilisez https:// sur mobile	Microphone blocked: use https:// on mobile	Mikrofon blockiert: auf dem Handy https:// verwenden	Microfono bloccato: usa https:// su mobile	Micrófono bloqueado: use https:// en el móvil	Microfone bloqueado: use https:// no celular
+Micro non disponible	Microphone not available	Mikrofon nicht verfügbar	Microfono non disponibile	Micrófono no disponible	Microfone indisponível
+Écoute RX active (utilisez https:// pour le micro)	RX listening active (use https:// for the microphone)	RX-Empfang aktiv (https:// für das Mikrofon verwenden)	Ascolto RX attivo (usa https:// per il microfono)	Escucha RX activa (use https:// para el micrófono)	Escuta RX ativa (use https:// para o microfone)
+Connexion audio (collecte ICE)	Audio connection (ICE gathering)	Audioverbindung (ICE-Sammlung)	Connessione audio (raccolta ICE)	Conexión de audio (recopilación ICE)	Ligação de áudio (recolha ICE)
+Connexion en cours	Connecting	Verbinde	Connessione in corso	Conectando	Conectando
+Touchez l'écran pour activer le son	Tap the screen to enable sound	Bildschirm antippen, um den Ton zu aktivieren	Tocca lo schermo per attivare l'audio	Toque la pantalla para activar el sonido	Toque no ecrã para ativar o som
+Sortie son impossible	Sound output not possible	Tonausgabe nicht möglich	Uscita audio impossibile	Salida de sonido imposible	Saída de som impossível
+Sur ce téléphone, le son suit la sortie du système : connecte le casque Bluetooth, puis appuie sur « Actualiser »	On this phone, sound follows the system output: connect the Bluetooth headset, then press “Refresh”	Auf diesem Telefon folgt der Ton der Systemausgabe: Bluetooth-Headset verbinden, dann „Aktualisieren“ drücken	Su questo telefono l'audio segue l'uscita di sistema: collega le cuffie Bluetooth, poi premi «Aggiorna»	En este teléfono el sonido sigue la salida del sistema: conecte los auriculares Bluetooth y pulse «Actualizar»	Neste telefone o som segue a saída do sistema: ligue o fone Bluetooth e toque em «Atualizar»
+WebSocket non connecté au serveur	WebSocket not connected to the server	WebSocket nicht mit dem Server verbunden	WebSocket non collegato al server	WebSocket no conectado al servidor	WebSocket não conectado ao servidor
+Serveur injoignable	Server unreachable	Server nicht erreichbar	Server irraggiungibile	Servidor inaccesible	Servidor inacessível
+reconnexion	reconnecting	Verbindung wird wiederhergestellt	riconnessione	reconectando	reconectando
+Erreur	Error	Fehler	Errore	Error	Erro
+Erreur Audio	Audio error	Audiofehler	Errore audio	Error de audio	Erro de áudio
+Erreur KiwiSDR	KiwiSDR error	KiwiSDR-Fehler	Errore KiwiSDR	Error KiwiSDR	Erro KiwiSDR
+Erreur chargement cartes son	Error loading sound cards	Fehler beim Laden der Soundkarten	Errore nel caricamento delle schede audio	Error al cargar las tarjetas de sonido	Erro ao carregar as placas de som
+Erreur lecture ports COM	Error reading COM ports	Fehler beim Lesen der COM-Ports	Errore di lettura delle porte COM	Error al leer los puertos COM	Erro ao ler as portas COM
+Erreur réseau	Network error	Netzwerkfehler	Errore di rete	Error de red	Erro de rede
+carte indisponible (pas d'accès Internet ?)	map unavailable (no Internet access?)	Karte nicht verfügbar (kein Internetzugang?)	mappa non disponibile (nessun accesso a Internet?)	mapa no disponible (¿sin acceso a Internet?)	mapa indisponível (sem acesso à Internet?)
+Ouvrir quand même la carte (activité actuelle)	Open the map anyway (current activity)	Karte trotzdem öffnen (aktuelle Aktivität)	Aprire comunque la mappa (attività attuale)	¿Abrir el mapa igualmente (actividad actual)	Abrir o mapa mesmo assim (atividade atual)
+PSK Reporter ne garde que les dernières 24 h	PSK Reporter only keeps the last 24 h	PSK Reporter speichert nur die letzten 24 h	PSK Reporter conserva solo le ultime 24 h	PSK Reporter solo guarda las últimas 24 h	PSK Reporter só guarda as últimas 24 h
+En QSO avec {}	In QSO with {}	Im QSO mit {}	In QSO con {}	En QSO con {}	Em QSO com {}
+Termine avec {}	Finishing with {}	Beendet mit {}	Chiude con {}	Terminando con {}	Terminando com {}
+Appelle CQ{}	Calling CQ{}	Ruft CQ{}	Chiama CQ{}	Llamando CQ{}	Chamando CQ{}
+vous appelle : {}	is calling you: {}	ruft Sie: {}	ti chiama: {}	te llama: {}	está chamando você: {}
+essai {}/{}	try {}/{}	Versuch {}/{}	tentativo {}/{}	intento {}/{}	tentativa {}/{}
+{} CQ sans réponse	{} CQ without answer	{} CQ ohne Antwort	{} CQ senza risposta	{} CQ sin respuesta	{} CQ sem resposta
+Loggé ({})	Logged ({})	Geloggt ({})	Registrato ({})	Registrado ({})	Registrado ({})
+Terminé ({})	Finished ({})	Beendet ({})	Terminato ({})	Terminado ({})	Concluído ({})
+Auto-call (plus forte) : appel {} ({} dB)	Auto-call (strongest): calling {} ({} dB)	Auto-Anruf (stärkste): rufe {} ({} dB)	Auto-chiamata (più forte): chiamo {} ({} dB)	Auto-llamada (más fuerte): llamando a {} ({} dB)	Auto-chamada (mais forte): chamando {} ({} dB)
+Auto-call (plus lointaine) : appel {} à {} km	Auto-call (farthest): calling {} at {} km	Auto-Anruf (entfernteste): rufe {} in {} km	Auto-chiamata (più lontana): chiamo {} a {} km	Auto-llamada (más lejana): llamando a {} a {} km	Auto-chamada (mais distante): chamando {} a {} km
+Auto-call (plus lointaine) : appel {}	Auto-call (farthest): calling {}	Auto-Anruf (entfernteste): rufe {}	Auto-chiamata (più lontana): chiamo {}	Auto-llamada (más lejana): llamando a {}	Auto-chamada (mais distante): chamando {}
+Auto-call : appel	Auto-call: calling	Auto-Anruf: rufe	Auto-chiamata: chiamata	Auto-llamada: llamando	Auto-chamada: chamando
+{} est en contact avec {}	{} is in contact with {}	{} ist in Verbindung mit {}	{} è in contatto con {}	{} está en contacto con {}	{} está em contato com {}
+{} n'a pas été entendu récemment	{} has not been heard recently	{} wurde kürzlich nicht gehört	{} non è stato sentito di recente	{} no se ha oído recientemente	{} não foi ouvido recentemente
+QSO avec {} enregistré dans le journal ({} / {})	QSO with {} saved in the log ({} / {})	QSO mit {} im Log gespeichert ({} / {})	QSO con {} registrato nel log ({} / {})	QSO con {} guardado en el registro ({} / {})	QSO com {} guardado no registro ({} / {})
+Auto-call arrêté : {}	Auto-call stopped: {}	Auto-Anruf gestoppt: {}	Auto-chiamata fermata: {}	Auto-llamada detenida: {}	Auto-chamada parada: {}
+Appel CQ arrêté : {}	CQ calling stopped: {}	CQ-Ruf gestoppt: {}	Chiamata CQ fermata: {}	Llamada CQ detenida: {}	Chamada CQ parada: {}
+{} QSO faits	{} QSOs made	{} QSOs gemacht	{} QSO fatti	{} QSO hechos	{} QSO feitos
+durée de {} min atteinte	{} min limit reached	{}-Min.-Grenze erreicht	limite di {} min raggiunto	límite de {} min alcanzado	limite de {} min atingido
+Émission impossible : {}	Cannot transmit: {}	Senden nicht möglich: {}	Trasmissione impossibile: {}	No se puede transmitir: {}	Impossível transmitir: {}
+Impossible d'écrire le journal : {}	Cannot write the log: {}	Log kann nicht geschrieben werden: {}	Impossibile scrivere il log: {}	No se puede escribir el registro: {}	Impossível gravar o registro: {}
+{} décodage(s) à {} UTC	{} decode(s) at {} UTC	{} Dekodierung(en) um {} UTC	{} decodifica/e alle {} UTC	{} decodificación(es) a las {} UTC	{} decodificação(ões) às {} UTC
+décodé en {} s	decoded in {} s	dekodiert in {} s	decodificato in {} s	decodificado en {} s	decodificado em {} s
+Erreur du décodeur : {}	Decoder error: {}	Decoderfehler: {}	Errore del decoder: {}	Error del decodificador: {}	Erro do decodificador: {}
+PSK Reporter : {} signalée(s), {} en attente, envoi dans {} min	PSK Reporter: {} reported, {} pending, sending in {} min	PSK Reporter: {} gemeldet, {} wartend, Senden in {} Min.	PSK Reporter: {} segnalate, {} in attesa, invio tra {} min	PSK Reporter: {} informadas, {} pendientes, envío en {} min	PSK Reporter: {} reportadas, {} pendentes, envio em {} min
+PSK Reporter : {} station(s) envoyée(s) à {} UTC	PSK Reporter: {} station(s) sent at {} UTC	PSK Reporter: {} Station(en) um {} UTC gesendet	PSK Reporter: {} stazione/i inviate alle {} UTC	PSK Reporter: {} estación(es) enviada(s) a las {} UTC	PSK Reporter: {} estação(ões) enviada(s) às {} UTC
+PSK Reporter : envoi impossible ({})	PSK Reporter: sending failed ({})	PSK Reporter: Senden fehlgeschlagen ({})	PSK Reporter: invio impossibile ({})	PSK Reporter: envío imposible ({})	PSK Reporter: envio impossível ({})
+Journal ADIF : ft8_log.adi ({} indicatif(s) déjà contacté(s))	ADIF log: ft8_log.adi ({} callsign(s) already worked)	ADIF-Log: ft8_log.adi ({} Rufzeichen schon gearbeitet)	Log ADIF: ft8_log.adi ({} nominativo/i già collegati)	Registro ADIF: ft8_log.adi ({} indicativo(s) ya contactado(s))	Registro ADIF: ft8_log.adi ({} indicativo(s) já contatado(s))
+{} indicatif(s) différent(s)	{} different callsign(s)	{} verschiedene Rufzeichen	{} nominativo/i diversi	{} indicativo(s) diferente(s)	{} indicativo(s) diferente(s)
+{} locator(s)	{} locator(s)	{} Locator	{} locatore/i	{} localizador(es)	{} localizador(es)
+plus loin : {} ({} km)	farthest: {} ({} km)	am weitesten: {} ({} km)	più lontano: {} ({} km)	más lejano: {} ({} km)	mais distante: {} ({} km)
+{} avec locator	{} with locator	{} mit Locator	{} con locatore	{} con localizador	{} com localizador
+depuis {}	from {}	von {}	da {}	desde {}	desde {}
+cap {}°	heading {}°	Richtung {}°	direzione {}°	rumbo {}°	rumo {}°
+j'émets en {}	I transmit at {}	ich sende bei {}	trasmetto a {}	transmito en {}	transmito em {}
+reste {} s	{} s left	noch {} s	restano {} s	quedan {} s	faltam {} s
+émission… {} s	transmitting… {} s	sende… {} s	trasmissione… {} s	transmitiendo… {} s	transmitindo… {} s
+L'émission automatique s'arrête dans {} min sans action de ta part	Automatic transmission stops in {} min without action from you	Automatisches Senden stoppt in {} Min. ohne Ihre Aktion	La trasmissione automatica si ferma tra {} min senza tue azioni	La transmisión automática se detiene en {} min sin acción tuya	A transmissão automática para em {} min sem ação sua
+depuis {} min	for {} min	seit {} Min.	da {} min	desde hace {} min	há {} min
+Heure UTC corrigée : {} s	UTC time corrected: {} s	UTC-Zeit korrigiert: {} s	Ora UTC corretta: {} s	Hora UTC corregida: {} s	Hora UTC corrigida: {} s
+Port {} ouvert, mais le poste ne répond pas (mauvais port ou vitesse ?)	Port {} open, but the radio does not answer (wrong port or speed?)	Port {} offen, aber das Gerät antwortet nicht (falscher Port oder Geschwindigkeit?)	Porta {} aperta, ma l'apparato non risponde (porta o velocità errata?)	Puerto {} abierto, pero el equipo no responde (¿puerto o velocidad incorrectos?)	Porta {} aberta, mas o rádio não responde (porta ou velocidade errada?)
+Connecté à {} ({} bps)	Connected to {} ({} bps)	Verbunden mit {} ({} bps)	Collegato a {} ({} bps)	Conectado a {} ({} bps)	Conectado a {} ({} bps)
+Actif sur {} ({} bps)	Active on {} ({} bps)	Aktiv auf {} ({} bps)	Attivo su {} ({} bps)	Activo en {} ({} bps)	Ativo em {} ({} bps)
+Non connecté ({})	Not connected ({})	Nicht verbunden ({})	Non collegato ({})	No conectado ({})	Não conectado ({})
+CAT : {} (Connecté)	CAT: {} (connected)	CAT: {} (verbunden)	CAT: {} (collegato)	CAT: {} (conectado)	CAT: {} (conectado)
+CAT : {} (Déconnecté)	CAT: {} (disconnected)	CAT: {} (getrennt)	CAT: {} (scollegato)	CAT: {} (desconectado)	CAT: {} (desconectado)
+TX bloqué : {} MHz hors des bandes autorisées	TX blocked: {} MHz outside the allowed bands	TX gesperrt: {} MHz außerhalb der erlaubten Bänder	TX bloccato: {} MHz fuori dalle bande consentite	TX bloqueado: {} MHz fuera de las bandas permitidas	TX bloqueado: {} MHz fora das bandas permitidas
+Fréquence hors limites ({}-{} Hz)	Frequency out of range ({}-{} Hz)	Frequenz außerhalb des Bereichs ({}-{} Hz)	Frequenza fuori limiti ({}-{} Hz)	Frecuencia fuera de límites ({}-{} Hz)	Frequência fora dos limites ({}-{} Hz)
+Le poste refuse l'accord ({}) : vérifiez le type de tuner	The radio refuses tuning ({}): check the tuner type	Das Gerät verweigert die Abstimmung ({}): Tunertyp prüfen	L'apparato rifiuta l'accordo ({}): verifica il tipo di accordatore	El equipo rechaza la sintonía ({}): compruebe el tipo de acoplador	O rádio recusa a sintonia ({}): verifique o tipo de acoplador
+Audio : réouverture impossible ({}). Vérifiez le câble USB puis rechargez la page	Audio: reopening failed ({}). Check the USB cable, then reload the page	Audio: Neuöffnen fehlgeschlagen ({}). USB-Kabel prüfen und Seite neu laden	Audio: riapertura impossibile ({}). Controlla il cavo USB e ricarica la pagina	Audio: reapertura imposible ({}). Compruebe el cable USB y recargue la página	Áudio: reabertura impossível ({}). Verifique o cabo USB e recarregue a página
+Audio rouvert : RX « {} », TX « {} »	Audio reopened: RX “{}”, TX “{}”	Audio neu geöffnet: RX „{}“, TX „{}“	Audio riaperto: RX «{}», TX «{}»	Audio reabierto: RX «{}», TX «{}»	Áudio reaberto: RX «{}», TX «{}»
+Rechargez la page si le son du navigateur ne revient pas	Reload the page if the browser sound does not come back	Seite neu laden, falls der Browserton nicht zurückkommt	Ricarica la pagina se l'audio del browser non torna	Recargue la página si el sonido del navegador no vuelve	Recarregue a página se o som do navegador não voltar
+Audio : {}	Audio: {}	Audio: {}	Audio: {}	Audio: {}	Áudio: {}
+Accès depuis Internet activé (écoute seule)	Internet access enabled (listen only)	Internetzugriff aktiviert (nur Empfang)	Accesso da Internet attivato (solo ascolto)	Acceso desde Internet activado (solo escucha)	Acesso pela Internet ativado (só escuta)
+Accès depuis Internet désactivé	Internet access disabled	Internetzugriff deaktiviert	Accesso da Internet disattivato	Acceso desde Internet desactivado	Acesso pela Internet desativado
+{} session(s) ouverte(s)	{} open session(s)	{} offene Sitzung(en)	{} sessione/i aperte	{} sesión(es) abierta(s)	{} sessão(ões) aberta(s)
+Émission {} en cours	{} transmission in progress	{}-Sendung läuft	Trasmissione {} in corso	Transmisión {} en curso	Transmissão {} em andamento
+Émission {} terminée	{} transmission finished	{}-Sendung beendet	Trasmissione {} terminata	Transmisión {} terminada	Transmissão {} concluída
+Encodage {}	Encoding {}	Kodiere {}	Codifica {}	Codificando {}	Codificando {}
+Signal détecté sur {} {}	Signal detected on {} {}	Signal erkannt auf {} {}	Segnale rilevato su {} {}	Señal detectada en {} {}	Sinal detectado em {} {}
+{} fréquence(s) SSTV importée(s) depuis KiwiSDR	{} SSTV frequency(ies) imported from KiwiSDR	{} SSTV-Frequenz(en) von KiwiSDR importiert	{} frequenza/e SSTV importate da KiwiSDR	{} frecuencia(s) SSTV importada(s) desde KiwiSDR	{} frequência(s) SSTV importada(s) do KiwiSDR
+Nom court pour M{} ({} MHz)	Short name for M{} ({} MHz)	Kurzname für M{} ({} MHz)	Nome breve per M{} ({} MHz)	Nombre corto para M{} ({} MHz)	Nome curto para M{} ({} MHz)
+le QSO avec {} du {} n'y sera plus	the QSO with {} on {} will no longer be there	das QSO mit {} vom {} ist dort nicht mehr	il QSO con {} del {} non ci sarà più	el QSO con {} del {} ya no estará	o QSO com {} de {} já não estará lá
+Protections actives : TOS max {}:1	Protections active: max SWR {}:1	Schutz aktiv: max. SWR {}:1	Protezioni attive: ROS max {}:1	Protecciones activas: ROE máx. {}:1	Proteções ativas: ROE máx. {}:1
+Temps max {}s	Max time {} s	Max. Zeit {} s	Tempo max {} s	Tiempo máx. {} s	Tempo máx. {} s
+Veille TX (Max {}s / TOS {}:1)	TX standby (max {} s / SWR {}:1)	TX bereit (max. {} s / SWR {}:1)	TX in attesa (max {} s / ROS {}:1)	TX en espera (máx. {} s / ROE {}:1)	TX em espera (máx. {} s / ROE {}:1)
+Durée TX : {}s / {}s (Max TOS {}:1)	TX time: {} s / {} s (max SWR {}:1)	TX-Zeit: {} s / {} s (max. SWR {}:1)	Durata TX: {} s / {} s (ROS max {}:1)	Tiempo TX: {} s / {} s (ROE máx. {}:1)	Tempo TX: {} s / {} s (ROE máx. {}:1)
+TOS (SWR) : {} : 1 (accord en cours)	SWR: {} : 1 (tuning)	SWR: {} : 1 (Abstimmung)	ROS: {} : 1 (accordo in corso)	ROE: {} : 1 (sintonizando)	ROE: {} : 1 (sintonizando)
+TOS (SWR) : {} : 1 (brut: {})	SWR: {} : 1 (raw: {})	SWR: {} : 1 (roh: {})	ROS: {} : 1 (grezzo: {})	ROE: {} : 1 (bruto: {})	ROE: {} : 1 (bruto: {})
+TOS (SWR) : {} : 1	SWR: {} : 1	SWR: {} : 1	ROS: {} : 1	ROE: {} : 1	ROE: {} : 1
+ROS {}:1	SWR {}:1	SWR {}:1	ROS {}:1	ROE {}:1	ROE {}:1
+{}TX AUTORISÉ (Max {} W)	{}TX ALLOWED (max {} W)	{}TX ERLAUBT (max. {} W)	{}TX CONSENTITO (max {} W)	{}TX PERMITIDO (máx. {} W)	{}TX PERMITIDO (máx. {} W)
+‹son indicatif›	‹their call›	‹sein Rufzeichen›	‹suo nominativo›	‹su indicativo›	‹seu indicativo›
+‹son locator›	‹their locator›	‹sein Locator›	‹suo locatore›	‹su localizador›	‹seu localizador›
+‹rapport›	‹report›	‹Rapport›	‹rapporto›	‹reporte›	‹reporte›

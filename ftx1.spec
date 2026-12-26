@@ -4,7 +4,7 @@
 #   pyinstaller ftx1.spec
 from PyInstaller.utils.hooks import collect_all, collect_submodules
 
-datas = [("ftx1/index.html", ".")]
+datas = [("ftx1/index.html", "."), ("ftx1/traductions.tsv", ".")]
 binaries = []
 hiddenimports = (collect_submodules("uvicorn") + collect_submodules("websockets")
                  + ["ft8_engine", "ft8_qso", "ft8_tx", "audio_hub", "platform_util"])

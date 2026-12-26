@@ -2130,6 +2130,30 @@ def access_ok(host: str | None, token: str | None, cookie: str | None) -> bool:
     return bool(exp and exp > time.time())
 
 
+_I18N_CACHE: dict = {}
+
+
+def load_translations() -> str:
+    """Lit traductions.tsv (fr, en, de, it, es, pt) et le renvoie en JSON pour la page."""
+    path = RES_DIR / "traductions.tsv"
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        return "null"
+    if _I18N_CACHE.get("mtime") != mtime:
+        cols, rows = [], []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            cells = line.split("\t")
+            if not cols:
+                cols = [c.strip() for c in cells]
+                continue
+            rows.append([c.strip() for c in cells] + [""] * (len(cols) - len(cells)))
+        _I18N_CACHE.update(mtime=mtime, json=json.dumps({"cols": cols, "rows": rows}, ensure_ascii=False).replace("</", "<\\/"))
+    return _I18N_CACHE["json"]
+
+
 def require_token(request: Request):
     host = request.client.host if request.client else None
     token = request.query_params.get("token") or request.headers.get("x-token")
@@ -2168,7 +2192,8 @@ async def get_ui(request: Request):
             return HTMLResponse(DISABLED_PAGE, status_code=403)
         return HTMLResponse(LOGIN_PAGE.replace("__ERR__", ""), status_code=401)
     require_token(request)
-    return HTMLResponse((RES_DIR / "index.html").read_text(encoding="utf-8"))
+    html = (RES_DIR / "index.html").read_text(encoding="utf-8")
+    return HTMLResponse(html.replace("/*__I18N__*/null", load_translations(), 1))
 
 
 @app.post("/login")

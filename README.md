@@ -43,6 +43,11 @@ Fonctionne sous **Windows** et **Linux**. Aucun logiciel à installer sur le té
 
 ---
 
+
+## Langues / Languages
+
+Interface en français, English, Deutsch, Italiano, Español, Português (sélecteur en haut à droite). Les traductions sont dans `ftx1/traductions.tsv` : corrections bienvenues.
+
 ## ⚠️ Avant d'émettre
 
 Vous êtes seul responsable de votre station. Par défaut, le logiciel n'autorise l'émission que sur les bandes
